@@ -9,6 +9,7 @@
 .active > .nav-link {
     color: darkgrey !important;
     cursor: default;
+    pointer-events: none;
 }
 
 .collapseBtn > i {
