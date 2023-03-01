@@ -1,0 +1,38 @@
+.container {
+    width: 100%;
+}
+
+.cart-container {
+    border: 1px solid #ddd;
+    border-radius: 0.5em;
+    background-color: #eee;
+}
+
+.cart-item-img {
+    width: 80%;
+    height: 100%;
+    aspect-ratio: 1/1;
+}
+
+#headers {
+    border-bottom: 0.1em solid #ddd;
+}
+
+#total {
+    border-top: 0.1em solid #ddd;
+}
+
+.cart-header {
+    color: #aaa;
+    font-weight: lighter;
+    font-style: italic;
+}
+
+.item-content {
+    font-size: 0.8em;
+}
+
+.removeBtn {
+    border: none;
+    color: #aaa;
+}
