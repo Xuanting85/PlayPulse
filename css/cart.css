@@ -35,4 +35,5 @@
 .removeBtn {
     border: none;
     color: #aaa;
+    background-color: transparent;
 }
