@@ -1,0 +1,13 @@
+header {
+    text-align: center;
+}
+
+#description {
+    padding: 0 1em;
+}
+
+#map{
+    border: 0;
+    width: 90%;
+    height: 30em;
+}

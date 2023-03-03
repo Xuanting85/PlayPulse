@@ -1,0 +1,25 @@
+header {
+    text-align: center;
+}
+
+header > img {
+    width: 7em;
+}
+
+form {
+    width: 30em;
+}
+
+input:focus {
+    outline: none;
+}
+
+#submitBtn {
+    margin-top: 1em;
+    text-align: center;
+}
+
+p {
+    margin-top: 1em;
+    text-align: center;
+}

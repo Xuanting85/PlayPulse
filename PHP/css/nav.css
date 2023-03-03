@@ -1,0 +1,26 @@
+.logo {
+    width: 3em;
+}
+
+.nav-link {
+    color: white !important;
+}
+
+.active > .nav-link {
+    color: darkgrey !important;
+    cursor: default;
+    pointer-events: none;
+}
+
+.collapseBtn > i {
+    color: white;
+}
+
+.nav-link > i {
+    font-size: 1.3em;
+}
+
+footer {
+    margin-top: 2em;
+    padding: 0.5em;
+}
