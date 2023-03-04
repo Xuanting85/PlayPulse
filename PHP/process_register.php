@@ -1,110 +1,122 @@
 <head>
-    <title>Sign-up Confirmation</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" 
-          href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" 
-          integrity= "sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" 
-          crossorigin="anonymous">
-    <link rel="stylesheet" href="css/nav.css">
-    <link rel="stylesheet" href="css/confirm_signup.css">
-
-    <!--jQuery-->
-    <script defer src="https://code.jquery.com/jquery-3.4.1.min.js" 
-            integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" 
-            crossorigin="anonymous">
-    </script>
-
-    <!--Bootstrap JS-->
-    <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js" 
-            integrity="sha384-6khuMg9gaYr5AxOqhkVIODVIvm9ynTT5J4V1cfthmT+emCG6yVmEZsRHdxlotUnm"
-            crossorigin="anonymous">
-    </script>
-
-    <script src="https://kit.fontawesome.com/b24d7d049d.js" 
-            crossorigin="anonymous">
-    </script>
+    <?php include "head.inc.php"; ?>
 </head>
-
 <body>
-    <?php
-    include "navigation.php";
-    ?>
+    <?php include "nav.inc.php" ?>
 
-    <?php
-    $email = $errorMsg = "";
-    $success = true;
-    if (empty($_POST["email"])) {
-        $errorMsg .= "Email is required.<br>";
-        $success = false;
-    } else {
-        $email = sanitize_input($_POST["email"]);
-// Additional check to make sure e-mail address is well-formed.
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $errorMsg .= "Invalid email format.<br>";
-            $success = false;
+    <main class="container">
+        <?php
+        // Initialize variables
+        $lname = $email = $pwd = $pwd_confirm = $errorMsg = "";
+        $success = true;
+
+        // First name
+        if (!empty($_POST["fname"])) {
+            $fname = sanitize_input($_POST["fname"]);
         }
-    }
 
-    if (empty($_POST["fname"])) {
-        $errorMsg .= "First name is required.<br>";
-        $success = false;
-    } else {
-        $fname = $_POST["fname"];
-    }
-
-    if (empty($_POST["lname"])) {
-        $errorMsg .= "Last name is required.<br>";
-        $success = false;
-    } else {
-        $lname = $_POST["lname"];
-    }
-
-    if (empty($_POST["contact"])) {
-        $errorMsg .= "Contact number is required.<br>";
-        $success = false;
-    } else {
-        $contact = $_POST["contact"];
-    }
-
-    if (empty($_POST["password"])) {
-        $errorMsg .= "Password is required.<br>";
-        $success = false;
-    } else {
-        $password = $_POST["password"];
-    }
-
-    if (empty($_POST["password_cnfm"])) {
-        $errorMsg .= "Confirmation password is required.<br>";
-        $success = false;
-    } else {
-        //Check that password is same as confirmation password 
-        if ($_POST["password"] != $_POST["password_cnfm"]) {
-            $errorMsg .= "Passwords do no match!.<br>";
+        // Validate last name
+        if (empty($_POST["lname"])) {
+            $errorMsg .= "Last name is required.<br>";
             $success = false;
+        } else {
+            $lname = sanitize_input($_POST["lname"]);
         }
-    }
 
-    if ($success) {
-        echo "<h3>Your registration is successful!</h4>";
-        echo "<h4>Thank you for signing up!!</h4>";
-        echo "<a href='login.php' class='button'>Log in</a>";
-    } else {
-        echo "<h4>The following input errors were detected:</h4>";
-        echo "<p>" . $errorMsg . "</p>";
-        echo "<a href='signup.php' class='button'>Return to Sign Up</a>";
-    }
+        // Validate email
+        if (empty($_POST["email"])) {
+            $errorMsg .= "Email is required.<br>";
+            $success = false;
+        } else {
+            $email = sanitize_input($_POST["email"]);
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $errorMsg .= "Invalid email format.<br>";
+                $success = false;
+            }
+        }
 
-//Helper function that checks input for malicious or unwanted content.
-    function sanitize_input($data) {
-        $data = trim($data);
-        $data = stripslashes($data);
-        $data = htmlspecialchars($data);
-        return $data;
-    }
-    ?>
+        // Validate password
+        if (empty($_POST["pwd"])) {
+            $errorMsg .= "Password is required.<br>";
+            $success = false;
+        } elseif (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,12}$/", $_POST["pwd"])) {
+            $errorMsg .= "Password must be 8 to 12 characters long <br> should contain at least one uppercase letter, one lowercase letter, and one number.<br>";
+            $success = false;
+        } else {
+            $pwd = $_POST["pwd"];
+        }
 
-    <?php
-    include "footer.php";
-    ?>
+        // Validate confirm password
+        if (empty($_POST["pwd_confirm"])) {
+            $errorMsg .= "Confirm password is required.<br>";
+            $success = false;
+        } else {
+            $pwd_confirm = $_POST["pwd_confirm"];
+            if ($pwd !== $pwd_confirm) {
+                $errorMsg .= "Passwords do not match.<br>";
+                $success = false;
+            } else {
+                $pwd_hashed = password_hash($pwd, PASSWORD_DEFAULT); // assign hashed password to $pwd_hashed
+            }
+        }
+
+        if ($success) {
+            // Save member data into database
+//            saveMemberToDB();
+
+            echo "<h1>Registration successful!</h1>";
+            echo "<h3>Thank you for signing up, " . $fname . " " . $lname . "</h3>";
+            // Registration successful, redirect to login page
+            echo "<a class='btn btn-success' href='login.php' role='button'>Redirect to Login</a>";
+        } else {
+            echo "<h1>Oops!</h1>";
+            echo "<h3>The following input errors were detected:</h3>";
+            echo "<p>" . $errorMsg . "</p>";
+            // Registration unsuccessful, redirect to register page
+            echo "<a class='btn btn-danger' href='register.php' role='button'>Return to Sign Up</a>";
+        }
+
+        // Helper function to sanitize input
+        function sanitize_input($data) {
+            $data = trim($data);
+            $data = stripslashes($data);
+            $data = htmlspecialchars($data);
+            return $data;
+        }
+
+        /* ================================================ Comment out first ================================================ */
+        /*
+         * Helper function to write the member data to the DB
+         */
+
+//        function saveMemberToDB() {
+//            global $fname, $lname, $email, $pwd_hashed, $errorMsg, $success;
+//
+//            // Create database connection.
+//            $config = parse_ini_file('../../private/db-config.ini');
+//            $conn = new mysqli($config['servername'], $config['username'],
+//                    $config['password'], $config['dbname']);
+//
+//            // Check connection
+//            if ($conn->connect_error) {
+//                $errorMsg = "Connection failed: " . $conn->connect_error;
+//                $success = false;
+//            } else {
+//                // Prepare the statement:
+//                $stmt = $conn->prepare("INSERT INTO world_of_pets_members (fname, lname, email, password) VALUES (?, ?, ?, ?)");
+//
+//                // Bind & execute the query statement:
+//                $stmt->bind_param("ssss", $fname, $lname, $email, $pwd_hashed);
+//                if (!$stmt->execute()) {
+//                    $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
+//                    $success = false;
+//                }
+//                $stmt->close();
+//            }
+//            $conn->close();
+//        }
+        ?>
+    </main>
+
+    <?php include "footer.inc.php"; ?>
 </body>

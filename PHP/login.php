@@ -16,7 +16,7 @@
         <main>
             <div class="row justify-content-center">
                 <div>
-                    <form class="mt-3" action="#" method="POST">
+                    <form class="mt-3" action="process_login.php" method="POST">
                         <div class="form-group">
                             <label for="email">Email:</label>
                             <input class="form-control" type="email" id="email" name="email" placeholder="Enter your email" maxlength="45" required>

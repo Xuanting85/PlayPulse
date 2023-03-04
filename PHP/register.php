@@ -1,121 +1,64 @@
 <head>
     <?php include "head.inc.php"; ?>
+    <link rel="stylesheet" href="css/register.css">
 </head>
+
 <body>
     <?php include "nav.inc.php" ?>
 
-    <main class="container">
-        <?php
-        // Initialize variables
-        $lname = $email = $pwd = $pwd_confirm = $errorMsg = "";
-        $success = true;
+    <header class="mt-4">
+        <img src="images/logo.png">
+        <h2><b>Sign-up</b></h2>
+        <p>Signup for your free account below!</p>
+        <p>Already have an account? <a href="signup.html">Go to Login page</a></p>
+    </header>
 
-        // First name
-        if (!empty($_POST["fname"])) {
-            $fname = sanitize_input($_POST["fname"]);
-        }
+    <main>
+        <div class="row justify-content-center">
+            <div>
+                <form class="mt-3" action="confirm_register.php" method="POST">
+                    <div class="form-group">
+                        <label for="fname">First Name:</label>
+                        <input class="form-control" type="text" id="fname" name="fname" placeholder="Enter your First Name" maxlength="45">
+                    </div>
+                    <div class="form-group">
+                        <label for="lname">Last Name*:</label>
+                        <input class="form-control" type="text" id="lname" name="lname" placeholder="Enter your Last Name" maxlength="45" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email*:</label>
+                        <input class="form-control" type="email" id="email" name="email" placeholder="Enter your email" maxlength="45" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact">Contact Number*:</label>
+                        <input class="form-control" type="tel" pattern="[0-9]{4} [0-9]{4}" id="contact" name="contact" placeholder="E.g. 6152 7151" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password*:</label>
+                        <input class="form-control" type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password_cnfm">Confirm Password*:</label>
+                        <input class="form-control" type="password" id="password_cnfm" name="password_cnfm" placeholder="Re-enter your password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile_pic">Profile Picture:</label>
+                        <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="profile_pic" name="profile_pic">
+                    </div>
+                    <p class="disclaimer">* Required Field</p>
+                    <div class="form-check">
+                        <label>
+                            <input type="checkbox" name="agree">
+                            I agree to the terms and conditions
+                        </label>                    
+                    </div>
+                    <div id="submitBtn">
+                        <button class="btn btn-secondary rounded-lg" type="submit">Next</button>
+                    </div>
+                </form>
+            </div>
+        </div>
 
-        // Validate last name
-        if (empty($_POST["lname"])) {
-            $errorMsg .= "Last name is required.<br>";
-            $success = false;
-        } else {
-            $lname = sanitize_input($_POST["lname"]);
-        }
-
-        // Validate email
-        if (empty($_POST["email"])) {
-            $errorMsg .= "Email is required.<br>";
-            $success = false;
-        } else {
-            $email = sanitize_input($_POST["email"]);
-            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                $errorMsg .= "Invalid email format.<br>";
-                $success = false;
-            }
-        }
-
-        // Validate password
-        if (empty($_POST["pwd"])) {
-            $errorMsg .= "Password is required.<br>";
-            $success = false;
-        } elseif (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,12}$/", $_POST["pwd"])) {
-            $errorMsg .= "Password must be 8 to 12 characters long <br> should contain at least one uppercase letter, one lowercase letter, and one number.<br>";
-            $success = false;
-        } else {
-            $pwd = $_POST["pwd"];
-        }
-
-        // Validate confirm password
-        if (empty($_POST["pwd_confirm"])) {
-            $errorMsg .= "Confirm password is required.<br>";
-            $success = false;
-        } else {
-            $pwd_confirm = $_POST["pwd_confirm"];
-            if ($pwd !== $pwd_confirm) {
-                $errorMsg .= "Passwords do not match.<br>";
-                $success = false;
-            } else {
-                $pwd_hashed = password_hash($pwd, PASSWORD_DEFAULT); // assign hashed password to $pwd_hashed
-            }
-        }
-
-        if ($success) {
-            // Save member data into database
-//            saveMemberToDB();
-
-            echo "<h1>Registration successful!</h1>";
-            echo "<h3>Thank you for signing up, " . $fname . " " . $lname . "</h3>";
-            // Registration successful, redirect to login page
-            echo "<a class='btn btn-success' href='login.php' role='button'>Redirect to Login</a>";
-        } else {
-            echo "<h1>Oops!</h1>";
-            echo "<h3>The following input errors were detected:</h3>";
-            echo "<p>" . $errorMsg . "</p>";
-            // Registration unsuccessful, redirect to register page
-            echo "<a class='btn btn-danger' href='register.php' role='button'>Return to Sign Up</a>";
-        }
-
-        // Helper function to sanitize input
-        function sanitize_input($data) {
-            $data = trim($data);
-            $data = stripslashes($data);
-            $data = htmlspecialchars($data);
-            return $data;
-        }
-
-        /* ================================================ Comment out first ================================================ */
-        /*
-         * Helper function to write the member data to the DB
-         */
-
-//        function saveMemberToDB() {
-//            global $fname, $lname, $email, $pwd_hashed, $errorMsg, $success;
-//
-//            // Create database connection.
-//            $config = parse_ini_file('../../private/db-config.ini');
-//            $conn = new mysqli($config['servername'], $config['username'],
-//                    $config['password'], $config['dbname']);
-//
-//            // Check connection
-//            if ($conn->connect_error) {
-//                $errorMsg = "Connection failed: " . $conn->connect_error;
-//                $success = false;
-//            } else {
-//                // Prepare the statement:
-//                $stmt = $conn->prepare("INSERT INTO world_of_pets_members (fname, lname, email, password) VALUES (?, ?, ?, ?)");
-//
-//                // Bind & execute the query statement:
-//                $stmt->bind_param("ssss", $fname, $lname, $email, $pwd_hashed);
-//                if (!$stmt->execute()) {
-//                    $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
-//                    $success = false;
-//                }
-//                $stmt->close();
-//            }
-//            $conn->close();
-//        }
-        ?>
     </main>
 
     <?php include "footer.inc.php"; ?>

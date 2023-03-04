@@ -17,41 +17,41 @@
         <main>
             <div class="row justify-content-center">
                 <div>
-                    <form class="mt-3" action="process_register.html" method="POST">
+                    <form class="mt-3" action="process_register.php" method="POST">
                         <div class="form-group row">
                             <label for="staticFname" class="col-sm-4 col-form-label"><b>First Name</b></label>
                             <div class="col-sm-8">
-                                <input type="text" readonly class="form-control-plaintext" id="staticFname" value="Troy Scott">
+                                <input type="text" readonly class="form-control-plaintext" id="staticFname" value="<?php echo $_POST['fname'] ?>">
                             </div>
                         </div>
                         <div class="form-group row">
                             <label for="staticLname" class="col-sm-4 col-form-label"><b>Last Name</b></label>
                             <div class="col-sm-8">
-                                <input type="text" readonly class="form-control-plaintext" id="staticLname" value="Jones">
+                                <input type="text" readonly class="form-control-plaintext" id="staticLname" value="<?php echo $_POST['lname'] ?>">
                             </div>
                         </div>
                         <div class="form-group row">
                             <label for="staticEmail" class="col-sm-4 col-form-label"><b>Email</b></label>
                             <div class="col-sm-8">
-                                <input type="text" readonly class="form-control-plaintext" id="staticEmail" value="scottJones123@gmail.com">
+                                <input type="text" readonly class="form-control-plaintext" id="staticEmail" value="<?php echo $_POST['email'] ?>">
                             </div>
                         </div>
                         <div class="form-group row">
                             <label for="staticContact" class="col-sm-4 col-form-label"><b>Contact Number</b></label>
                             <div class="col-sm-8">
-                                <input type="text" readonly class="form-control-plaintext" id="staticContact" value="6152 6161">
+                                <input type="text" readonly class="form-control-plaintext" id="staticContact" value="<?php echo $_POST['contact'] ?>">
                             </div>
                         </div>
                         <div class="form-group row">
                             <label for="staticPic" class="col-sm-4 col-form-label"><b>Profile Pic</b></label>
                             <div class="col-sm-8">
-                                <input type="text" readonly class="form-control-plaintext" id="staticPic" value="myPic.jpg">
+                                <input type="text" readonly class="form-control-plaintext" id="staticPic" value="<?php echo $_POST['profile_pic'] ?>">
                             </div>
                         </div>
                         <div class="form-group row">
                             <label for="staticPwd" class="col-sm-4 col-form-label"><b>Password</b></label>
                             <div class="col-sm-8">
-                                <input type="password" readonly class="form-control-plaintext" id="staticPwd" value="ajskasbhabshn">
+                                <input type="password" readonly class="form-control-plaintext" id="staticPwd" value="<?php echo $_POST['password'] ?>">
                             </div>
                         </div>
                         <div id="submitBtn">
