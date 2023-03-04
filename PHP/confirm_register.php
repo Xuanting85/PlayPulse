@@ -56,6 +56,7 @@
                         </div>
                         <div id="submitBtn">
                             <button class="btn btn-secondary rounded-lg" type="submit">Submit</button>
+                            <a href="register.php" class="btn btn-secondary rounded-lg">Back</a>
                         </div>
                     </form>
                 </div>
