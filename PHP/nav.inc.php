@@ -1,3 +1,7 @@
+<?php
+    session_start();
+?>
+
 <nav class="navbar sticky-top navbar-expand-sm navbar-light bg-dark">
     <a class="navbar-brand" href="index.php">
         <img class="logo" src="images/logo.png"/>
