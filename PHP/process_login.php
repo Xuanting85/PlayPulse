@@ -26,18 +26,19 @@
         }
 
         // Validate password
-        if (empty($_POST["pwd"])) {
+        if (empty($_POST["password"])) {
             $errorMsg .= "Password is required.<br>";
             $success = false;
         } else {
-            $pwd = $_POST["pwd"];
+            $pwd = $_POST["password"];
         }
+        //authenticateUser();
 
         if ($success) {
-//            authenticateUser();
             if ($success) {
                 // Login successful, display user info
                 $_SESSION['loggedin'] = true;
+                $_SESSION['user'] = "Ang Jia Yu";
                 echo "<h1>Login successful!</h1>";
                 echo "<h3>Welcome back, " . $fname . " " . $lname . "</h3>";
                 echo "<a class='btn btn-success' href='index.php' role='button'>Redirect to Home</a>";
@@ -64,7 +65,6 @@
             return $data;
         }
 
-        /* ================================================ Comment out first ================================================ */
         /*
          * Helper function to authenticate the login.
          */
@@ -83,12 +83,13 @@
 //                $success = false;
 //            } else {
 //                // Prepare the statement:
-//                $stmt = $conn->prepare("SELECT * FROM world_of_pets_members WHERE email=?");
+//                $stmt = $conn->prepare("SELECT * FROM play_pulse_members WHERE email=?");
 //
 //                // Bind & execute the query statement:
 //                $stmt->bind_param("s", $email);
 //                $stmt->execute();
 //                $result = $stmt->get_result();
+//                    echo "<h1>".$stmt->get_result()."</h1>";
 //                if ($result->num_rows > 0) {
 //                    // Note that email field is unique, so should only have one row in the result set.
 //                    $row = $result->fetch_assoc();
