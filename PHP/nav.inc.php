@@ -1,7 +1,3 @@
-<?php
-    session_start();
-?>
-
 <nav class="navbar sticky-top navbar-expand-sm navbar-light bg-dark">
     <a class="navbar-brand" href="index.php">
         <img class="logo" src="images/logo.png"/>
@@ -35,8 +31,10 @@
             </li>
             <?php
                 session_start();
-                if($_SESSION["loggedin"]){
-                    echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"login.html\">".$_SESSION['user']."</a></li>";
+                if(isset($_SESSION["loggedin"])){
+                    if($_SESSION["loggedin"]){
+                        echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"login.html\">".$_SESSION['user']."</a></li>";
+                    }
                 }
             ?>
             <li class="nav-item">
