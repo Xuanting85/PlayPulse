@@ -1,21 +1,51 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <?php include "head.inc.php";?>
+        <?php include "head.inc.php"; ?>
         <link rel="stylesheet" href="css/main.css">
         <title>PlayPulse - Home</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     </head>
     <body>
-        <?php include "nav.inc.php"?>
+        <?php include "nav.inc.php" ?>
 
-        <header style="border: 1px solid black; margin-top:10px;">
-            Header here
-        </header>
+        <div id="myCarousel" class="carousel slide" data-ride="carousel">
+            <!-- Indicators -->
+            <ol class="carousel-indicators">
+                <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                <li data-target="#myCarousel" data-slide-to="1"></li>
+                <li data-target="#myCarousel" data-slide-to="2"></li>
+            </ol>
 
-        <main style="border: 1px solid black; margin-top:10px;">
-            Main body here
-        </main>
+            <!-- Wrapper for slides -->
+            <div class="carousel-inner">
+                <div class="item active">
+                    <img src="images/assassin.png" alt="Assassin's Creed">
+                </div>
 
-        <?php include "footer.inc.php";?>
+                <div class="item">
+                    <img src="images/cod.png" alt="Call of Duty">
+                </div>
+
+                <div class="item">
+                    <img src="images/csgo.png" alt="Counter Strike Global Offensive">
+                </div>
+            </div>
+
+            <!-- Left and right controls -->
+            <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+                <span class="glyphicon glyphicon-chevron-left"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="right carousel-control" href="#myCarousel" data-slide="next">
+                <span class="glyphicon glyphicon-chevron-right"></span>
+                <span class="sr-only">Next</span>
+            </a>
+        </div>
+
+        <?php include "footer.inc.php"; ?>
     </body>
 </html>
