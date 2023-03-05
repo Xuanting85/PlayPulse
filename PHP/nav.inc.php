@@ -26,20 +26,21 @@
             <li class="nav-item">
                 <a class="nav-link" href="cart.php"><i class="fa-solid fa-cart-shopping"></i></a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link" href="login.php"><i class="fa-solid fa-user"></i></a>
-            </li>
             <?php
             session_start();
             if (isset($_SESSION["loggedin"])) {
                 if ($_SESSION["loggedin"]) {
-                    echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"login.html\">" . $_SESSION['user'] . "</a></li>";
+                    echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"profile.php\"><i class=\"fa-solid fa-user\"></i></a></li>";
+                    echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">" . $_SESSION['user'] . "</a></li>";
+                    echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"logout.php\"><i class=\"fa-solid fa-right-to-bracket\"></i></a></li>";
+                } else {
+                    echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"login.php\"><i class=\"fa-solid fa-user\"></i></a></li>";
                 }
+            } else {
+                echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"login.php\"><i class=\"fa-solid fa-user\"></i></a></li>";
             }
             ?>
-            <li class="nav-item">
-                <a class="nav-link" href="register.php"><i class="fa-solid fa-right-to-bracket"></i></a>
-            </li>
+            
         </ul>
     </div>
 </nav>
