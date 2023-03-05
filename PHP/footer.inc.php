@@ -16,10 +16,10 @@
         </section>
         <section id="Payment Methods">
             <p>We accept</p>
-               <i class="fa fa-paypal"></i>
-               <i class="fa fa-cc-amex"></i>
-               <i class="fa fa-cc-mastercard"></i>
-               <i class="fa fa-cc-visa"></i>
+            <i class="fa fa-paypal"></i>
+            <i class="fa fa-cc-amex"></i>
+            <i class="fa fa-cc-mastercard"></i>
+            <i class="fa fa-cc-visa"></i>
         </section>
     </div>
     <p>Copyright &copy; 2023 PlayPulse</p>

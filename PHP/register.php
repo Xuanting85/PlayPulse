@@ -19,38 +19,45 @@
                 <form class="mt-3" action="confirm_register.php" method="POST">
                     <div class="form-group">
                         <label for="fname">First Name:</label>
-                        <input class="form-control" type="text" id="fname" name="fname" placeholder="Enter your First Name" maxlength="45">
+                        <input class="form-control" type="text" id="fname" name="fname"
+                            placeholder="Enter your First Name" maxlength="45">
                     </div>
                     <div class="form-group">
                         <label for="lname">Last Name*:</label>
-                        <input class="form-control" type="text" id="lname" name="lname" placeholder="Enter your Last Name" maxlength="45" required>
+                        <input class="form-control" type="text" id="lname" name="lname"
+                            placeholder="Enter your Last Name" maxlength="45" required>
                     </div>
                     <div class="form-group">
                         <label for="email">Email*:</label>
-                        <input class="form-control" type="email" id="email" name="email" placeholder="Enter your email" maxlength="45" required>
+                        <input class="form-control" type="email" id="email" name="email" placeholder="Enter your email"
+                            maxlength="45" required>
                     </div>
                     <div class="form-group">
                         <label for="contact">Contact Number*:</label>
-                        <input class="form-control" type="tel" pattern="[0-9]{4} [0-9]{4}" id="contact" name="contact" placeholder="E.g. 6152 7151" required>
+                        <input class="form-control" type="tel" pattern="[0-9]{4} [0-9]{4}" id="contact" name="contact"
+                            placeholder="E.g. 6152 7151" required>
                     </div>
                     <div class="form-group">
                         <label for="password">Password*:</label>
-                        <input class="form-control" type="password" id="password" name="password" placeholder="Enter your password" required>
+                        <input class="form-control" type="password" id="password" name="password"
+                            placeholder="Enter your password" required>
                     </div>
                     <div class="form-group">
                         <label for="password_cnfm">Confirm Password*:</label>
-                        <input class="form-control" type="password" id="password_cnfm" name="password_cnfm" placeholder="Re-enter your password" required>
+                        <input class="form-control" type="password" id="password_cnfm" name="password_cnfm"
+                            placeholder="Re-enter your password" required>
                     </div>
                     <div class="form-group">
                         <label for="profile_pic">Profile Picture:</label>
-                        <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="profile_pic" name="profile_pic">
+                        <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="profile_pic"
+                            name="profile_pic">
                     </div>
                     <p class="disclaimer">* Required Field</p>
                     <div class="form-check">
                         <label>
                             <input type="checkbox" name="agree">
                             I agree to the terms and conditions
-                        </label>                    
+                        </label>
                     </div>
                     <div id="submitBtn">
                         <button class="btn btn-secondary rounded-lg" type="submit">Next</button>

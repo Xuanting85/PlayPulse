@@ -1,6 +1,7 @@
 <head>
     <?php include "head.inc.php"; ?>
 </head>
+
 <body>
     <?php include "nav.inc.php" ?>
 
@@ -33,7 +34,7 @@
             $pwd = $_POST["password"];
         }
         //authenticateUser();
-
+        
         if ($success) {
             if ($success) {
                 // Login successful, display user info
@@ -58,7 +59,8 @@
         }
 
         // Helper function to sanitize input
-        function sanitize_input($data) {
+        function sanitize_input($data)
+        {
             $data = trim($data);
             $data = stripslashes($data);
             $data = htmlspecialchars($data);
@@ -69,7 +71,7 @@
          * Helper function to authenticate the login.
          */
 
-//        function authenticateUser() {
+        //        function authenticateUser() {
 //            global $fname, $lname, $email, $pwd_hashed, $errorMsg, $success;
 //
 //            // Create database connection.

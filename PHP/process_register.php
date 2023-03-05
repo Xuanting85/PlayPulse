@@ -1,6 +1,7 @@
 <head>
     <?php include "head.inc.php"; ?>
 </head>
+
 <body>
     <?php include "nav.inc.php" ?>
 
@@ -63,7 +64,7 @@
         if ($success) {
             // Save member data into database
 //            saveMemberToDB();
-
+        
             echo "<h1>Registration successful!</h1>";
             echo "<h3>Thank you for signing up, " . $fname . " " . $lname . "</h3>";
             // Registration successful, redirect to login page
@@ -77,7 +78,8 @@
         }
 
         // Helper function to sanitize input
-        function sanitize_input($data) {
+        function sanitize_input($data)
+        {
             $data = trim($data);
             $data = stripslashes($data);
             $data = htmlspecialchars($data);
@@ -89,7 +91,7 @@
          * Helper function to write the member data to the DB
          */
 
-//        function saveMemberToDB() {
+        //        function saveMemberToDB() {
 //            global $fname, $lname, $email, $pwd_hashed, $errorMsg, $success;
 //
 //            // Create database connection.

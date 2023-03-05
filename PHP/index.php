@@ -3,6 +3,7 @@
     <link rel="stylesheet" href="css/main.css">
     <title>PlayPulse - Home</title>
 </head>
+
 <body>
     <?php include "nav.inc.php" ?>
 
