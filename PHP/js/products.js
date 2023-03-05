@@ -3,11 +3,6 @@ $(".addBtn").click(function () {
     alert(name + " added to cart successfully!!")
 })
 
-$(".addBtn").click(function () {
-    var name = $(this).siblings(".itemName").html();
-    alert(name + " added to cart successfully!!")
-})
-
 // Search function
 // Get the search input element
 var searchInput = $('#find');
@@ -127,4 +122,59 @@ function filterProductsByRating(rating) {
             card.style.display = "none";
         }
     }
+}
+
+const productsPerPage = 3; // Set the number of products to show per page
+const productList = document.getElementById("productContainer"); // Get the product list element
+const products = productList.children; // Get the child elements of the product list
+const numPages = Math.ceil(products.length / productsPerPage); // Calculate the number of pages needed
+
+// Generate pagination links based on number of pages
+const pagination = document.querySelector(".pagination");
+for (let i = 1; i <= numPages; i++) {
+    const li = document.createElement("li");
+    const link = document.createElement("a");
+    link.classList.add("page-link");
+    link.setAttribute("href", "#");
+    link.textContent = i;
+    li.classList.add("page-item");
+    if (i === 1) {
+        li.classList.add("active");
+    }
+    li.appendChild(link);
+    pagination.insertBefore(li, pagination.lastElementChild);
+}
+
+// Show the first page of products and hide the rest
+for (let i = productsPerPage; i < products.length; i++) {
+    products[i].classList.add("d-none");
+}
+
+// Add click event listeners to pagination links
+const pageLinks = document.querySelectorAll(".page-link");
+for (let i = 0; i < pageLinks.length; i++) {
+    // A pagination link is clicked
+    pageLinks[i].addEventListener("click", function (event) {
+        event.preventDefault();
+
+        // Determine the page number
+        const pageNum = parseInt(this.textContent);
+
+        // Calculate the range of products to show
+        const start = (pageNum - 1) * productsPerPage;
+        const end = start + productsPerPage;
+
+        // Iterates over each product and shows or hides depending if products are in specified range
+        for (let i = 0; i < products.length; i++) {
+            if (i >= start && i < end) {
+                products[i].classList.remove("d-none");
+            } else {
+                products[i].classList.add("d-none");
+            }
+        }
+        // Update active link by removing active class from previous active link and add it to the clicked link's parent node
+        const activeLink = document.querySelector(".page-item.active");
+        activeLink.classList.remove("active");
+        this.parentNode.classList.add("active");
+    });
 }
