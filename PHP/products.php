@@ -54,7 +54,7 @@
     </header>
 
     <main class="container">
-        <div class="row text-left mt-3">
+        <div class="row text-left mt-3" id="productContainer">
             <div class="card col-sm-4 pt-4" data-price="10" data-rating="4.5">
                 <figure>
                     <img class="itemImg" src="images/fortnite.png" />

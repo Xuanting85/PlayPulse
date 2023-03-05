@@ -4,28 +4,34 @@ $(".addBtn").click(function () {
 })
 
 // Search function
-function search() {
-    // Get the search input value
-    const query = document.querySelector('#find').value.trim().toLowerCase();
-    // Get all the product elements
-    const products = document.querySelectorAll('.card');
+// Get the search input element
+var searchInput = $('#find');
 
-    // Loop through the products and hide/show them based on the search query
-    products.forEach((card) => {
-        const name = card.querySelector('.itemName').textContent.trim().toLowerCase();
-        const brand = card.querySelector('.itemBrand').textContent.trim().toLowerCase();
+// Handle the change event of the search input
+searchInput.on('input', function () {
+    // Get the search query
+    var query = searchInput.val().toLowerCase();
 
-        if (name.includes(query) || brand.includes(query)) {
-            product.style.display = 'block';
-        } else {
-            product.style.display = 'none';
+    // Loop through all the product cards
+    $('.card').each(function () {
+        // Get the name of the current product card
+        var cardName = $(this).find('.itemName').text().toLowerCase();
+
+        // If the search query is empty or matches the card name, show the card
+        if (query === '' || cardName.indexOf(query) !== -1) {
+            $(this).show();
+        }
+        // Otherwise, hide the card
+        else {
+            $(this).hide();
         }
     });
-}
+});
 
-// Filters functions
-// Select the brand filter dropdown
+// Get the dropdown menu elements
 var brandFilter = $('#brand');
+var priceDropdown = document.getElementById("price");
+var ratingDropdown = document.getElementById("rating");
 
 // Handle the change event of the brand filter dropdown
 brandFilter.change(function () {
@@ -52,13 +58,10 @@ brandFilter.change(function () {
     });
 });
 
-// Get the dropdown menu element
-var priceDropdown = document.getElementById("price");
-
-// Add an event listener to the dropdown
+// Add an event listener to the price dropdown
 priceDropdown.addEventListener("change", function () {
     // Reset the other filters
-    brandFilter.value = "";
+    brandFilter.val("");
     ratingDropdown.value = "";
 
     // Get the selected price range
@@ -88,13 +91,10 @@ function filterProductsByPrice(price) {
     }
 }
 
-// Get the rating dropdown element
-var ratingDropdown = document.getElementById("rating");
-
-// Add an event listener to the dropdown
+// Add an event listener to the rating dropdown
 ratingDropdown.addEventListener("change", function () {
     // Reset the other filters
-    brandFilter.value = "";
+    brandFilter.val("");
     priceDropdown.value = "";
 
     // Get the selected rating
