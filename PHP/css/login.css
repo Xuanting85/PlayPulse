@@ -10,6 +10,10 @@ form {
     width: 30em;
 }
 
+.form-group > label {
+    font-weight: bold;
+}
+
 input:focus {
     outline: none;
 }

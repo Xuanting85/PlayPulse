@@ -6,6 +6,10 @@ header > img {
     width: 7em;
 }
 
+header > h2 {
+    margin-top: 0.5em;
+}
+
 form {
     width: 30em;
 }
