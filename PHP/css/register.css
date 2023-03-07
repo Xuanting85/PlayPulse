@@ -27,3 +27,9 @@ header > p {
     color: red;
     font-size: 0.8em;
 }
+
+.errorMsg {
+    color: red;
+    font-size: 0.8em;
+    display: none;
+}

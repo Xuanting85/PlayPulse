@@ -1,6 +1,7 @@
 <head>
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/register.css">
+    <script defer src="js/register.js"></script>
 </head>
 
 <body>
@@ -16,7 +17,7 @@
     <main>
         <div class="row justify-content-center">
             <div>
-                <form class="mt-3" action="confirm_register.php" method="POST">
+                <form class="mt-3" id="registerForm" action="confirm_register.php" method="POST" novalidate>
                     <div class="form-group">
                         <label for="fname">First Name:</label>
                         <input class="form-control" type="text" id="fname" name="fname"
@@ -34,8 +35,8 @@
                     </div>
                     <div class="form-group">
                         <label for="contact">Contact Number*:</label>
-                        <input class="form-control" type="tel" pattern="[0-9]{4} [0-9]{4}" id="contact" name="contact"
-                            placeholder="E.g. 6152 7151" required>
+                        <input class="form-control" type="tel" pattern="[0-9]{4}[0-9]{4}" id="contact" name="contact"
+                            placeholder="E.g. 61527151" required>
                     </div>
                     <div class="form-group">
                         <label for="password">Password*:</label>
@@ -46,6 +47,7 @@
                         <label for="password_cnfm">Confirm Password*:</label>
                         <input class="form-control" type="password" id="password_cnfm" name="password_cnfm"
                             placeholder="Re-enter your password" required>
+                        <span class="errorMsg">Passwords must match</span>
                     </div>
                     <div class="form-group">
                         <label for="profile_pic">Profile Picture:</label>
