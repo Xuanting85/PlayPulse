@@ -10,51 +10,56 @@
 
     <header class="mt-4 text-center">
         <h2>Products</h2>
-        <form class="form-inline my-5 my-lg-0 justify-content-center">
+        <form class="form-inline my-5 my-lg-0 mx-3 justify-content-center">
             <input class="form-control my-3" type="text" name="" id="find" placeholder="Search products here"
                 onkeyup="search()" style="width: 950px;">
-        </form>
-        <form class="d-flex my-3 justify-content-center">
-            <div class="form-group mr-3 col-sm-3">
-                <label for="brand">Brand/Developer</label>
-                <select class="form-control" id="brand">
-                    <option value="">All</option>
-                    <option value="343 industries">343 Industries</option>
-                    <option value="activision">Activision</option>
-                    <option value="blizzard ent.">Blizzard Ent</option>
-                    <option value="hidden path ent.">Hidden Path Ent</option>
-                    <option value="mojang studios">Mojang Studios</option>
-                    <option value="riot games">Riot Games</option>
-                    <option value="ubisoft">Ubisoft</option>
-                </select>
-            </div>
-            <div class="form-group mr-3 col-sm-3">
-                <label for="price">Price Range</label>
-                <select class="form-control" id="price">
-                    <option value="">All</option>
-                    <option value="0-20">$0 - $20</option>
-                    <option value="20-40">$20 - $40</option>
-                    <option value="40-60">$40 - $60</option>
-                    <option value="60-80">$60 - $80</option>
-                    <option value="80-100">$80 - $100</option>
-                </select>
-            </div>
-            <div class="form-group mr-3 col-sm-3">
-                <label for="rating">Rating</label>
-                <select class="form-control" id="rating">
-                    <option value="">All</option>
-                    <option value="5">5 stars</option>
-                    <option value="4">4 stars</option>
-                    <option value="3">3 stars</option>
-                    <option value="2">2 stars</option>
-                    <option value="1">1 star</option>
-                </select>
-            </div>
         </form>
     </header>
 
     <main class="container">
-        <div class="row text-left mt-3" id="productContainer">
+        <button id="filterBtn" class="btn btn-info" type="button" data-toggle="collapse" data-target="#filter" aria-expanded="false" aria-controls="filter">
+            <i class="fa-solid fa-filter"></i>
+        </button>
+        <div class="container collapse mt-3" id="filter">
+            <form class="row justify-content-center">
+                <div class="form-group col-sm-2">
+                    <label for="brand">Brand/Developer</label>
+                    <select class="form-control" id="brand">
+                        <option value="">All</option>
+                        <option value="343 industries">343 Industries</option>
+                        <option value="activision">Activision</option>
+                        <option value="blizzard ent.">Blizzard Ent</option>
+                        <option value="hidden path ent.">Hidden Path Ent</option>
+                        <option value="mojang studios">Mojang Studios</option>
+                        <option value="riot games">Riot Games</option>
+                        <option value="ubisoft">Ubisoft</option>
+                    </select>
+                </div>
+                <div class="form-group col-sm-2">
+                    <label for="price">Price Range</label>
+                    <select class="form-control" id="price">
+                        <option value="">All</option>
+                        <option value="0-20">$0 - $20</option>
+                        <option value="20-40">$20 - $40</option>
+                        <option value="40-60">$40 - $60</option>
+                        <option value="60-80">$60 - $80</option>
+                        <option value="80-100">$80 - $100</option>
+                    </select>
+                </div>
+                <div class="form-group col-sm-2">
+                    <label for="rating">Rating</label>
+                    <select class="form-control" id="rating">
+                        <option value="">All</option>
+                        <option value="5">5 stars</option>
+                        <option value="4">4 stars</option>
+                        <option value="3">3 stars</option>
+                        <option value="2">2 stars</option>
+                        <option value="1">1 star</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+        <div class="row text-left justify-content-center mt-3" id="productContainer">
             <div class="card col-sm-4 pt-4" data-price="10" data-rating="4.5">
                 <figure>
                     <img class="itemImg" src="images/fortnite.png" />
