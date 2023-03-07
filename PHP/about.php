@@ -12,21 +12,20 @@
     </header>
 
     <main class="container">
-        <section class="mt-3" id="description">
-            <p class="text-justify text-center">Welcome to GameStop, your one-stop-shop for all things gaming!
-                As the leading video game retailer, we offer an extensive selection of the
-                latest and greatest games, consoles, and accessories from all the major
-                gaming platforms. From blockbuster titles to indie gems, we've got it all!
-                <br><br>At GameStop, we're passionate about gaming and dedicated to providing our
-                customers with an exceptional shopping experience. Our knowledgeable staff
-                are experts in the latest gaming trends and can offer expert advice and
-                recommendations to help you find the perfect game or accessory.
-                <br><br>We also offer a variety of services, including trade-ins,
-                pre-orders, and special promotions, to help you get the most out of your
-                gaming experience. Whether you're a casual gamer or a hardcore enthusiast,
-                we've got everything you need to level up your gaming experience.
-                Shop online or visit one of our many store locations and discover why
-                GameStop is the ultimate destination for gamers.
+        <section class="mt-3 mx-3" id="description">
+            <p class="text-justify">
+                Welcome to PlayPulse, where gaming meets excitement and fun! We are a premier online gaming platform that offers a 
+                wide selection of games to players of all ages and skill levels. Our goal is to provide a diverse range of engaging 
+                games that cater to every taste and preference, ensuring that every player finds something they love. 
+                
+                <br><br>At PlayPulse, we believe that gaming should be accessible to everyone, which is why we offer our games at affordable 
+                prices. Our user-friendly interface allows players to easily browse and select their favorite games, and our secure 
+                payment system ensures that every transaction is safe and seamless.
+
+                <br><br>We are constantly updating our game library with new and exciting titles, so be sure to 
+                check back often to see what's new. Whether you're into action-packed adventures, brain-teasing puzzles, 
+                or relaxing simulations, PlayPulse has something for everyone. Our team is dedicated to providing exceptional customer service, and we are always happy to assist with any questions 
+                or concerns. Thank you for choosing PlayPulse as your go-to online gaming destination. Let the fun begin!
             </p>
         </section>
 
@@ -35,9 +34,9 @@
                 <h4>Locate us</h4>
                 <br>
                 <p>160 Paya Lebar Rd, #02-22, Singapore 409022</p>
-                <iframe id="map"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.7446319658975!2d103.88809181467013!3d1.3292599990305098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da17f6361ff46d%3A0x7f6217e75766780d!2sOrion%20%40%20Paya%20Lebar!5e0!3m2!1sen!2ssg!4v1677580113430!5m2!1sen!2ssg"
-                    allowfullscreen="" loading="lazy"></iframe>
+                <div class="embed-responsive embed-responsive-16by9">
+                    <iframe class="embed-responsive-item" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.7446319658975!2d103.88809181467013!3d1.3292599990305098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da17f6361ff46d%3A0x7f6217e75766780d!2sOrion%20%40%20Paya%20Lebar!5e0!3m2!1sen!2ssg!4v1677580113430!5m2!1sen!2ssg" allowfullscreen loading="lazy"></iframe>
+                </div>
             </section>
         </div>
     </main>
