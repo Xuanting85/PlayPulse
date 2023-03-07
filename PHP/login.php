@@ -1,6 +1,7 @@
 <head>
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/login.css">
+    <script defer src="js/login.js"></script>
     <title>PlayPulse - Login</title>
 </head>
 
@@ -13,7 +14,7 @@
 
     <main class="container">
         <div class="row mx-3 justify-content-center">
-            <form class="mt-3" action="process_login.php" method="POST">
+            <form class="mt-3" id="loginForm" action="process_login.php" method="POST">
                 <div class="form-group">
                     <label for="email">Email:</label>
                     <input class="form-control" type="email" id="email" name="email" placeholder="Enter your email"
