@@ -1,14 +1,21 @@
 <head>
     <?php include "head.inc.php"; ?>
+    <link rel="stylesheet" href="css/register.css">
 </head>
 
 <body>
     <?php include "nav.inc.php" ?>
 
+    <header class="mt-4">
+        <img src="images/logo.png">
+        <h2><b>Confirmation</b></h2>
+        <p>Confirm your particulars below</p>
+    </header>
+
     <main class="container">
         <?php
         // Initialize variables
-        $lname = $email = $pwd = $pwd_confirm = $errorMsg = "";
+        $fname = $lname = $email = $contact = $profile_pic = $pwd = $pwd_confirm = $errorMsg = "";
         $success = true;
 
         // First name
@@ -36,39 +43,96 @@
             }
         }
 
-        // Validate password
-        if (empty($_POST["pwd"])) {
-            $errorMsg .= "Password is required.<br>";
-            $success = false;
-        } elseif (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,12}$/", $_POST["pwd"])) {
-            $errorMsg .= "Password must be 8 to 12 characters long <br> should contain at least one uppercase letter, one lowercase letter, and one number.<br>";
+        // Validate contact
+        if (empty($_POST["contact"])) {
+            $errorMsg .= "Contact is required.<br>";
             $success = false;
         } else {
-            $pwd = $_POST["pwd"];
+            $contact = $_POST["contact"];
+        }
+
+        // Profile Picture
+        if (!empty($_POST["profile_pic"])) {
+            $profile_pic = $_POST["profile_pic"];
+        }
+
+
+        // Validate password
+        if (empty($_POST["password"])) {
+            $errorMsg .= "Password is required.<br>";
+            $success = false;
+        // } elseif (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,12}$/", $_POST["pwd"])) {
+        //     $errorMsg .= "Password must be 8 to 12 characters long <br> should contain at least one uppercase letter, one lowercase letter, and one number.<br>";
+        //     $success = false;
+        } else {
+            $pwd = $_POST["password"];
         }
 
         // Validate confirm password
-        if (empty($_POST["pwd_confirm"])) {
+        if (empty($_POST["password_cnfm"])) {
             $errorMsg .= "Confirm password is required.<br>";
             $success = false;
         } else {
-            $pwd_confirm = $_POST["pwd_confirm"];
-            if ($pwd !== $pwd_confirm) {
+            $pwd_confirm = $_POST["password_cnfm"];
+            if ($pwd != $pwd_confirm) {
                 $errorMsg .= "Passwords do not match.<br>";
                 $success = false;
-            } else {
-                $pwd_hashed = password_hash($pwd, PASSWORD_DEFAULT); // assign hashed password to $pwd_hashed
-            }
+            } 
         }
 
         if ($success) {
+             // assign hashed password to $pwd_hashed
+            $pwd_hashed = password_hash($pwd, PASSWORD_DEFAULT);
+
             // Save member data into database
 //            saveMemberToDB();
-        
-            echo "<h1>Registration successful!</h1>";
-            echo "<h3>Thank you for signing up, " . $fname . " " . $lname . "</h3>";
-            // Registration successful, redirect to login page
-            echo "<a class='btn btn-success' href='login.php' role='button'>Redirect to Login</a>";
+
+            // Output confirmation details
+            echo '<div class="row justify-content-center">
+    <div>
+        <form class="mt-3" action="process_register.php" method="POST"> 
+            <div class="form-group row">
+                <label for="staticFname" class="col-sm-4 col-form-label"><b>First Name</b></label>
+                <div class="col-sm-8">
+                    <input type="text" readonly class="form-control-plaintext" id="staticFname" value="' . $fname . '">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="staticLname" class="col-sm-4 col-form-label"><b>Last Name</b></label>
+                <div class="col-sm-8">
+                    <input type="text" readonly class="form-control-plaintext" id="staticLname" value="' . $lname . '">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="staticEmail" class="col-sm-4 col-form-label"><b>Email</b></label>
+                <div class="col-sm-8">
+                    <input type="text" readonly class="form-control-plaintext" id="staticEmail" value="' . $email . '">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="staticContact" class="col-sm-4 col-form-label"><b>Contact Number</b></label>
+                <div class="col-sm-8">
+                    <input type="text" readonly class="form-control-plaintext" id="staticContact" value="' . $contact . '">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="staticPic" class="col-sm-4 col-form-label"><b>Profile Pic</b></label>
+                <div class="col-sm-8">
+                    <input type="text" readonly class="form-control-plaintext" id="staticPic" value="' . $profile_pic . '">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="staticPwd" class="col-sm-4 col-form-label"><b>Password</b></label>
+                <div class="col-sm-8">
+                    <input type="password" readonly class="form-control-plaintext" id="staticPwd" value="' . $pwd_hashed . '">
+                </div>
+            </div>
+                <a class="btn btn-secondary rounded-lg" href="confirm_register.php">Submit</a>
+                <a class="btn btn-secondary rounded-lg" href="register.php">Back</a>
+        </form> 
+    </div>
+        </div>';
+
         } else {
             echo "<h1>Oops!</h1>";
             echo "<h3>The following input errors were detected:</h3>";
@@ -78,8 +142,7 @@
         }
 
         // Helper function to sanitize input
-        function sanitize_input($data)
-        {
+        function sanitize_input($data) {
             $data = trim($data);
             $data = stripslashes($data);
             $data = htmlspecialchars($data);
