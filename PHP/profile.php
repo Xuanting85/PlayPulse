@@ -18,7 +18,7 @@
 </head>
 
 <nav class="navbar sticky-top navbar-expand-sm navbar-light bg-dark">
-    <a class="navbar-brand" href="index.html">
+    <a class="navbar-brand" href="index.php">
         <img class="logo" src="images/logo.png" />
     </a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">

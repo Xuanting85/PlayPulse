@@ -128,7 +128,7 @@
                         </div>
                     </div>
                     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                        <a href="products.html" class="btn btn-lg" tabindex="-1" role="button" >View More >></a>
+                        <a href="products.php" class="btn btn-lg" tabindex="-1" role="button" >View More >></a>
                      
                     </div>
                 </div>
