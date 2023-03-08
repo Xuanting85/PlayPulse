@@ -72,7 +72,7 @@
                 
                 <div class="headerButtons mt-5">
                     <button type="button" id="cartButton" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
-                    <!-- <button type="button" id="reviewBtn" class="addBtn btn btn-secondary mt-auto"><a href="#review_content">View Reviews</a></button> -->
+                    <button type="button" id="reviewBtn" class="addBtn btn btn-secondary mt-auto"><a href="#review_content">View Reviews</a></button>
                 </div>
             </div>
         </section>
@@ -91,7 +91,7 @@
                 <div class="col-sm px-0">
                     <h4>Reviews (29)</h4>
                     <button type="button" class="btn btn-secondary mt-1" data-toggle="modal" data-target="#reviewModal">Add Review</button>
-                    <button type="button" class="btn btn-secondary mt-1"><a href="review_page.php">Add Review</a></button>
+                    <!-- <button type="button" class="btn btn-secondary mt-1"><a href="review_page.php">Add Review</a></button> -->
                 </div>
             </section>
             <section id="review_content" class="mt-5">
@@ -109,6 +109,7 @@
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-regular fa-star"></i>
+                    <small class="ml-3"><i>29/07/2022</i></small>
                 </section>
                 <article class="row pt-3">
                     <p>Mechanics are very difficult compared to other games. I'm  not perfect at them but when u get down that spray control it's quite satisfying, and the game play overall once getting down the skills is much better. Only thing is that the first bullet accuracy is sometimes quite frustrating. Other than that fantastic game would recommend. :D</p>
@@ -129,6 +130,7 @@
                     <i class="fa-regular fa-star"></i>
                     <i class="fa-regular fa-star"></i>
                     <i class="fa-regular fa-star"></i>
+                    <small class="ml-3"><i>29/07/2022</i></small>
                 </section>
                 <article class="row pt-3">
                     <p>A good game ruined with one update because devs wanted some more money for their cigarettes, many people have been thrown under the bus after grinding for months, if not years, to get free prime, only to be a couple levels away before the cash grab update, which I like to call, that forces you to pay to play with a privileged userbase or tryhard adults who invest a fortune in their gaming equipment.</p>
