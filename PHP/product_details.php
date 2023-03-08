@@ -2,10 +2,50 @@
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/product_details.css">
     <title>PlayPulse - Home</title>
+    <script defer src="js/review.js"></script>
 </head>
 
 <body>
     <?php include "nav.inc.php" ?>
+    <div class="modal fade" id="reviewModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+        <div class="modal-header">
+            <h4 class="modal-title">Review: Call of Duty</h4>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+
+        <!-- Modal body -->
+        <div class="modal-body">
+            <form class="mt-3" action="process_review.php" method="POST">
+                <div class="rating">
+                    <input type="radio" id="5" name="rating" value="5">
+                    <label for="5">☆</label>
+                    <input type="radio" id="4" name="rating" value="4">
+                    <label for="4">☆</label>
+                    <input type="radio" id="3" name="rating" value="3">
+                    <label for="3">☆</label>
+                    <input type="radio" id="2" name="rating" value="2">
+                    <label for="2">☆</label>
+                    <input type="radio" id="1" name="rating" value="1">
+                    <label for="1">☆</label>
+                </div>
+                <div class="form-group">
+                    <label for="review">Write a review:</label>
+                    <textarea class="form-control" id="review" name="review" rows="10"
+                        placeholder="Write your review (Max 1000 chars)" maxlength="1000" required></textarea>
+                </div>
+                <span id="charLeft">1000 characters remaining</span>
+                <div id="submitBtn" class="text-center mt-5">
+                    <button class="btn btn-secondary rounded-lg" type="submit">Submit</button>
+                </div>
+            </form>
+        </div>
+
+        </div>
+    </div>
+    </div>
     <main class="container">
         <section class="row text-center mt-5">
             <div class="col-sm-4 px-0">
@@ -32,7 +72,7 @@
                 
                 <div class="headerButtons mt-5">
                     <button type="button" id="cartButton" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
-                    <button type="button" id="reviewBtn" class="addBtn btn btn-secondary mt-auto"><a href="#review_content">View Reviews</a></button>
+                    <!-- <button type="button" id="reviewBtn" class="addBtn btn btn-secondary mt-auto"><a href="#review_content">View Reviews</a></button> -->
                 </div>
             </div>
         </section>
@@ -50,6 +90,7 @@
             <section class="row text-left mt-5">
                 <div class="col-sm px-0">
                     <h4>Reviews (29)</h4>
+                    <button type="button" class="btn btn-secondary mt-1" data-toggle="modal" data-target="#reviewModal">Add Review</button>
                     <button type="button" class="btn btn-secondary mt-1"><a href="review_page.php">Add Review</a></button>
                 </div>
             </section>
