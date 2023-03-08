@@ -46,45 +46,53 @@
             And of course, venture with newly-forged weapons. After the events of chapter 3's finale, a new island has formed. Venture to places like the citadel of "The Ageless", the shattered slabs
              mining facility, the brutal bastion among the mountains, and more.</p>
         </section>
-        <section id="review_content" class="mt-5">
-            <figure class="row text-left">
-                <div class="col-sm-2 px-0">
-                    <img src="images/cod.png" class="profile_pic">
+        <section id="reviews">
+            <section class="row text-left mt-5">
+                <div class="col-sm px-0">
+                    <h4>Reviews (29)</h4>
+                    <button type="button" class="btn btn-secondary mt-1"><a href="review_page.php">Add Review</a></button>
                 </div>
-                <div class="col-sm-10 my-auto">
-                    <figcaption><b>Ang Jia Yu</b></figcaption>
-                </div>
-            </figure>
-            <section class="row">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-regular fa-star"></i>
             </section>
-            <article class="row pt-3">
-                <p>Mechanics are very difficult compared to other games. I'm  not perfect at them but when u get down that spray control it's quite satisfying, and the game play overall once getting down the skills is much better. Only thing is that the first bullet accuracy is sometimes quite frustrating. Other than that fantastic game would recommend. :D</p>
-            </article>
-        </section>
-        <section id="review_content" class="mt-5">
-            <figure class="row text-left">
-                <div class="col-sm-2 px-0">
-                    <img src="images/valorant.png" class="profile_pic">
-                </div>
-                <div class="col-sm-10 my-auto">
-                    <figcaption><b>Teo Xuanting</b></figcaption>
-                </div>
-            </figure>
-            <section class="row">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
-                <i class="fa-regular fa-star"></i>
+            <section id="review_content" class="mt-5">
+                <figure class="row text-left">
+                    <div class="col-sm-2 px-0">
+                        <img src="images/cod.png" class="profile_pic">
+                    </div>
+                    <div class="col-sm-10 my-auto">
+                        <figcaption><b>Ang Jia Yu</b></figcaption>
+                    </div>
+                </figure>
+                <section class="row">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                </section>
+                <article class="row pt-3">
+                    <p>Mechanics are very difficult compared to other games. I'm  not perfect at them but when u get down that spray control it's quite satisfying, and the game play overall once getting down the skills is much better. Only thing is that the first bullet accuracy is sometimes quite frustrating. Other than that fantastic game would recommend. :D</p>
+                </article>
             </section>
-            <article class="row pt-3">
-                <p>A good game ruined with one update because devs wanted some more money for their cigarettes, many people have been thrown under the bus after grinding for months, if not years, to get free prime, only to be a couple levels away before the cash grab update, which I like to call, that forces you to pay to play with a privileged userbase or tryhard adults who invest a fortune in their gaming equipment.</p>
-            </article>
+            <section id="review_content" class="mt-5">
+                <figure class="row text-left">
+                    <div class="col-sm-2 px-0">
+                        <img src="images/valorant.png" class="profile_pic">
+                    </div>
+                    <div class="col-sm-10 my-auto">
+                        <figcaption><b>Teo Xuanting</b></figcaption>
+                    </div>
+                </figure>
+                <section class="row">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                </section>
+                <article class="row pt-3">
+                    <p>A good game ruined with one update because devs wanted some more money for their cigarettes, many people have been thrown under the bus after grinding for months, if not years, to get free prime, only to be a couple levels away before the cash grab update, which I like to call, that forces you to pay to play with a privileged userbase or tryhard adults who invest a fortune in their gaming equipment.</p>
+                </article>
+            </section>
         </section>
     </main>
     <?php include "footer.inc.php"; ?>

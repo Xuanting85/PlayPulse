@@ -18,9 +18,6 @@
             <li class="nav-item">
                 <a class="nav-link" href="about.php">About Us</a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link" href="review_page.php">Review</a>
-            </li>
         </ul>
         <ul class="d-flex navbar-nav">
             <li class="nav-item">
