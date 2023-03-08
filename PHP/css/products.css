@@ -12,6 +12,11 @@ figure {
     aspect-ratio: 1/1;
 }
 
+a, a:hover {
+    text-decoration: none;
+    color: inherit;
+}
+
 .itemName {
     font-weight: bold;
 }

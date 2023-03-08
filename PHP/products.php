@@ -69,7 +69,7 @@
                     <h6 class="itemName">Fortnite</h6>
                     <small class="itemRating"><i class="fa fa-star"></i> 4.5</small>
                     <p class="itemPrice"><i>USD $10.00</i></p>
-                    <button type="button" class="showDetailsBtn btn btn-info mt-auto">View Product</button>
+                    <button type="button" class="showDetailsBtn btn btn-info mt-auto"><a href="product_details.php">View Product</a></button>
                     <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
@@ -82,8 +82,8 @@
                     <h6 class="itemName">Call of Duty: Infinite Warfare</h6>
                     <small class="itemRating"><i class="fa fa-star"></i> 4</small>
                     <p class="itemPrice"><i>USD $59.99</i></p>
-                    <button type="button" class="showDetailsBtn btn btn-info mt-auto">View Product</button>
-                    <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                    <button type="button" class="showDetailsBtn btn btn-info mt-auto"><a href="product_details.php">View Product</a></button>
+                    <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="20" data-rating="5">
@@ -95,8 +95,8 @@
                     <h6 class="itemName">Valorant</h6>
                     <small class="itemRating"><i class="fa fa-star"></i> 5</small>
                     <p class="itemPrice"><i>USD $20.00</i></p>
-                    <button type="button" class="showDetailsBtn btn btn-info mt-auto">View Product</button>
-                    <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                    <button type="button" class="showDetailsBtn btn btn-info mt-auto"><a href="product_details.php">View Product</a></button>
+                    <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="20" data-rating="3.9">
@@ -108,8 +108,8 @@
                     <h6 class="itemName">Counter Strike: Global Offensive</h6>
                     <small class="itemRating"><i class="fa fa-star"></i> 3.9</small>
                     <p class="itemPrice"><i>USD $20.00</i></p>
-                    <button type="button" class="showDetailsBtn btn btn-info mt-auto">View Product</button>
-                    <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                    <button type="button" class="showDetailsBtn btn btn-info mt-auto"><a href="product_details.php">View Product</a></button>
+                    <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="17" data-rating="2.5">
@@ -121,8 +121,8 @@
                     <h6 class="itemName">Halo</h6>
                     <small class="itemRating"><i class="fa fa-star"></i> 2.5</small>
                     <p class="itemPrice"><i>USD $17.00</i></p>
-                    <button type="button" class="showDetailsBtn btn btn-info mt-auto">View Product</button>
-                    <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                    <button type="button" class="showDetailsBtn btn btn-info mt-auto"><a href="product_details.php">View Product</a></button>
+                    <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="33" data-rating="0">
@@ -134,8 +134,8 @@
                     <h6 class="itemName">Rainbow Six: Siege</h6>
                     <small class="itemRating"><i class="fa fa-star"></i> 0</small>
                     <p class="itemPrice"><i>USD $33.00</i></p>
-                    <button type="button" class="showDetailsBtn btn btn-info mt-auto">View Product</button>
-                    <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                    <button type="button" class="showDetailsBtn btn btn-info mt-auto"><a href="product_details.php">View Product</a></button>
+                    <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="55" data-rating="5">
@@ -147,8 +147,8 @@
                     <h6 class="itemName">Minecraft</h6>
                     <small class="itemRating"><i class="fa fa-star"></i> 5</small>
                     <p class="itemPrice"><i>USD $55.00</i></p>
-                    <button type="button" class="showDetailsBtn btn btn-info mt-auto">View Product</button>
-                    <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                    <button type="button" class="showDetailsBtn btn btn-info mt-auto"><a href="product_details.php">View Product</a></button>
+                    <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="59" data-rating="1">
@@ -160,8 +160,8 @@
                     <h6 class="itemName">Assassin's Creed Mirage</h6>
                     <small class="itemRating"><i class="fa fa-star"></i> 1</small>
                     <p class="itemPrice"><i>USD $59.00</i></p>
-                    <button type="button" class="showDetailsBtn btn btn-info mt-auto">View Product</button>
-                    <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                    <button type="button" class="showDetailsBtn btn btn-info mt-auto"><a href="product_details.php">View Product</a></button>
+                    <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="29.99" data-rating="0">
@@ -173,8 +173,8 @@
                     <h6 class="itemName">Ruined King: A League of Legends Story</h6>
                     <small class="itemRating"><i class="fa fa-star"></i> 0</small>
                     <p class="itemPrice"><i>USD $29.99</i></p>
-                    <button type="button" class="showDetailsBtn btn btn-info mt-auto">View Product</button>
-                    <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                    <button type="button" class="showDetailsBtn btn btn-info mt-auto"><a href="product_details.php">View Product</a></button>
+                    <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="14.99" data-rating="2.9">
@@ -186,8 +186,8 @@
                     <h6 class="itemName">Racoon Lagoon</h6>
                     <small class="itemRating"><i class="fa fa-star"></i> 2.9</small>
                     <p class="itemPrice"><i>USD $14.99</i></p>
-                    <button type="button" class="showDetailsBtn btn btn-info mt-auto">View Product</button>
-                    <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                    <button type="button" class="showDetailsBtn btn btn-info mt-auto"><a href="product_details.php">View Product</a></button>
+                    <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="29.99" data-rating="3.6">
@@ -199,8 +199,8 @@
                     <h6 class="itemName">Warcraft III: Reforged</h6>
                     <small class="itemRating"><i class="fa fa-star"></i> 3.6</small>
                     <p class="itemPrice"><i>USD $29.99</i></p>
-                    <button type="button" class="showDetailsBtn btn btn-info mt-auto">View Product</button>
-                    <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                    <button type="button" class="showDetailsBtn btn btn-info mt-auto"><a href="product_details.php">View Product</a></button>
+                    <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
         </div>
