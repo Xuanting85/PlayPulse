@@ -1,7 +1,181 @@
-<?php
+<head>
+    <?php include "head.inc.php"; ?>
+    <link rel="stylesheet" href="css/profile.css">
+    <title>PlayPulse - Home</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <!--jQuery-->
+    <script defer src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous">
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>
 
-/* 
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHP.php to edit this template
- */
+    <!--Bootstrap JS-->
+    <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js" integrity="sha384-6khuMg9gaYr5AxOqhkVIODVIvm9ynTT5J4V1cfthmT+emCG6yVmEZsRHdxlotUnm" crossorigin="anonymous">
+    </script>
 
+    <script src="https://kit.fontawesome.com/b24d7d049d.js" crossorigin="anonymous">
+    </script>
+</head>
+
+<nav class="navbar sticky-top navbar-expand-sm navbar-light bg-dark">
+    <a class="navbar-brand" href="index.php">
+        <img class="logo" src="images/logo.png" />
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="collapseBtn" role="button"><i class="fa fa-bars" aria-hidden="true"></i></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item ">
+                <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="products.html">Products</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="about.html">About Us</a>
+            </li>
+        </ul>
+        <ul class="d-flex navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="login.html"><i class="fa-solid fa-user"></i></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="signup.html"><i class="fa-solid fa-right-to-bracket"></i></a>
+            </li>
+        </ul>
+    </div>
+</nav>
+<!-- not done, not sure what to display -->
+
+
+<div class="container-fluid">
+<div class="row align-items-start">
+    <div class="container-fluid d-flex justify-content-center bg-dark text-white col-2 ">
+
+        <div class="card bg-dark " style="width: 900rem; height:70rem; align-items: center;">
+            <header class="mt-8 text-center mb-8 text-white">
+                <h2>Profile</h2>
+            </header>
+            <img src="images/IMG_5838(20221122-155700).JPG" class="img-thumbnail" alt="...">
+            <div class="card-body text-center">
+                <h5 class="card-title">Name:</h5>
+                <p class="card-text">Username</p>
+                <h5 class="card-title">Email:</h5>
+                <p class="card-text">test@test.com</p>
+                <h5 class="card-title">Balance</h5>
+                <p class="card-text">100.00</p>
+
+            </div>
+        </div>
+    </div>
+    <div class="col-10">
+        <div id="newInStock" class="newstock">
+            <header class="mt-4 text-center mb-4">
+                <h2>Purchased</h2>
+            </header>
+            <div class="container">
+                <div class="row text-left mt-8" id="productContainer">
+                    <div class="card col pt-3 mr-4 ml-4" data-price="10" data-rating="4.5">
+                        <figure>
+                            <img class="itemImg" src="images/fortnite.png" />
+                        </figure>
+                        <div class="card-body px-0 mt-0 d-flex flex-column">
+                            <small class="itemBrand">Riot Games</small>
+                            <h6 class="itemName">Fortnite</h6>
+                            <small class="itemRating"><i class="fa fa-star"></i> 4.5</small>
+                            <p class="itemPrice"><i>USD $10.00</i></p>
+                            <button type="button" class="addBtn btn btn-secondary mt-auto">Write Review</button>
+                        </div>
+                    </div>
+                    <div class="card col pt-3 mr-4 ml-4" data-price="59.99" data-rating="4">
+                        <figure>
+                            <img class="itemImg" src="images/cod.png" />
+                        </figure>
+                        <div class="card-body px-0 mt-0 d-flex flex-column">
+                            <small class="itemBrand">Activision</small>
+                            <h6 class="itemName">Call of Duty: Infinite Warfare</h6>
+                            <small class="itemRating"><i class="fa fa-star"></i> 4</small>
+                            <p class="itemPrice"><i>USD $59.99</i></p>
+                            <button type="button" class="addBtn btn btn-secondary mt-auto">Write Review</button>
+                        </div>
+                    </div>
+                    <div class="card col pt-3 mr-4 ml-4" data-price="20" data-rating="5">
+                        <figure>
+                            <img class="itemImg" src="images/valorant.png" />
+                        </figure>
+                        <div class="card-body px-0 mt-0 d-flex flex-column">
+                            <small class="itemBrand">Riot Games</small>
+                            <h6 class="itemName">Valorant</h6>
+                            <small class="itemRating"><i class="fa fa-star"></i> 5</small>
+                            <p class="itemPrice"><i>USD $20.00</i></p>
+                            <button type="button" class="addBtn btn btn-secondary mt-auto">Write Review</button>
+                        </div>
+                    </div>
+                    <div class="card col pt-3 mr-4 ml-4" data-price="20" data-rating="3.9">
+                        <figure>
+                            <img class="itemImg" src="images/csgo.png" />
+                        </figure>
+                        <div class="card-body px-0 mt-0 d-flex flex-column">
+                            <small class="itemBrand">Hidden Path Ent.</small>
+                            <h6 class="itemName">Counter Strike: Global Offensive</h6>
+                            <small class="itemRating"><i class="fa fa-star"></i> 3.9</small>
+                            <p class="itemPrice"><i>USD $20.00</i></p>
+                            <button type="button" class="addBtn btn btn-secondary mt-auto">Write Review</button>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="products.html" class="btn btn-lg" tabindex="-1" role="button">View Library >></a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid bg-dark ">
+            <div id="news" class="news">
+                <header class="mt-8 text-center mb-8 text-white">
+                    <h2>Reviews</h2>
+                </header>
+                <div class="container-fluid d-flex justify-content-center ">
+                    <div class="card mb-3 " style="min-height: 200px;">
+                        <div class="row g-0">
+                            <div class="col-md-12">
+                                <div class="card-body">
+                                    <h5 class="card-title">Review Title</h5>
+                                    <button type="button" class="btn btn-outline-secondary" disabled>Fortnite</button>
+                                    <small class="itemRating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-full"></i>4.5</small>
+                                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                                    <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row g-0">
+                            <div class="col-md-12">
+                                <div class="card-body">
+                                    <h5 class="card-title">Review Title</h5>
+                                    <button type="button" class="btn btn-outline-secondary" disabled>Fortnite</button>
+                                    <small class="itemRating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-full"></i>4.5</small>
+                                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                                    <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+</div>
+</div>
+</div>
+<?php include "footer.inc.php"; ?>
+</body>
