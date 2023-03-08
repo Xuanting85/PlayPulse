@@ -21,7 +21,7 @@
         </ul>
         <ul class="d-flex navbar-nav">
             <li class="nav-item">
-                <a class="nav-link" href="cart.php"><i class="fa-solid fa-cart-shopping"></i></a>
+                <a class="nav-link" href="cart.php"><i class="fa-solid fa-cart-shopping"><span class="badge badge-pill badge-info ml-1">1</span></i></a>
             </li>
             <?php
             session_start();
