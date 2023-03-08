@@ -40,9 +40,8 @@
                 // Login successful, display user info
                 $_SESSION['loggedin'] = true;
                 $_SESSION['user'] = "Ang Jia Yu";
-                echo "<h1>Login successful!</h1>";
-                echo "<h3>Welcome back, " . $fname . " " . $lname . "</h3>";
-                echo "<a class='btn btn-success' href='index.php' role='button'>Redirect to Home</a>";
+                header("Location: ./index.php");
+                exit;
             } else {
                 // Login failed, display error message
                 echo "<h1>Oops!</h1>";

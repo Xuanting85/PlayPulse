@@ -1,3 +1,8 @@
+<?php
+    session_start();
+    session_unset();
+    session_destroy();
+?>
 <head>
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/logout.css">
@@ -20,14 +25,5 @@
     </main>
     <?php include "footer.inc.php" ?>
 </body>
-<?php
-
-/* 
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/EmptyPHP.php to edit this template
- */
-session_start();
-session_unset();
-session_destroy();
 
 
