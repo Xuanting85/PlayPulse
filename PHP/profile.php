@@ -67,13 +67,121 @@
                 <p class="card-text">Username</p>
                 <h5 class="card-title">Email:</h5>
                 <p class="card-text">test@test.com</p>
+                <h5 class="card-title">Contact:</h5>
+                <p class="card-text">12345678</p>
+                <h5 class="card-title">Address:</h5>
+                <p class="card-text">Yio Chu Kang Drive</p>
+
+                <!-- Button trigger modal 
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">
+                Edit Profile
+                </button>
+                <br>
+                <br>
+                <br>
                 <h5 class="card-title">Balance</h5>
                 <p class="card-text">100.00</p>
 
+                 Modal 
+                <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered bg-white" role="document">
+                <form class="mt-3 form-horizontal" id="editForm" method="POST">
+                <div class="form-group col-lg-4 col-lg-offset-4">
+                    <label for="fname">First Name:</label>
+                    <input class="form-control" type="text" id="fname" name="fname"
+                        placeholder="Enter your First Name" maxlength="45">
+                </div>
+                <div class="form-group">
+                    <label for="lname">Last Name*:</label>
+                    <input class="form-control" type="text" id="lname" name="lname"
+                        placeholder="Enter your Last Name" maxlength="45" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email*:</label>
+                    <input class="form-control" type="email" id="email" name="email" placeholder="Enter your email"
+                        maxlength="45" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact">Contact Number*:</label>
+                    <input class="form-control" type="tel" pattern="[0-9]{4}[0-9]{4}" id="contact" name="contact"
+                        placeholder="E.g. 61527151" required>
+                </div>
+                <div class="form-group">
+                    <label for="profile_pic">Profile Picture:</label>
+                    <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="profile_pic"
+                        name="profile_pic">
+                </div>
+                <div id="submitBtn">
+                    <button class="btn btn-secondary rounded-lg" type="submit">Next</button>
+                </div>
+                </form>
+                </div>
+                </div> -->
+
+                <div class="text-center">
+                <a href="" class="btn btn-default btn-rounded mb-4 bg-white" data-toggle="modal" data-target="#modalLoginForm">Edit Profile</a>
+                </div>
             </div>
         </div>
     </div>
     <div class="col-10">
+    <div class="modal fade" id="modalLoginForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header text-center">
+            <h4 class="modal-title w-100 font-weight-bold">Edit Profile</h4>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body mx-3">
+            <div class="md-form mb-5">
+            <div class="form-group">
+                <label for="fname">First Name:</label>
+                <input class="form-control" type="text" id="fname" name="fname"
+                    placeholder="Enter your First Name" maxlength="45">
+            </div>
+            </div>
+
+            <div class="md-form mb-5">
+            <div class="form-group">
+                <label for="lname">Last Name*:</label>
+                <input class="form-control" type="text" id="lname" name="lname"
+                    placeholder="Enter your Last Name" maxlength="45" required>
+            </div>
+            </div>
+
+            <div class="md-form mb-5">
+            <div class="form-group">
+                <label for="email">Email*:</label>
+                <input class="form-control" type="email" id="email" name="email" placeholder="Enter your email"
+                    maxlength="45" required>
+            </div>
+            </div>
+
+            <div class="md-form mb-5">
+            <div class="form-group">
+                <label for="contact">Contact Number*:</label>
+                <input class="form-control" type="tel" pattern="[0-9]{4}[0-9]{4}" id="contact" name="contact"
+                    placeholder="E.g. 61527151" required>
+            </div>
+            </div>
+
+            <div class="md-form mb-5">
+            <div class="form-group">
+                <label for="profile_pic">Profile Picture:</label>
+                <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="profile_pic"
+                    name="profile_pic">
+            </div>
+            </div>
+
+            <div id="submitBtn" class="row d-flex justify-content-center align-content-center">
+                <button class="btn btn-secondary rounded-lg" type="submit">Submit New Profile</button>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
         <div id="newInStock" class="newstock">
             <header class="mt-4 text-center mb-4">
                 <h2>Purchased</h2>
