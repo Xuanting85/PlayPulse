@@ -179,7 +179,7 @@
             </div>
             <div class="card col-sm-4 pt-4" data-price="14.99" data-rating="2.9">
                 <figure>
-                    <a href="product_details.php">img class="itemImg" src="images/racoon.png" /></a>
+                    <a href="product_details.php"><img class="itemImg" src="images/racoon.png" /></a>
                 </figure>
                 <div class="card-body px-0 mt-0 d-flex flex-column">
                     <small class="itemBrand">Hidden Path Ent.</small>

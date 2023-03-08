@@ -13,5 +13,5 @@
 <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"
         integrity="sha384-6khuMg9gaYr5AxOqhkVIODVIvm9ynTT5J4V1cfthmT+emCG6yVmEZsRHdxlotUnm" crossorigin="anonymous">
         </script>
-<script src="https://kit.fontawesome.com/b24d7d049d.js" crossorigin="anonymous">
-</script>
+<script src="https://kit.fontawesome.com/b24d7d049d.js" crossorigin="anonymous"></script>
+<script defer src="js/nav.js"></script>
