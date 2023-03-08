@@ -116,7 +116,7 @@
                     <div class="card mb-3 bg-dark text-white" style="min-height: 400px;">
                         <div class="row g-0">
                             <div class="col-md-5">
-                                <img src="images/maxresdefault.jpg" class="img-fluid rounded-start" alt="...">
+                                <img src="images/valorantNews.png" class="img-fluid rounded-start">
                             </div>
                             <div class="col-md-2">
 
@@ -145,7 +145,7 @@
 
                             </div>
                             <div class="col-md-5">
-                                <img src="images/4108388-fortnitechapter4season2battlebussart.jpg" class="img-fluid rounded-start" alt="...">
+                                <img src="images/fortniteNews.png" class="img-fluid rounded-start">
                             </div>
                         </div>
                     </div>
