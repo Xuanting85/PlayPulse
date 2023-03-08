@@ -2,10 +2,50 @@
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/product_details.css">
     <title>PlayPulse - Home</title>
+    <script defer src="js/review.js"></script>
 </head>
 
 <body>
     <?php include "nav.inc.php" ?>
+    <div class="modal fade" id="reviewModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+        <div class="modal-header">
+            <h4 class="modal-title">Review: Call of Duty</h4>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+
+        <!-- Modal body -->
+        <div class="modal-body">
+            <form class="mt-3" action="process_review.php" method="POST">
+                <div class="rating">
+                    <input type="radio" id="5" name="rating" value="5">
+                    <label for="5">☆</label>
+                    <input type="radio" id="4" name="rating" value="4">
+                    <label for="4">☆</label>
+                    <input type="radio" id="3" name="rating" value="3">
+                    <label for="3">☆</label>
+                    <input type="radio" id="2" name="rating" value="2">
+                    <label for="2">☆</label>
+                    <input type="radio" id="1" name="rating" value="1">
+                    <label for="1">☆</label>
+                </div>
+                <div class="form-group">
+                    <label for="review">Write a review:</label>
+                    <textarea class="form-control" id="review" name="review" rows="10"
+                        placeholder="Write your review (Max 1000 chars)" maxlength="1000" required></textarea>
+                </div>
+                <span id="charLeft">1000 characters remaining</span>
+                <div id="submitBtn" class="text-center mt-5">
+                    <button class="btn btn-secondary rounded-lg" type="submit">Submit</button>
+                </div>
+            </form>
+        </div>
+
+        </div>
+    </div>
+    </div>
     <main class="container">
         <section class="row text-center mt-5">
             <div class="col-sm-4 px-0">
@@ -50,7 +90,8 @@
             <section class="row text-left mt-5">
                 <div class="col-sm px-0">
                     <h4>Reviews (29)</h4>
-                    <button type="button" class="btn btn-secondary mt-1"><a href="review_page.php">Add Review</a></button>
+                    <button type="button" class="btn btn-secondary mt-1" data-toggle="modal" data-target="#reviewModal">Add Review</button>
+                    <!-- <button type="button" class="btn btn-secondary mt-1"><a href="review_page.php">Add Review</a></button> -->
                 </div>
             </section>
             <section id="review_content" class="mt-5">
@@ -68,6 +109,7 @@
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-regular fa-star"></i>
+                    <small class="ml-3"><i>29/07/2022</i></small>
                 </section>
                 <article class="row pt-3">
                     <p>Mechanics are very difficult compared to other games. I'm  not perfect at them but when u get down that spray control it's quite satisfying, and the game play overall once getting down the skills is much better. Only thing is that the first bullet accuracy is sometimes quite frustrating. Other than that fantastic game would recommend. :D</p>
@@ -88,6 +130,7 @@
                     <i class="fa-regular fa-star"></i>
                     <i class="fa-regular fa-star"></i>
                     <i class="fa-regular fa-star"></i>
+                    <small class="ml-3"><i>29/07/2022</i></small>
                 </section>
                 <article class="row pt-3">
                     <p>A good game ruined with one update because devs wanted some more money for their cigarettes, many people have been thrown under the bus after grinding for months, if not years, to get free prime, only to be a couple levels away before the cash grab update, which I like to call, that forces you to pay to play with a privileged userbase or tryhard adults who invest a fortune in their gaming equipment.</p>
