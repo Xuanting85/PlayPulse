@@ -7,6 +7,10 @@ $(".itemImg").mouseout(function(){
 })
 
 $(".addBtn").click(function () {
+    var cart_num = parseInt($("#cart_num").html());
+    cart_num += 1;
+    $("#cart_num").html(cart_num);
+
     var name = $(this).siblings(".itemName").html();
     alert(name + " added to cart successfully!!")
 })
