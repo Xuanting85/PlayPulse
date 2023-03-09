@@ -1,3 +1,11 @@
+$(".itemImg").mouseenter(function(){
+    $(this).next().css("display", "block");
+})
+
+$(".itemImg").mouseout(function(){
+    $(this).next().css("display", "none");
+})
+
 $(".addBtn").click(function () {
     var name = $(this).siblings(".itemName").html();
     alert(name + " added to cart successfully!!")

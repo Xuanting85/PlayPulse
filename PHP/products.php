@@ -61,8 +61,15 @@
         </div>
         <div class="row text-left justify-content-center mt-3" id="productContainer">
             <div class="card col-sm-4 pt-4" data-price="10" data-rating="4.5">
-                <figure>
-                    <a href="product_details.php"><img class="itemImg" src="images/fortnite.png" /></a>
+                <figure class="imgContainer">
+                    <a href="product_details.php">
+                        <img class="itemImg" src="images/fortnite.png" />
+                        <div class="hidden-text">
+                            <p>
+                                In the fourth chapter of Fortnite's battle royale, go forth in a new realm and  
+                            </p>
+                        </div>
+                    </a>
                 </figure>
                 <div class="card-body px-0 mt-0 d-flex flex-column">
                     <small class="itemBrand">Riot Games</small>
@@ -74,8 +81,13 @@
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="59.99" data-rating="4">
-                <figure>
-                    <a href="product_details.php"><img class="itemImg" src="images/cod.png" /></a>
+                <figure class="imgContainer">
+                    <a href="product_details.php"><img class="itemImg" src="images/cod.png" />
+                        <div class="hidden-text">
+                            <p>
+                                In the fourth chapter of Fortnite's battle royale, go forth in a new realm and  
+                            </p>
+                        </div></a>
                 </figure>
                 <div class="card-body px-0 mt-0 d-flex flex-column">
                     <small class="itemBrand">Activision</small>
@@ -87,8 +99,13 @@
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="20" data-rating="5">
-                <figure>
-                    <a href="product_details.php"><img class="itemImg" src="images/valorant.png" /></a>
+                <figure class="imgContainer">
+                    <a href="product_details.php"><img class="itemImg" src="images/valorant.png" />
+                        <div class="hidden-text">
+                            <p>
+                                In the fourth chapter of Fortnite's battle royale, go forth in a new realm and  
+                            </p>
+                        </div></a>
                 </figure>
                 <div class="card-body px-0 mt-0 d-flex flex-column">
                     <small class="itemBrand">Riot Games</small>
@@ -100,8 +117,13 @@
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="20" data-rating="3.9">
-                <figure>
-                    <a href="product_details.php"><img class="itemImg" src="images/csgo.png" /></a>
+                <figure class="imgContainer">
+                    <a href="product_details.php"><img class="itemImg" src="images/csgo.png" />
+                        <div class="hidden-text">
+                            <p>
+                                In the fourth chapter of Fortnite's battle royale, go forth in a new realm and  
+                            </p>
+                        </div></a>
                 </figure>
                 <div class="card-body px-0 mt-0 d-flex flex-column">
                     <small class="itemBrand">Hidden Path Ent.</small>
@@ -113,8 +135,13 @@
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="17" data-rating="2.5">
-                <figure>
-                    <a href="product_details.php"><img class="itemImg" src="images/halo.png" /></a>
+                <figure class="imgContainer">
+                    <a href="product_details.php"><img class="itemImg" src="images/halo.png" />
+                        <div class="hidden-text">
+                            <p>
+                                In the fourth chapter of Fortnite's battle royale, go forth in a new realm and  
+                            </p>
+                        </div></a>
                 </figure>
                 <div class="card-body px-0 mt-0 d-flex flex-column">
                     <small class="itemBrand">343 Industries</small>
@@ -126,8 +153,13 @@
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="33" data-rating="0">
-                <figure>
-                    <a href="product_details.php"><img class="itemImg" src="images/rainbow.png" /></a>
+                <figure class="imgContainer">
+                    <a href="product_details.php"><img class="itemImg" src="images/rainbow.png" />
+                        <div class="hidden-text">
+                            <p>
+                                In the fourth chapter of Fortnite's battle royale, go forth in a new realm and  
+                            </p>
+                        </div></a>
                 </figure>
                 <div class="card-body px-0 mt-0 d-flex flex-column">
                     <small class="itemBrand">Ubisoft</small>
@@ -139,8 +171,13 @@
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="55" data-rating="5">
-                <figure>
-                    <a href="product_details.php"><img class="itemImg" src="images/minecraft.png" /></a>
+                <figure class="imgContainer">
+                    <a href="product_details.php"><img class="itemImg" src="images/minecraft.png" />
+                        <div class="hidden-text">
+                            <p>
+                                In the fourth chapter of Fortnite's battle royale, go forth in a new realm and  
+                            </p>
+                        </div></a>
                 </figure>
                 <div class="card-body px-0 mt-0 d-flex flex-column">
                     <small class="itemBrand">Mojang Studios</small>
@@ -152,8 +189,13 @@
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="59" data-rating="1">
-                <figure>
-                    <a href="product_details.php"><img class="itemImg" src="images/assassin.png" /></a>
+                <figure class="imgContainer">
+                    <a href="product_details.php"><img class="itemImg" src="images/assassin.png" />
+                        <div class="hidden-text">
+                            <p>
+                                In the fourth chapter of Fortnite's battle royale, go forth in a new realm and  
+                            </p>
+                        </div></a>
                 </figure>
                 <div class="card-body px-0 mt-0 d-flex flex-column">
                     <small class="itemBrand">Ubisoft</small>
@@ -165,8 +207,13 @@
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="29.99" data-rating="0">
-                <figure>
-                    <a href="product_details.php"><img class="itemImg" src="images/ruinedking.png" /></a>
+                <figure class="imgContainer">
+                    <a href="product_details.php"><img class="itemImg" src="images/ruinedking.png" />
+                        <div class="hidden-text">
+                            <p>
+                                In the fourth chapter of Fortnite's battle royale, go forth in a new realm and  
+                            </p>
+                        </div></a>
                 </figure>
                 <div class="card-body px-0 mt-0 d-flex flex-column">
                     <small class="itemBrand">Riot Games</small>
@@ -178,8 +225,13 @@
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="14.99" data-rating="2.9">
-                <figure>
-                    <a href="product_details.php"><img class="itemImg" src="images/racoon.png" /></a>
+                <figure class="imgContainer">
+                    <a href="product_details.php"><img class="itemImg" src="images/racoon.png" />
+                        <div class="hidden-text">
+                            <p>
+                                In the fourth chapter of Fortnite's battle royale, go forth in a new realm and  
+                            </p>
+                        </div></a>
                 </figure>
                 <div class="card-body px-0 mt-0 d-flex flex-column">
                     <small class="itemBrand">Hidden Path Ent.</small>
@@ -191,8 +243,13 @@
                 </div>
             </div>
             <div class="card col-sm-4 pt-4" data-price="29.99" data-rating="3.6">
-                <figure>
-                    <a href="product_details.php"><img class="itemImg" src="images/reforged.png" /></a>
+                <figure class="imgContainer">
+                    <a href="product_details.php"><img class="itemImg" src="images/reforged.png" />
+                        <div class="hidden-text">
+                            <p>
+                                In the fourth chapter of Fortnite's battle royale, go forth in a new realm and  
+                            </p>
+                        </div></a>
                 </figure>
                 <div class="card-body px-0 mt-0 d-flex flex-column">
                     <small class="itemBrand">Blizzard Ent.</small>
