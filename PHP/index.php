@@ -2,57 +2,37 @@
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/main.css">
     <title>PlayPulse - Home</title>
-
-    <!-- jQuery -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>
 </head>
 
 <body>
     <?php include "nav.inc.php" ?>
 
-    <main style="border: 1px solid black; ">
+    <main>
         <div id="myCarousel" class="carousel slide" data-ride="carousel">
             <div class="carousel-inner">
                 <div class="carousel-item active">
                     <img src="images/cinematicsSlide.png" class="d-block w-100" alt="Sample">
-                    <div class="carousel-caption d-none d-md-block">
-                        <h5>Sample First Slide</h5>
-                        <p>Some representative placeholder content for the first slide.</p>
-                    </div>
                 </div>
                 <div class="carousel-item">
                     <img src="images/codSlide.png" class="d-block w-100" alt="Call of Duty">
-                    <div class="carousel-caption d-none d-md-block">
-                        <h5>Call of Duty</h5>
-                        <p>Some representative placeholder content for the second slide.</p>
-                    </div>
                 </div>
                 <div class="carousel-item">
                     <img src="images/fortniteSlide.png" class="d-block w-100" alt="Fortnite">
-                    <div class="carousel-caption d-none d-md-block">
-                        <h5>Fortnite</h5>
-                        <p>Some representative placeholder content for the third slide.</p>
-                    </div>
                 </div>
                 <div class="carousel-item">
                     <img src="images/valorantSlide.png" class="d-block w-100" alt="Valorant">
-                    <div class="carousel-caption d-none d-md-block">
-                        <h5>Valorant</h5>
-                        <p>Some representative placeholder content for the third slide.</p>
-                    </div>
                 </div>
             </div>
         </div>
 
         <!-- new in stock list -->
         <div id="newInStock" class="newstock">
-            <header class="mt-4 text-center mb-4">
-                <h2>Latest stock</h2>
+            <header class="mt-8 mb-8 text-center">
+                <h2>Latest Stock</h2>
             </header>
             <div class="container">
-                <div class="row text-left mt-8" id="productContainer">
-                    <div class="card col pt-3 mr-4 ml-4" data-price="10" data-rating="4.5">
+                <div class="row text-left justify-content-center mt-8" id="productContainer">
+                    <div class="card col mr-4 ml-4 pt-3" data-price="10" data-rating="4.5">
                         <figure>
                             <img class="itemImg" src="images/fortnite.png" />
                         </figure>
@@ -64,7 +44,7 @@
                             <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
                         </div>
                     </div>
-                    <div class="card col pt-3 mr-4 ml-4" data-price="59.99" data-rating="4">
+                    <div class="card col mr-4 ml-4 pt-3" data-price="59.99" data-rating="4">
                         <figure>
                             <img class="itemImg" src="images/cod.png" />
                         </figure>
@@ -76,7 +56,7 @@
                             <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
                         </div>
                     </div>
-                    <div class="card col pt-3 mr-4 ml-4" data-price="20" data-rating="5">
+                    <div class="card col mr-4 ml-4 pt-3" data-price="20" data-rating="5">
                         <figure>
                             <img class="itemImg" src="images/valorant.png" />
                         </figure>
@@ -88,7 +68,7 @@
                             <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
                         </div>
                     </div>
-                    <div class="card col pt-3 mr-4 ml-4" data-price="20" data-rating="3.9">
+                    <div class="card col mr-4 ml-4 pt-3" data-price="20" data-rating="3.9">
                         <figure>
                             <img class="itemImg" src="images/csgo.png" />
                         </figure>
@@ -100,16 +80,19 @@
                             <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
                         </div>
                     </div>
-                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                        <a href="products.php" class="btn btn-lg" tabindex="-1" role="button">View More >></a>
-                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="products.php" class="btn btn-lg" tabindex="-1" role="button">View More >></a>
                 </div>
             </div>
         </div>
+
         <!-- news-->
-        <div class="container-fluid bg-dark ">
+        <div class="container-fluid bg-dark">
             <div id="news" class="news">
-                <header class="mt-8 text-center mb-8 text-white">
+                <header class="mt-8 mb-8 text-center text-white">
                     <h2>News</h2>
                 </header>
                 <div class="container-fluid d-flex justify-content-center">

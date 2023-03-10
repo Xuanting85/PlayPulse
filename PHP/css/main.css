@@ -1,5 +1,5 @@
 .card {
-    width: 90%;
+    width: 100%;
     border-left: 20px;
     border-right: 20px;
 }
@@ -24,7 +24,6 @@ figure {
 }
 
 
-.productContainer{
-    margin-left: 40px;
-    margin-right: 40px;
+#productContainer .card {
+    border: 0.2px solid lightgrey;
 }

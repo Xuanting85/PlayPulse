@@ -2,8 +2,7 @@
     <a class="navbar-brand" href="index.php">
         <img class="logo" src="images/logo.png" />
     </a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="collapseBtn" role="button"><i class="fa fa-bars" aria-hidden="true"></i></span>
     </button>
 
@@ -13,10 +12,10 @@
                 <a class="nav-link" href="index.php">Home</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="products.php">Products</a>
+                <a class="nav-link" href="about.php">About Us</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="about.php">About Us</a>
+                <a class="nav-link" href="products.php">Products</a>
             </li>
         </ul>
         <ul class="d-flex navbar-nav">
@@ -37,7 +36,7 @@
                 echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"login.php\"><i class=\"fa-solid fa-user\"></i></a></li>";
             }
             ?>
-            
+
         </ul>
     </div>
 </nav>
