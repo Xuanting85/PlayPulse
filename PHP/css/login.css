@@ -23,6 +23,20 @@ input:focus {
     text-align: center;
 }
 
+#submitBtn > button {
+    transition: 0.2s;
+}
+
+#submitBtn > button:hover {
+    transform: translateY(-0.3em);
+    box-shadow: 0 0.6em 1.2em lightgray;
+}
+
+#submitBtn > button:active {
+    transform: translateY(-0.15em);
+    box-shadow: 0 0.6em 1.2em lightgray;
+}
+
 p {
     margin-top: 1em;
     text-align: center;

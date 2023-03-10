@@ -32,7 +32,7 @@
                     </label>
                 </div>
                 <div id="submitBtn">
-                    <button class="btn btn-secondary rounded-lg" type="submit">Submit</button>
+                    <button class="btn btn-light rounded-pill px-5 py-2" type="submit">Submit</button>
                 </div>
                 <p>Don't have an account? <a href="register.php">Sign Up Here</a></p>
             </form>
