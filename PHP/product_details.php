@@ -86,69 +86,70 @@
                 mining facility, the brutal bastion among the mountains, and more.</p>
         </section>
         <section id="reviews">
-            <section class="row text-left mt-5">
+            <section class="row mt-5">
                 <div class="col-sm px-0">
                     <h4>Reviews (29)</h4>
-                    <hr style="border:3px solid #f1f1f1">
+                    <hr>
                     <div class="row">
-                        <div class="side">
-                            <div>5 star</div>
-                        </div>
-                        <div class="middle">
-                            <div class="bar-container" id="bar-container-5">
-                                <div class="bar-5"></div>
+                        <div class="col-sm">
+                            <div class="side">
+                                <div>5 star</div>
                             </div>
-                        </div>
-                        <div class="side right">
-                            <div>150</div>
-                        </div>
-                        <div class="side">
-                            <div>4 star</div>
-                        </div>
-                        <div class="middle">
-                            <div class="bar-container" , id="bar-container-4">
-                                <div class="bar-4"></div>
+                            <div class="middle">
+                                <div class="bar-container" id="bar-container-5">
+                                    <div class="bar-5"></div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="side right">
-                            <div>63</div>
-                        </div>
-                        <div class="side">
-                            <div>3 star</div>
-                        </div>
-                        <div class="middle">
-                            <div class="bar-container" , id="bar-container-3">
-                                <div class="bar-3"></div>
+                            <div class="side right">
+                                <div>150</div>
                             </div>
-                        </div>
-                        <div class="side right">
-                            <div>15</div>
-                        </div>
-                        <div class="side">
-                            <div>2 star</div>
-                        </div>
-                        <div class="middle">
-                            <div class="bar-container" , id="bar-container-2">
-                                <div class="bar-2"></div>
+                            <div class="side">
+                                <div>4 star</div>
                             </div>
-                        </div>
-                        <div class="side right">
-                            <div>6</div>
-                        </div>
-                        <div class="side">
-                            <div>1 star</div>
-                        </div>
-                        <div class="middle">
-                            <div class="bar-container" , id="bar-container-1">
-                                <div class="bar-1"></div>
+                            <div class="middle">
+                                <div class="bar-container" , id="bar-container-4">
+                                    <div class="bar-4"></div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="side right">
-                            <div>20</div>
+                            <div class="side right">
+                                <div>63</div>
+                            </div>
+                            <div class="side">
+                                <div>3 star</div>
+                            </div>
+                            <div class="middle">
+                                <div class="bar-container" , id="bar-container-3">
+                                    <div class="bar-3"></div>
+                                </div>
+                            </div>
+                            <div class="side right">
+                                <div>15</div>
+                            </div>
+                            <div class="side">
+                                <div>2 star</div>
+                            </div>
+                            <div class="middle">
+                                <div class="bar-container" , id="bar-container-2">
+                                    <div class="bar-2"></div>
+                                </div>
+                            </div>
+                            <div class="side right">
+                                <div>6</div>
+                            </div>
+                            <div class="side">
+                                <div>1 star</div>
+                            </div>
+                            <div class="middle">
+                                <div class="bar-container" , id="bar-container-1">
+                                    <div class="bar-1"></div>
+                                </div>
+                            </div>
+                            <div class="side right">
+                                <div>20</div>
+                            </div>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-secondary mt-1" data-toggle="modal" data-target="#reviewModal">Add Review</button>
-                    <!-- <button type="button" class="btn btn-secondary mt-1"><a href="review_page.php">Add Review</a></button> -->
+                    <button type="button" class="btn btn-secondary mt-4" data-toggle="modal" data-target="#reviewModal">Add Review</button>
                 </div>
             </section>
             <section id="review_content" class="mt-5">

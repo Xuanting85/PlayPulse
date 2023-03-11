@@ -76,7 +76,7 @@ a {
     font-size: 25px;
 }
 
-.fa-solid {
+#itemRating > .fa-star {
     color: orange;
 }
 
@@ -152,3 +152,7 @@ a {
       display: none;
     }
   }
+
+hr {
+    border: 1px solid #eee;
+}
