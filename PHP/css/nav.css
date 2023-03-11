@@ -5,8 +5,8 @@
 }
 
 .navbar {
-    background-color: black;
     font-family: "San Francisco";
+    background-color: #292E33;
 }
 
 .logo {
@@ -57,8 +57,3 @@
     color: white;
 }
 
-
-footer {
-    margin-top: 2em;
-    padding: 0.5em;
-}

@@ -1,0 +1,30 @@
+@font-face {
+    font-family: "San Francisco";
+    font-weight: 400;
+    src: url("https://applesocial.s3.amazonaws.com/assets/styles/fonts/sanfrancisco/sanfranciscodisplay-regular-webfont.woff");
+}
+
+footer {
+    margin-top: 2em;
+    padding: 0.5em;
+    font-family: "San Francisco";
+    background-color: #292E33;
+}
+
+#apps > img {
+    width: 8em;
+}
+
+#links > a {
+    margin: 0 2em;
+    font-weight: bolder;
+}
+
+#links > span {
+    color: darkslategray;
+    font-weight: bolder;
+}
+
+hr {
+    border: 1px solid darkslategray;
+}
