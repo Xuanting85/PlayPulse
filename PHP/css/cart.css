@@ -21,9 +21,10 @@ hr {
     cursor: default;
 }
 
-.qtyInput:focus {
+.qtyInput:focus, button:focus:not(:focus-visible) {
     box-shadow: none;
     border: none;
+    outline: none;
 }
 
 .reduceBtn {
@@ -44,5 +45,10 @@ hr {
 
 .subcost, .totalcost {
     justify-content: space-between;
+}
+
+.paymentImg {
+    width: 20%;
+    aspect-ratio: 16/9;
 }
 

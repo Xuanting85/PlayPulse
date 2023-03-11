@@ -65,7 +65,7 @@
                 </article>
                 <hr>
             </div>
-            <div class="col-sm-3 pt-3 px-4" id="orderSummary">
+            <div class="col-sm-3 py-3 px-4" id="orderSummary">
                 <h4>Order Summary</h4>
                 <section class="mt-4" id="cost">
                     <div class="d-flex subcost">
@@ -77,8 +77,8 @@
                         <span>$2.40</span>
                     </div>
                     <div class="d-flex subcost">
-                        <span>Shipping (FedEx):</span>
-                        <span>$5.00</span>
+                        <span id="shippingType">Shipping (FedEx):</span>
+                        <span id="shippingCost">$5.00</span>
                     </div>
                 </section>
                 <hr>
@@ -86,6 +86,49 @@
                     <h6>Total:</h6>
                     <h6>$37.39</h6>
                 </div>
+                <section class="mt-4" id="shipping">
+                    <h6>Shipping</h6>
+                    <div class="form-check">
+                        <input class="form-check-input shippingInput" type="radio" name="FedEx" id="FedEx" value="FedEx" checked>
+                        <label class="form-check-label" for="FedEx">
+                            FedEx
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input shippingInput" type="radio" name="express" id="express" value="express">
+                        <label class="form-check-label" for="express">
+                            Express
+                        </label>
+                    </div>
+                </section>
+                <section class="mt-4" id="payment">
+                    <h6>Payment Method</h6>
+                    <div class="form-check mt-2">
+                        <input class="form-check-input paymentInput" type="radio" name="paypal" id="paypal" value="paypal" checked>
+                        <label class="form-check-label" for="paypal">
+                            <img class="paymentImg" src="images/paypal.png">
+                        </label>
+                    </div>
+                    <div class="form-check mt-2">
+                        <input class="form-check-input paymentInput" type="radio" name="amex" id="amex" value="amex">
+                        <label class="form-check-label" for="amex">
+                            <img class="paymentImg" src="images/amex.png">
+                        </label>
+                    </div>
+                    <div class="form-check mt-2">
+                        <input class="form-check-input paymentInput" type="radio" name="mcard" id="mcard" value="mcard">
+                        <label class="form-check-label" for="mcard">
+                            <img class="paymentImg" src="images/mcard.png">
+                        </label>
+                    </div>
+                    <div class="form-check mt-2">
+                        <input class="form-check-input paymentInput" type="radio" name="visa" id="visa" value="visa">
+                        <label class="form-check-label" for="visa">
+                            <img class="paymentImg" src="images/visa.png">
+                        </label>
+                    </div>
+                </section>
+                <button type="submit" class="btn btn-info mt-4 w-100">Checkout</button>
             </div>
         </div>
     </main>

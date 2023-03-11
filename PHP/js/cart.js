@@ -13,4 +13,20 @@ $(document).ready(function(){
     $(".removeBtn").click(function(){
         $(this).parent().parent().remove();
     })
+
+    $(".shippingInput").click(function(){
+        $(".shippingInput").each(function(){
+            $(this).prop("checked", false);
+        })
+        $(this).prop("checked", true);
+
+        $("#shippingType").html("Shipping (" + $(this).next().html().trim() + ")")
+    })
+
+    $(".paymentInput").click(function(){
+        $(".paymentInput").each(function(){
+            $(this).prop("checked", false);
+        })
+        $(this).prop("checked", true);
+    })
 })
