@@ -35,17 +35,28 @@
                 <br>
                 <p>160 Paya Lebar Rd, #02-22, Singapore 409022</p>
                 <div class="embed-responsive embed-responsive-16by9" style="height:380px;">
-                    <iframe class="embed-responsive-item" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.7446319658975!2d103.88809181467013!3d1.3292599990305098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da17f6361ff46d%3A0x7f6217e75766780d!2sOrion%20%40%20Paya%20Lebar!5e0!3m2!1sen!2ssg!4v1677580113430!5m2!1sen!2ssg" allowfullscreen loading="lazy"></iframe>
+                    <iframe class="embed-responsive-item" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2000.0910239067664!2d10.754535016053973!3d59.91403668186728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46416fa2f8c53579%3A0x621a3e8ff228b018!2sPlayPulse%20AS!5e0!3m2!1sen!2ssg!4v1678542025879!5m2!1sen!2ssg" allowfullscreen loading="lazy"></iframe>
                 </div>
             </section>
             <section class="col-sm">
-            <h4>Send Us Your Question</h4> 
+            <h4>Send Us An Enquiry</h4> 
             <br>
             <br>   
             <form>
                 <div class="form-group text-left">
-                    <label for="fullName">Full Name</label>
-                    <input type="name" class="form-control" id="fullName">
+                    <?php
+                        if (isset($_SESSION["loggedin"])) {
+                            if ($_SESSION["loggedin"]) {
+                                echo "<input type=\"text\" readonly class=\"form-control-plaintext\" id=\"staticLname\" value=\"" . $_SESSION['user'] . "\">";
+                            } else {
+                                echo "<label for=\"fullName\">Full Name</label>";
+                                echo "<input type=\"name\" class=\"form-control\" id=\"fullName\">";
+                            }
+                        } else {
+                            echo "<label for=\"fullName\">Full Name</label>";
+                            echo "<input type=\"name\" class=\"form-control\" id=\"fullName\">";                       
+                        }
+                    ?>
                 </div>
                 <div class="form-group text-left">
                     <label for="email">Email address</label>
@@ -64,7 +75,7 @@
                     <label for="question">Question</label>
                     <textarea class="form-control" id="question" rows="3"></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="submit" class="btn btn-secondary">Submit</button>
                 </form>
             </section>
         </div>
