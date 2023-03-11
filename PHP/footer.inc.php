@@ -25,7 +25,7 @@
             <span>/</span>
             <a>Return Policy</a>
         </section>
-        <hr>
+        <hr class="footer-hr">
         <section id="PaymentMethods" class="row">
             <div class="col-sm text-center">
                 <i class="fa fa-paypal h4"></i>

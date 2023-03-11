@@ -25,6 +25,6 @@ footer {
     font-weight: bolder;
 }
 
-hr {
+.footer-hr {
     border: 1px solid darkslategray;
 }
