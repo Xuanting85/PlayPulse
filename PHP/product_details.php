@@ -8,43 +8,42 @@
 <body>
     <?php include "nav.inc.php" ?>
     <div class="modal fade" id="reviewModal">
-    <div class="modal-dialog">
-        <div class="modal-content">
+        <div class="modal-dialog">
+            <div class="modal-content">
 
-        <div class="modal-header">
-            <h4 class="modal-title">Review: Call of Duty</h4>
-            <button type="button" class="close" data-dismiss="modal">&times;</button>
-        </div>
+                <div class="modal-header">
+                    <h4 class="modal-title">Review: Call of Duty</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
 
-        <!-- Modal body -->
-        <div class="modal-body">
-            <form class="mt-3" action="process_review.php" method="POST">
-                <div class="rating">
-                    <input type="radio" id="5" name="rating" value="5">
-                    <label for="5">☆</label>
-                    <input type="radio" id="4" name="rating" value="4">
-                    <label for="4">☆</label>
-                    <input type="radio" id="3" name="rating" value="3">
-                    <label for="3">☆</label>
-                    <input type="radio" id="2" name="rating" value="2">
-                    <label for="2">☆</label>
-                    <input type="radio" id="1" name="rating" value="1">
-                    <label for="1">☆</label>
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <form class="mt-3" action="process_review.php" method="POST">
+                        <div class="rating">
+                            <input type="radio" id="5" name="rating" value="5">
+                            <label for="5">☆</label>
+                            <input type="radio" id="4" name="rating" value="4">
+                            <label for="4">☆</label>
+                            <input type="radio" id="3" name="rating" value="3">
+                            <label for="3">☆</label>
+                            <input type="radio" id="2" name="rating" value="2">
+                            <label for="2">☆</label>
+                            <input type="radio" id="1" name="rating" value="1">
+                            <label for="1">☆</label>
+                        </div>
+                        <div class="form-group">
+                            <label for="review">Write a review:</label>
+                            <textarea class="form-control" id="review" name="review" rows="10" placeholder="Write your review (Max 1000 chars)" maxlength="1000" required></textarea>
+                        </div>
+                        <span id="charLeft">1000 characters remaining</span>
+                        <div id="submitBtn" class="text-center mt-5">
+                            <button class="btn btn-secondary rounded-lg" type="submit">Submit</button>
+                        </div>
+                    </form>
                 </div>
-                <div class="form-group">
-                    <label for="review">Write a review:</label>
-                    <textarea class="form-control" id="review" name="review" rows="10"
-                        placeholder="Write your review (Max 1000 chars)" maxlength="1000" required></textarea>
-                </div>
-                <span id="charLeft">1000 characters remaining</span>
-                <div id="submitBtn" class="text-center mt-5">
-                    <button class="btn btn-secondary rounded-lg" type="submit">Submit</button>
-                </div>
-            </form>
-        </div>
 
+            </div>
         </div>
-    </div>
     </div>
     <main class="container">
         <section class="row text-center mt-5">
@@ -65,31 +64,89 @@
                         <i class="fa-solid fa-star"></i>
                         <i class="fa-solid fa-star"></i>
                         <i class="fa-regular fa-star"></i>
-                        <i><a id="num_reviews" href="#reviews">29 Reviews</a></i>
+                        <i>4.0 average based on <a id="num_reviews" href="#reviews">291 reviews</a></i>
                     </section>
                 </section>
 
-                
+
                 <div class="headerButtons mt-5">
                     <button type="button" id="cartButton" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
                     <button type="button" id="reviewBtn" class="addBtn btn btn-secondary mt-auto"><a href="#review_content">View Reviews</a></button>
                 </div>
             </div>
         </section>
-        
+
         <section class="row text-center mt-5">
             <div class="embed-responsive embed-responsive-16by9">
                 <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/XXYxZySYeFU" allowfullscreen></iframe>
             </div>
-            <p id="desc">In the fourth chapter of Fortnite's  battle royale, go forth in a new realm and get around in new ways - ride a dirt bike, roll in a snowball, launch
-            yourself with the shockwave hammer, and hurdle over obstacles. Power yourself up with the reality augments and claim territory for your squad, leaving behind banners to declare what's yours.
-            And of course, venture with newly-forged weapons. After the events of chapter 3's finale, a new island has formed. Venture to places like the citadel of "The Ageless", the shattered slabs
-             mining facility, the brutal bastion among the mountains, and more.</p>
+            <p id="desc">In the fourth chapter of Fortnite's battle royale, go forth in a new realm and get around in new ways - ride a dirt bike, roll in a snowball, launch
+                yourself with the shockwave hammer, and hurdle over obstacles. Power yourself up with the reality augments and claim territory for your squad, leaving behind banners to declare what's yours.
+                And of course, venture with newly-forged weapons. After the events of chapter 3's finale, a new island has formed. Venture to places like the citadel of "The Ageless", the shattered slabs
+                mining facility, the brutal bastion among the mountains, and more.</p>
         </section>
         <section id="reviews">
             <section class="row text-left mt-5">
                 <div class="col-sm px-0">
                     <h4>Reviews (29)</h4>
+                    <hr style="border:3px solid #f1f1f1">
+                    <div class="row">
+                        <div class="side">
+                            <div>5 star</div>
+                        </div>
+                        <div class="middle">
+                            <div class="bar-container" id="bar-container-5">
+                                <div class="bar-5"></div>
+                            </div>
+                        </div>
+                        <div class="side right">
+                            <div>150</div>
+                        </div>
+                        <div class="side">
+                            <div>4 star</div>
+                        </div>
+                        <div class="middle">
+                            <div class="bar-container" , id="bar-container-4">
+                                <div class="bar-4"></div>
+                            </div>
+                        </div>
+                        <div class="side right">
+                            <div>63</div>
+                        </div>
+                        <div class="side">
+                            <div>3 star</div>
+                        </div>
+                        <div class="middle">
+                            <div class="bar-container" , id="bar-container-3">
+                                <div class="bar-3"></div>
+                            </div>
+                        </div>
+                        <div class="side right">
+                            <div>15</div>
+                        </div>
+                        <div class="side">
+                            <div>2 star</div>
+                        </div>
+                        <div class="middle">
+                            <div class="bar-container" , id="bar-container-2">
+                                <div class="bar-2"></div>
+                            </div>
+                        </div>
+                        <div class="side right">
+                            <div>6</div>
+                        </div>
+                        <div class="side">
+                            <div>1 star</div>
+                        </div>
+                        <div class="middle">
+                            <div class="bar-container" , id="bar-container-1">
+                                <div class="bar-1"></div>
+                            </div>
+                        </div>
+                        <div class="side right">
+                            <div>20</div>
+                        </div>
+                    </div>
                     <button type="button" class="btn btn-secondary mt-1" data-toggle="modal" data-target="#reviewModal">Add Review</button>
                     <!-- <button type="button" class="btn btn-secondary mt-1"><a href="review_page.php">Add Review</a></button> -->
                 </div>
@@ -112,7 +169,7 @@
                     <small class="ml-3"><i>29/07/2022</i></small>
                 </section>
                 <article class="row pt-3">
-                    <p>Mechanics are very difficult compared to other games. I'm  not perfect at them but when u get down that spray control it's quite satisfying, and the game play overall once getting down the skills is much better. Only thing is that the first bullet accuracy is sometimes quite frustrating. Other than that fantastic game would recommend. :D</p>
+                    <p>Mechanics are very difficult compared to other games. I'm not perfect at them but when u get down that spray control it's quite satisfying, and the game play overall once getting down the skills is much better. Only thing is that the first bullet accuracy is sometimes quite frustrating. Other than that fantastic game would recommend. :D</p>
                 </article>
             </section>
             <section id="review_content" class="mt-5">
