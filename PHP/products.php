@@ -60,7 +60,7 @@
             </form>
         </div>
         <div class="row text-left justify-content-center mt-3" id="productContainer">
-            <div class="card col-sm-4 pt-4" data-price="10" data-rating="4.5">
+            <div class="card col mr-4 ml-4 pt-3" data-price="10" data-rating="4.5">
                 <figure class="imgContainer">
                     <a href="product_details.php">
                         <img class="itemImg" src="images/fortnite.png" />
@@ -80,7 +80,7 @@
                     <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
-            <div class="card col-sm-4 pt-4" data-price="59.99" data-rating="4">
+            <div class="card col mr-4 ml-4 pt-3" data-price="59.99" data-rating="4">
                 <figure class="imgContainer">
                     <a href="product_details.php"><img class="itemImg" src="images/cod.png" />
                         <div class="hidden-text">
@@ -98,7 +98,7 @@
                     <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
-            <div class="card col-sm-4 pt-4" data-price="20" data-rating="5">
+            <div class="card col mr-4 ml-4 pt-3" data-price="20" data-rating="5">
                 <figure class="imgContainer">
                     <a href="product_details.php"><img class="itemImg" src="images/valorant.png" />
                         <div class="hidden-text">
@@ -116,7 +116,7 @@
                     <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
-            <div class="card col-sm-4 pt-4" data-price="20" data-rating="3.9">
+            <div class="card col mr-4 ml-4 pt-3" data-price="20" data-rating="3.9">
                 <figure class="imgContainer">
                     <a href="product_details.php"><img class="itemImg" src="images/csgo.png" />
                         <div class="hidden-text">
@@ -134,7 +134,7 @@
                     <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
-            <div class="card col-sm-4 pt-4" data-price="17" data-rating="2.5">
+            <div class="card col mr-4 ml-4 pt-3" data-price="17" data-rating="2.5">
                 <figure class="imgContainer">
                     <a href="product_details.php"><img class="itemImg" src="images/halo.png" />
                         <div class="hidden-text">
@@ -152,7 +152,7 @@
                     <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
-            <div class="card col-sm-4 pt-4" data-price="33" data-rating="0">
+            <div class="card col mr-4 ml-4 pt-3" data-price="33" data-rating="0">
                 <figure class="imgContainer">
                     <a href="product_details.php"><img class="itemImg" src="images/rainbow.png" />
                         <div class="hidden-text">
@@ -170,7 +170,7 @@
                     <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
-            <div class="card col-sm-4 pt-4" data-price="55" data-rating="5">
+            <div class="card col mr-4 ml-4 pt-3" data-price="55" data-rating="5">
                 <figure class="imgContainer">
                     <a href="product_details.php"><img class="itemImg" src="images/minecraft.png" />
                         <div class="hidden-text">
@@ -188,7 +188,7 @@
                     <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
-            <div class="card col-sm-4 pt-4" data-price="59" data-rating="1">
+            <div class="card col mr-4 ml-4 pt-3" data-price="59" data-rating="1">
                 <figure class="imgContainer">
                     <a href="product_details.php"><img class="itemImg" src="images/assassin.png" />
                         <div class="hidden-text">
@@ -206,7 +206,7 @@
                     <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
-            <div class="card col-sm-4 pt-4" data-price="29.99" data-rating="0">
+            <div class="card col mr-4 ml-4 pt-3" data-price="29.99" data-rating="0">
                 <figure class="imgContainer">
                     <a href="product_details.php"><img class="itemImg" src="images/ruinedking.png" />
                         <div class="hidden-text">
@@ -224,7 +224,7 @@
                     <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
-            <div class="card col-sm-4 pt-4" data-price="14.99" data-rating="2.9">
+            <div class="card col mr-4 ml-4 pt-3" data-price="14.99" data-rating="2.9">
                 <figure class="imgContainer">
                     <a href="product_details.php"><img class="itemImg" src="images/racoon.png" />
                         <div class="hidden-text">
@@ -242,7 +242,7 @@
                     <button type="button" class="addBtn btn btn-secondary mt-2">Add To Cart</button>
                 </div>
             </div>
-            <div class="card col-sm-4 pt-4" data-price="29.99" data-rating="3.6">
+            <div class="card col mr-4 ml-4 pt-3" data-price="29.99" data-rating="3.6">
                 <figure class="imgContainer">
                     <a href="product_details.php"><img class="itemImg" src="images/reforged.png" />
                         <div class="hidden-text">

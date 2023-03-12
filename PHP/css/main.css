@@ -23,7 +23,16 @@ figure {
     color: grey;
 }
 
+.newstock h2 {
+    margin: 20px;
+}
 
 #productContainer .card {
     border: 0.2px solid lightgrey;
+}
+
+@media only screen and (max-width: 767px) {
+    #productContainer .card {
+        flex-basis: 100%;
+    }
 }
