@@ -34,7 +34,7 @@
                                     <button type="button" class="addBtn btn btn-secondary">+</button>
                                 </div>
                             </div>
-                            <button class="removeBtn btn btn-danger btn-sm">Remove</button>
+                            <span class="removeBtn material-icons">delete</span>
                         </div>
                     </div>
                 </article>
@@ -59,7 +59,7 @@
                                     <button type="button" class="addBtn btn btn-secondary">+</button>
                                 </div>
                             </div>
-                            <button class="removeBtn btn btn-danger btn-sm">Remove</button>
+                            <span class="removeBtn material-icons">delete</span>
                         </div>
                     </div>
                 </article>

@@ -41,6 +41,8 @@ hr {
     position: absolute;
     bottom: 0;
     right: 20;
+    opacity: 0.4;
+    cursor: pointer;
 }
 
 .subcost, .totalcost {
