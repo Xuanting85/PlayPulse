@@ -19,11 +19,11 @@
             <img class="ml-1" src="images/app_store.png"/>
         </section>
         <section id="links" class="row justify-content-center mt-3">
-            <a href="terms_and_conditions.php">Terms & Conditions</a>
+            <a class="footer-links" href="terms_and_conditions.php">Terms & Conditions</a>
             <span>/</span>
-            <a>Privacy Policy</a>
+            <a class="footer-links" href="privacy.php">Privacy Policy</a>
             <span>/</span>
-            <a>Return Policy</a>
+            <a class="footer-links" href="return.php">Return Policy</a>
         </section>
         <hr class="footer-hr">
         <section id="PaymentMethods" class="row">

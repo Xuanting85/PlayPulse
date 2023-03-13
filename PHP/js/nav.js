@@ -7,4 +7,12 @@ $(document).ready(function(){
             $(this).parent().removeClass("active");
         }
     })
+
+    $(".footer-links").each(function(){
+        if($(this).prop("href") === current_url){
+            $(this).addClass("active");
+        } else {
+            $(this).removeClass("active");
+        }
+    })
 })
