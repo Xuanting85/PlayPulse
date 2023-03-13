@@ -19,7 +19,7 @@
             <img class="ml-1" src="images/app_store.png"/>
         </section>
         <section id="links" class="row justify-content-center mt-3">
-            <a>Terms & Conditions</a>
+            <a href="terms_and_conditions.php">Terms & Conditions</a>
             <span>/</span>
             <a>Privacy Policy</a>
             <span>/</span>
