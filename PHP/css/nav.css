@@ -19,14 +19,14 @@
 
 .nav-link {
     color: white !important;
-    font-size: 1em;
+    font-size: 0.9em;
     font-weight: bold;
 }
 
 .nav-item:not(.active):after {
     display: block;
     content: '';
-    border-bottom: 0.15em solid white;  
+    border-bottom: 0.2em solid white;  
     transform: scaleX(0);  
     transition: transform .25s ease-in-out;
 }
