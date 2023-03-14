@@ -24,6 +24,8 @@
             <a class="footer-links" href="privacy.php">Privacy Policy</a>
             <span>/</span>
             <a class="footer-links" href="return.php">Return Policy</a>
+            <span>/</span>
+            <a class="footer-links" href="delivery_and_shipping.php">Delivery & Shipping Policy</a>
         </section>
         <hr class="footer-hr">
         <section id="PaymentMethods" class="row">
