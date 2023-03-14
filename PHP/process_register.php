@@ -52,9 +52,9 @@
         }
 
         // Profile Picture
-        if (!empty($_POST["profile_pic"])) {
-            $profile_pic = $_POST["profile_pic"];
-        }
+//        if (!empty($_POST["profile_pic"])) {
+//            $profile_pic = $_POST["profile_pic"];
+//        }
 
 
         // Validate password
@@ -77,15 +77,17 @@
             if ($pwd != $pwd_confirm) {
                 $errorMsg .= "Passwords do not match.<br>";
                 $success = false;
-            } 
-        }
-
-        if ($success) {
-             // assign hashed password to $pwd_hashed
+            } else {
+                // assign hashed password to $pwd_hashed
             $pwd_hashed = password_hash($pwd, PASSWORD_DEFAULT);
+            }
+        }
+             
 
             // Save member data into database
-//            saveMemberToDB();
+            saveMemberToDB();
+        if ($success) {
+
 
             // Output confirmation details
             echo '<div class="row justify-content-center">
@@ -154,32 +156,32 @@
          * Helper function to write the member data to the DB
          */
 
-        //        function saveMemberToDB() {
-//            global $fname, $lname, $email, $pwd_hashed, $errorMsg, $success;
-//
-//            // Create database connection.
-//            $config = parse_ini_file('../../private/db-config.ini');
-//            $conn = new mysqli($config['servername'], $config['username'],
-//                    $config['password'], $config['dbname']);
-//
-//            // Check connection
-//            if ($conn->connect_error) {
-//                $errorMsg = "Connection failed: " . $conn->connect_error;
-//                $success = false;
-//            } else {
-//                // Prepare the statement:
-//                $stmt = $conn->prepare("INSERT INTO world_of_pets_members (fname, lname, email, password) VALUES (?, ?, ?, ?)");
-//
-//                // Bind & execute the query statement:
-//                $stmt->bind_param("ssss", $fname, $lname, $email, $pwd_hashed);
-//                if (!$stmt->execute()) {
-//                    $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
-//                    $success = false;
-//                }
-//                $stmt->close();
-//            }
-//            $conn->close();
-//        }
+        function saveMemberToDB() {
+            global $fname, $lname, $email, $contact, $pwd_hashed, $errorMsg, $success;
+
+            // Create database connection.
+            $config = parse_ini_file('../../private/db-config.ini');
+            $conn = new mysqli($config['servername'], $config['username'],
+                    $config['password'], $config['dbname']);
+
+            // Check connection
+            if ($conn->connect_error) {
+                $errorMsg = "Connection failed: " . $conn->connect_error;
+                $success = false;
+            } else {
+                // Prepare the statement:
+                $stmt = $conn->prepare("INSERT INTO playpulse.playpulse_members (fname, lname, email, contact_no, password) VALUES (?, ?, ?, ?, ?)");
+
+                // Bind & execute the query statement:
+                $stmt->bind_param("sssss", $fname, $lname, $email, $contact, $pwd_hashed);
+                if (!$stmt->execute()) {
+                    $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
+                    $success = false;
+                }
+                $stmt->close();
+            }
+            $conn->close();
+        }
         ?>
     </main>
 

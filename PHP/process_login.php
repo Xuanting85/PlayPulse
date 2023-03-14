@@ -33,13 +33,13 @@
         } else {
             $pwd = $_POST["password"];
         }
-        //authenticateUser();
+        authenticateUser();
         
         if ($success) {
             if ($success) {
                 // Login successful, display user info
                 $_SESSION['loggedin'] = true;
-                $_SESSION['user'] = "Ang Jia Yu";
+                $_SESSION['user'] = $fname." ".$lname;
                 header("Location: ./index.php");
                 exit;
             } else {
@@ -70,49 +70,48 @@
          * Helper function to authenticate the login.
          */
 
-        //        function authenticateUser() {
-//            global $fname, $lname, $email, $pwd_hashed, $errorMsg, $success;
-//
-//            // Create database connection.
-//            $config = parse_ini_file('../../private/db-config.ini');
-//            $conn = new mysqli($config['servername'], $config['username'],
-//                    $config['password'], $config['dbname']);
-//
-//            // Check connection
-//            if ($conn->connect_error) {
-//                $errorMsg = "Connection failed: " . $conn->connect_error;
-//                $success = false;
-//            } else {
-//                // Prepare the statement:
-//                $stmt = $conn->prepare("SELECT * FROM play_pulse_members WHERE email=?");
-//
-//                // Bind & execute the query statement:
-//                $stmt->bind_param("s", $email);
-//                $stmt->execute();
-//                $result = $stmt->get_result();
-//                    echo "<h1>".$stmt->get_result()."</h1>";
-//                if ($result->num_rows > 0) {
-//                    // Note that email field is unique, so should only have one row in the result set.
-//                    $row = $result->fetch_assoc();
-//                    $fname = $row["fname"];
-//                    $lname = $row["lname"];
-//                    $pwd_hashed = $row["password"];
-//
-//                    // Check if the password matches:
-//                    if (!password_verify($_POST["pwd"], $pwd_hashed)) {
-//                        // Don't be too specific with the error message - hackers don't
-//                        // need to know which one they got right or wrong. :)
-//                        $errorMsg = "Email not found or password doesn't match...";
-//                        $success = false;
-//                    }
-//                } else {
-//                    $errorMsg = "Email not found or password doesn't match...";
-//                    $success = false;
-//                }
-//                $stmt->close();
-//            }
-//            $conn->close();
-//        }
+        function authenticateUser() {
+            global $fname, $lname, $email, $pwd_hashed, $errorMsg, $success;
+
+            // Create database connection.
+            $config = parse_ini_file('../../private/db-config.ini');
+            $conn = new mysqli($config['servername'], $config['username'],
+                    $config['password'], $config['dbname']);
+
+            // Check connection
+            if ($conn->connect_error) {
+                $errorMsg = "Connection failed: " . $conn->connect_error;
+                $success = false;
+            } else {
+                // Prepare the statement:
+                $stmt = $conn->prepare("SELECT * FROM playpulse_members WHERE email=?");
+
+                // Bind & execute the query statement:
+                $stmt->bind_param("s", $email);
+                $stmt->execute();
+                $result = $stmt->get_result();
+                if ($result->num_rows > 0) {
+                    // Note that email field is unique, so should only have one row in the result set.
+                    $row = $result->fetch_assoc();
+                    $fname = $row["fname"];
+                    $lname = $row["lname"];
+                    $pwd_hashed = $row["password"];
+
+                    // Check if the password matches:
+                    if (!password_verify($_POST["password"], $pwd_hashed)) {
+                        // Don't be too specific with the error message - hackers don't
+                        // need to know which one they got right or wrong. :)
+                        $errorMsg = "Password failed";
+                        $success = false;
+                    }
+                } else {
+                    $errorMsg = "Email not found or password doesn't match...";
+                    $success = false;
+                }
+                $stmt->close();
+            }
+            $conn->close();
+        }
         ?>
     </main>
 
