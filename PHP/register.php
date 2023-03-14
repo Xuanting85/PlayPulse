@@ -16,7 +16,7 @@
 
     <main class="container">
         <div class="row mx-3 justify-content-center">
-            <form class="mt-3 form-horizontal" id="registerForm" action="process_register.php" method="post">
+            <form class="mt-3 form-horizontal" id="registerForm" action="process_register.php" enctype="multipart/form-data" method="post">
                 <div class="form-group">
                     <label for="fname">First Name:</label>
                     <input class="form-control" type="text" id="fname" name="fname"

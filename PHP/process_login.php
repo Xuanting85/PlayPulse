@@ -101,7 +101,7 @@
                     if (!password_verify($_POST["password"], $pwd_hashed)) {
                         // Don't be too specific with the error message - hackers don't
                         // need to know which one they got right or wrong. :)
-                        $errorMsg = "Password failed";
+                        $errorMsg = "Email not found or password doesn't match...";
                         $success = false;
                     }
                 } else {
