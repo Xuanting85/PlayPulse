@@ -28,7 +28,7 @@
         <!-- new in stock list -->
         <div id="newInStock" class="newstock">
             <header class="mt-8 mb-8 text-center">
-                <h2>Latest Stock</h2>
+                <h2> Test Latest Stock</h2>
             </header>
             <div class="container">
                 <div class="row text-left justify-content-center mt-8" id="productContainer">
