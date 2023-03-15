@@ -17,7 +17,7 @@
                 Welcome to PlayPulse, where gaming meets excitement and fun! We are a premier online gaming platform that offers a 
                 wide selection of games to players of all ages and skill levels. Our goal is to provide a diverse range of engaging 
                 games that cater to every taste and preference, ensuring that every player finds something they love. 
-                
+
                 <br><br>At PlayPulse, we believe that gaming should be accessible to everyone, which is why we offer our games at affordable 
                 prices. Our user-friendly interface allows players to easily browse and select their favorite games, and our secure 
                 payment system ensures that every transaction is safe and seamless.
@@ -39,12 +39,12 @@
                 </div>
             </section>
             <section class="col-sm">
-            <h4>Send Us An Enquiry</h4> 
-            <br>
-            <br>   
-            <form>
-                <div class="form-group text-left">
-                    <?php
+                <h4>Send Us An Enquiry</h4> 
+                <br>
+                <br>   
+                <form>
+                    <div class="form-group text-left">
+                        <?php
                         if (isset($_SESSION["loggedin"])) {
                             if ($_SESSION["loggedin"]) {
                                 echo "<input type=\"text\" readonly class=\"form-control-plaintext\" id=\"staticLname\" value=\"" . $_SESSION['user'] . "\">";
@@ -54,32 +54,44 @@
                             }
                         } else {
                             echo "<label for=\"fullName\">Full Name</label>";
-                            echo "<input type=\"name\" class=\"form-control\" id=\"fullName\">";                       
+                            echo "<input type=\"name\" class=\"form-control\" id=\"fullName\">";
                         }
-                    ?>
-                </div>
-                <div class="form-group text-left">
-                    <label for="email">Email address</label>
-                    <input type="email" class="form-control" id="email" aria-describedby="emailHelp">
-                    <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
-                </div>
-                <div class="form-group text-left">
-                    <label for="category">Category</label>
-                    <select class="form-control" id="category">
-                    <option>Purchase Issues</option>
-                    <option>Enquiries</option>
-                    <option>Others</option>
-                    </select>
-                </div>
-                <div class="form-group text-left">
-                    <label for="question">Question</label>
-                    <textarea class="form-control" id="question" rows="3"></textarea>
-                </div>
-                <button type="submit" class="btn btn-secondary">Submit</button>
+                        ?>
+                    </div>
+                    <div class="form-group text-left">
+                        <label for="email">Email address</label>
+                        <input type="email" class="form-control" id="email" aria-describedby="emailHelp">
+                        <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
+                    </div>
+                    <div class="form-group text-left">
+                        <label for="category">Category</label>
+                        <select class="form-control" id="category">
+                            <option>Purchase Issues</option>
+                            <option>Enquiries</option>
+                            <option>Others</option>
+                        </select>
+                    </div>
+                    <div class="form-group text-left">
+                        <label for="question">Question</label>
+                        <textarea class="form-control" id="question" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Submit</button>
                 </form>
             </section>
         </div>
     </main>
-
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        (function () {
+            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = 'https://embed.tawk.to/641123f24247f20fefe5f060/1grhf8rrj';
+            s1.charset = 'UTF-8';
+            s1.setAttribute('crossorigin', '*');
+            s0.parentNode.insertBefore(s1, s0);
+        })();
+    </script>
+    <!--End of Tawk.to Script-->
     <?php include "footer.inc.php"; ?>
 </body>
