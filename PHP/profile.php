@@ -28,24 +28,24 @@
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav mr-auto">
             <li class="nav-item ">
-                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="index.php">Home</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="products.html">Products</a>
+                <a class="nav-link" href="products.php">Products</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="about.html">About Us</a>
+                <a class="nav-link" href="about.php">About Us</a>
             </li>
         </ul>
         <ul class="d-flex navbar-nav">
             <li class="nav-item">
-                <a class="nav-link" href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+                <a class="nav-link" href="cart.php"><i class="fa-solid fa-cart-shopping"></i></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="login.html"><i class="fa-solid fa-user"></i></a>
+                <a class="nav-link" href="login.php"><i class="fa-solid fa-user"></i></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="signup.html"><i class="fa-solid fa-right-to-bracket"></i></a>
+                <a class="nav-link" href="signup.php"><i class="fa-solid fa-right-to-bracket"></i></a>
             </li>
         </ul>
     </div>
@@ -54,25 +54,25 @@
 
 
 <div class="container-fluid">
-<div class="row align-items-start">
-    <div class="container-fluid d-flex justify-content-center bg-dark text-white col-2 ">
+    <div class="row align-items-start">
+        <div class="container-fluid d-flex justify-content-center bg-dark text-white col-2 ">
 
-        <div class="card bg-dark " style="width: 900rem; height:70rem; align-items: center;">
-            <header class="mt-8 text-center mb-8 text-white">
-                <h2>Profile</h2>
-            </header>
-            <img src="images/IMG_5838(20221122-155700).JPG" class="img-thumbnail" alt="...">
-            <div class="card-body text-center">
-                <h5 class="card-title">Name:</h5>
-                <p class="card-text">Username</p>
-                <h5 class="card-title">Email:</h5>
-                <p class="card-text">test@test.com</p>
-                <h5 class="card-title">Contact:</h5>
-                <p class="card-text">12345678</p>
-                <h5 class="card-title">Address:</h5>
-                <p class="card-text">Yio Chu Kang Drive</p>
+            <div class="card bg-dark " style="width: 900rem; height:70rem; align-items: center;">
+                <header class="mt-8 text-center mb-8 text-white">
+                    <h2>Profile</h2>
+                </header>
+                <img src="images/IMG_5838(20221122-155700).JPG" class="img-thumbnail" alt="...">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Name:</h5>
+                    <p class="card-text">Username</p>
+                    <h5 class="card-title">Email:</h5>
+                    <p class="card-text">test@test.com</p>
+                    <h5 class="card-title">Contact:</h5>
+                    <p class="card-text">12345678</p>
+                    <h5 class="card-title">Address:</h5>
+                    <p class="card-text">Yio Chu Kang Drive</p>
 
-                <!-- Button trigger modal 
+                    <!-- Button trigger modal 
                 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">
                 Edit Profile
                 </button>
@@ -118,169 +118,166 @@
                 </div>
                 </div> -->
 
-                <div class="text-center">
-                <a href="" class="btn btn-default btn-rounded mb-4 bg-white" data-toggle="modal" data-target="#modalLoginForm">Edit Profile</a>
+                    <div class="text-center">
+                        <a href="" class="btn btn-default btn-rounded mb-4 bg-white" data-toggle="modal" data-target="#modalLoginForm">Edit Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-10">
+            <div class="modal fade" id="modalLoginForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header text-center">
+                            <h4 class="modal-title w-100 font-weight-bold">Edit Profile</h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body mx-3">
+                            <div class="md-form mb-5">
+                                <div class="form-group">
+                                    <label for="fname">First Name:</label>
+                                    <input class="form-control" type="text" id="fname" name="fname" placeholder="Enter your First Name" maxlength="45">
+                                </div>
+                            </div>
+
+                            <div class="md-form mb-5">
+                                <div class="form-group">
+                                    <label for="lname">Last Name*:</label>
+                                    <input class="form-control" type="text" id="lname" name="lname" placeholder="Enter your Last Name" maxlength="45" required>
+                                </div>
+                            </div>
+
+                            <div class="md-form mb-5">
+                                <div class="form-group">
+                                    <label for="email">Email*:</label>
+                                    <input class="form-control" type="email" id="email" name="email" placeholder="Enter your email" maxlength="45" required>
+                                </div>
+                            </div>
+
+                            <div class="md-form mb-5">
+                                <div class="form-group">
+                                    <label for="contact">Contact Number*:</label>
+                                    <input class="form-control" type="tel" pattern="[0-9]{4}[0-9]{4}" id="contact" name="contact" placeholder="E.g. 61527151" required>
+                                </div>
+                            </div>
+
+                            <div class="md-form mb-5">
+                                <div class="form-group">
+                                    <label for="profile_pic">Profile Picture:</label>
+                                    <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="profile_pic" name="profile_pic">
+                                </div>
+                            </div>
+
+                            <div id="submitBtn" class="row d-flex justify-content-center align-content-center">
+                                <button class="btn btn-secondary rounded-lg" type="submit">Submit New Profile</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="col-10">
-    <div class="modal fade" id="modalLoginForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-        <div class="modal-header text-center">
-            <h4 class="modal-title w-100 font-weight-bold">Edit Profile</h4>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-            </button>
+    <div id="newInStock" class="newstock">
+        <header class="mt-4 text-center mb-4">
+            <h2>Purchased</h2>
+        </header>
+        <div class="container">
+            <div class="row text-left mt-8" id="productContainer">
+                <div class="card col pt-3 mr-4 ml-4" data-price="10" data-rating="4.5">
+                    <figure>
+                        <img class="itemImg" src="images/fortnite.png" />
+                    </figure>
+                    <div class="card-body px-0 mt-0 d-flex flex-column">
+                        <small class="itemBrand">Riot Games</small>
+                        <h6 class="itemName">Fortnite</h6>
+                        <small class="itemRating"><i class="fa fa-star"></i> 4.5</small>
+                        <p class="itemPrice"><i>USD $10.00</i></p>
+                        <button type="button" class="addBtn btn btn-secondary mt-auto">Write Review</button>
+                    </div>
+                </div>
+                <div class="card col pt-3 mr-4 ml-4" data-price="59.99" data-rating="4">
+                    <figure>
+                        <img class="itemImg" src="images/cod.png" />
+                    </figure>
+                    <div class="card-body px-0 mt-0 d-flex flex-column">
+                        <small class="itemBrand">Activision</small>
+                        <h6 class="itemName">Call of Duty: Infinite Warfare</h6>
+                        <small class="itemRating"><i class="fa fa-star"></i> 4</small>
+                        <p class="itemPrice"><i>USD $59.99</i></p>
+                        <button type="button" class="addBtn btn btn-secondary mt-auto">Write Review</button>
+                    </div>
+                </div>
+                <div class="card col pt-3 mr-4 ml-4" data-price="20" data-rating="5">
+                    <figure>
+                        <img class="itemImg" src="images/valorant.png" />
+                    </figure>
+                    <div class="card-body px-0 mt-0 d-flex flex-column">
+                        <small class="itemBrand">Riot Games</small>
+                        <h6 class="itemName">Valorant</h6>
+                        <small class="itemRating"><i class="fa fa-star"></i> 5</small>
+                        <p class="itemPrice"><i>USD $20.00</i></p>
+                        <button type="button" class="addBtn btn btn-secondary mt-auto">Write Review</button>
+                    </div>
+                </div>
+                <div class="card col pt-3 mr-4 ml-4" data-price="20" data-rating="3.9">
+                    <figure>
+                        <img class="itemImg" src="images/csgo.png" />
+                    </figure>
+                    <div class="card-body px-0 mt-0 d-flex flex-column">
+                        <small class="itemBrand">Hidden Path Ent.</small>
+                        <h6 class="itemName">Counter Strike: Global Offensive</h6>
+                        <small class="itemRating"><i class="fa fa-star"></i> 3.9</small>
+                        <p class="itemPrice"><i>USD $20.00</i></p>
+                        <button type="button" class="addBtn btn btn-secondary mt-auto">Write Review</button>
+                    </div>
+                </div>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="products.php" class="btn btn-lg" tabindex="-1" role="button">View Library >></a>
+
+                </div>
+            </div>
         </div>
-        <div class="modal-body mx-3">
-            <div class="md-form mb-5">
-            <div class="form-group">
-                <label for="fname">First Name:</label>
-                <input class="form-control" type="text" id="fname" name="fname"
-                    placeholder="Enter your First Name" maxlength="45">
-            </div>
-            </div>
-
-            <div class="md-form mb-5">
-            <div class="form-group">
-                <label for="lname">Last Name*:</label>
-                <input class="form-control" type="text" id="lname" name="lname"
-                    placeholder="Enter your Last Name" maxlength="45" required>
-            </div>
-            </div>
-
-            <div class="md-form mb-5">
-            <div class="form-group">
-                <label for="email">Email*:</label>
-                <input class="form-control" type="email" id="email" name="email" placeholder="Enter your email"
-                    maxlength="45" required>
-            </div>
-            </div>
-
-            <div class="md-form mb-5">
-            <div class="form-group">
-                <label for="contact">Contact Number*:</label>
-                <input class="form-control" type="tel" pattern="[0-9]{4}[0-9]{4}" id="contact" name="contact"
-                    placeholder="E.g. 61527151" required>
-            </div>
-            </div>
-
-            <div class="md-form mb-5">
-            <div class="form-group">
-                <label for="profile_pic">Profile Picture:</label>
-                <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="profile_pic"
-                    name="profile_pic">
-            </div>
-            </div>
-
-            <div id="submitBtn" class="row d-flex justify-content-center align-content-center">
-                <button class="btn btn-secondary rounded-lg" type="submit">Submit New Profile</button>
-            </div>
-        </div>
     </div>
-    </div>
-    </div>
-        <div id="newInStock" class="newstock">
-            <header class="mt-4 text-center mb-4">
-                <h2>Purchased</h2>
+    <div class="container-fluid bg-dark ">
+        <div id="news" class="news">
+            <header class="mt-8 text-center mb-8 text-white">
+                <h2>Reviews</h2>
             </header>
-            <div class="container">
-                <div class="row text-left mt-8" id="productContainer">
-                    <div class="card col pt-3 mr-4 ml-4" data-price="10" data-rating="4.5">
-                        <figure>
-                            <img class="itemImg" src="images/fortnite.png" />
-                        </figure>
-                        <div class="card-body px-0 mt-0 d-flex flex-column">
-                            <small class="itemBrand">Riot Games</small>
-                            <h6 class="itemName">Fortnite</h6>
-                            <small class="itemRating"><i class="fa fa-star"></i> 4.5</small>
-                            <p class="itemPrice"><i>USD $10.00</i></p>
-                            <button type="button" class="addBtn btn btn-secondary mt-auto">Write Review</button>
+            <div class="container-fluid d-flex justify-content-center ">
+                <div class="card mb-3 " style="min-height: 200px;">
+                    <div class="row g-0">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Review Title</h5>
+                                <button type="button" class="btn btn-outline-secondary" disabled>Fortnite</button>
+                                <small class="itemRating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-full"></i>4.5</small>
+                                <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+
+                            </div>
                         </div>
+
                     </div>
-                    <div class="card col pt-3 mr-4 ml-4" data-price="59.99" data-rating="4">
-                        <figure>
-                            <img class="itemImg" src="images/cod.png" />
-                        </figure>
-                        <div class="card-body px-0 mt-0 d-flex flex-column">
-                            <small class="itemBrand">Activision</small>
-                            <h6 class="itemName">Call of Duty: Infinite Warfare</h6>
-                            <small class="itemRating"><i class="fa fa-star"></i> 4</small>
-                            <p class="itemPrice"><i>USD $59.99</i></p>
-                            <button type="button" class="addBtn btn btn-secondary mt-auto">Write Review</button>
+                    <div class="row g-0">
+                        <div class="col-md-12">
+                            <div class="card-body">
+                                <h5 class="card-title">Review Title</h5>
+                                <button type="button" class="btn btn-outline-secondary" disabled>Fortnite</button>
+                                <small class="itemRating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-full"></i>4.5</small>
+                                <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+
+                            </div>
                         </div>
-                    </div>
-                    <div class="card col pt-3 mr-4 ml-4" data-price="20" data-rating="5">
-                        <figure>
-                            <img class="itemImg" src="images/valorant.png" />
-                        </figure>
-                        <div class="card-body px-0 mt-0 d-flex flex-column">
-                            <small class="itemBrand">Riot Games</small>
-                            <h6 class="itemName">Valorant</h6>
-                            <small class="itemRating"><i class="fa fa-star"></i> 5</small>
-                            <p class="itemPrice"><i>USD $20.00</i></p>
-                            <button type="button" class="addBtn btn btn-secondary mt-auto">Write Review</button>
-                        </div>
-                    </div>
-                    <div class="card col pt-3 mr-4 ml-4" data-price="20" data-rating="3.9">
-                        <figure>
-                            <img class="itemImg" src="images/csgo.png" />
-                        </figure>
-                        <div class="card-body px-0 mt-0 d-flex flex-column">
-                            <small class="itemBrand">Hidden Path Ent.</small>
-                            <h6 class="itemName">Counter Strike: Global Offensive</h6>
-                            <small class="itemRating"><i class="fa fa-star"></i> 3.9</small>
-                            <p class="itemPrice"><i>USD $20.00</i></p>
-                            <button type="button" class="addBtn btn btn-secondary mt-auto">Write Review</button>
-                        </div>
-                    </div>
-                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                        <a href="products.html" class="btn btn-lg" tabindex="-1" role="button">View Library >></a>
 
                     </div>
                 </div>
+
             </div>
         </div>
-        <div class="container-fluid bg-dark ">
-            <div id="news" class="news">
-                <header class="mt-8 text-center mb-8 text-white">
-                    <h2>Reviews</h2>
-                </header>
-                <div class="container-fluid d-flex justify-content-center ">
-                    <div class="card mb-3 " style="min-height: 200px;">
-                        <div class="row g-0">
-                            <div class="col-md-12">
-                                <div class="card-body">
-                                    <h5 class="card-title">Review Title</h5>
-                                    <button type="button" class="btn btn-outline-secondary" disabled>Fortnite</button>
-                                    <small class="itemRating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-full"></i>4.5</small>
-                                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-                                    <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="row g-0">
-                            <div class="col-md-12">
-                                <div class="card-body">
-                                    <h5 class="card-title">Review Title</h5>
-                                    <button type="button" class="btn btn-outline-secondary" disabled>Fortnite</button>
-                                    <small class="itemRating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-full"></i>4.5</small>
-                                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-                                    <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
+    </div>
 
 </div>
 </div>
