@@ -30,7 +30,7 @@
                     <h2>Profile</h2>
                 </header>
                 <?php
-                    $img_src = "";
+                    global $img_src, $fname, $lname, $email, $contact;
 
                     // Create database connection.
                     $config = parse_ini_file('../../private/db-config.ini');
@@ -42,7 +42,7 @@
                         echo "Connection failed";
                     } else {
                         // Prepare the statement:
-                        $stmt = $conn->prepare("SELECT profile_pic FROM playpulse.playpulse_members WHERE member_id=?;");
+                        $stmt = $conn->prepare("SELECT * FROM playpulse.playpulse_members WHERE member_id=?;");
                         
                         // Bind & execute the query statement:
                         $stmt->bind_param("s", $_SESSION['user_id']);
@@ -52,6 +52,10 @@
                             // Note that email field is unique, so should only have one row in the result set.
                             $row = $result->fetch_assoc();
                             $img_src = $row["profile_pic"];
+                            $fname = $row["fname"];
+                            $lname = $row["lname"];
+                            $email = $row["email"];
+                            $contact = $row["contact_no"];
                             echo "<img src=\"".$img_src."\" class=\"img-thumbnail\" alt=\"...\">";
 
                         } else {
@@ -64,11 +68,11 @@
                 <!-- <img src="images/IMG_5838(20221122-155700).JPG" class="img-thumbnail" alt="..."> -->
                 <div class="card-body text-center">
                     <h5 class="card-title">Name:</h5>
-                    <p class="card-text">Username</p>
+                    <p class="card-text"><?php echo $fname." ".$lname ?></p>
                     <h5 class="card-title">Email:</h5>
-                    <p class="card-text">test@test.com</p>
+                    <p class="card-text"><?php echo $email ?></p>
                     <h5 class="card-title">Contact:</h5>
-                    <p class="card-text">12345678</p>
+                    <p class="card-text"><?php echo $contact ?></p>
                     <h5 class="card-title">Address:</h5>
                     <p class="card-text">Yio Chu Kang Drive</p>
 
