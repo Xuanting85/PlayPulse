@@ -17,6 +17,7 @@
         // Initialize variables
         $fname = $lname = $email = $contact = $profile_pic = $pwd = $pwd_confirm = $errorMsg = "";
         $success = true;
+        $allowed_extensions = array("jpg", "jpeg", "png");
 
         // First name
         if (!empty($_POST["fname"])) {
@@ -82,10 +83,38 @@
             $pwd_hashed = password_hash($pwd, PASSWORD_DEFAULT);
             }
         }
+
+        $error = $_FILES["profile_pic"]["error"];
+        $filetype = $_FILES["profile_pic"]["type"];
+        $filename = $_FILES["profile_pic"]["name"];
+        $tmp_name = $_FILES["profile_pic"]["tmp_name"];
+        $filesize = $_FILES["profile_pic"]["size"];
+
+        if($error !== 4){
+            if($error === 0){
+                if($filesize < 1000000){
+                    $extension = pathinfo($filename, PATHINFO_EXTENSION);
+                    if(in_array(strtolower($extension), $allowed_extensions)){
+                        $new_img_name = uniqid("IMG-", true).".".$extension;
+                        $upload_path = 'images/user_profiles/'.$new_img_name;
+                        move_uploaded_file($tmp_name, $upload_path);
+                    } else {
+                        $errorMsg .= "Please upload a valid file format (jpg, jpeg, png)<br>";
+                        $success = false;
+                    }
+                } else {
+                    $errorMsg .= "File size must be less than 1MB.<br>";
+                    $success = false;
+                }
+            } else {
+                $errorMsg .= "An error occurred while uploading the file.<br>";
+                $success = false;
+            }
+        }
              
 
-            // Save member data into database
-            saveMemberToDB();
+        // Save member data into database
+        saveMemberToDB();
         if ($success) {
 
 
@@ -157,8 +186,9 @@
          */
 
         function saveMemberToDB() {
-            global $fname, $lname, $email, $contact, $pwd_hashed, $errorMsg, $success;
-
+            global $fname, $lname, $email, $contact, $upload_path, $pwd_hashed, $errorMsg, $success;
+            $user_type = "member";
+            
             // Create database connection.
             $config = parse_ini_file('../../private/db-config.ini');
             $conn = new mysqli($config['servername'], $config['username'],
@@ -170,10 +200,10 @@
                 $success = false;
             } else {
                 // Prepare the statement:
-                $stmt = $conn->prepare("INSERT INTO playpulse.playpulse_members (fname, lname, email, contact_no, password) VALUES (?, ?, ?, ?, ?)");
+                $stmt = $conn->prepare("INSERT INTO playpulse.playpulse_members (fname, lname, email, contact_no, profile_pic, password, user_type) VALUES (?, ?, ?, ?, ?, ?, ?)");
 
                 // Bind & execute the query statement:
-                $stmt->bind_param("sssss", $fname, $lname, $email, $contact, $pwd_hashed);
+                $stmt->bind_param("sssssss", $fname, $lname, $email, $contact, $upload_path, $pwd_hashed, $user_type);
                 if (!$stmt->execute()) {
                     $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
                     $success = false;

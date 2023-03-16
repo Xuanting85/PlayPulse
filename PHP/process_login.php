@@ -11,7 +11,7 @@
         session_start();
 
         // Initialize variables
-        $email = $pwd = $errorMsg = "";
+        $id = $email = $pwd = $errorMsg = "";
         $success = true;
 
         // Validate email
@@ -40,6 +40,7 @@
                 // Login successful, display user info
                 $_SESSION['loggedin'] = true;
                 $_SESSION['user'] = $fname." ".$lname;
+                $_SESSION['user_id'] = $id;
                 header("Location: ./index.php");
                 exit;
             } else {
@@ -71,7 +72,7 @@
          */
 
         function authenticateUser() {
-            global $fname, $lname, $email, $pwd_hashed, $errorMsg, $success;
+            global $id, $fname, $lname, $email, $pwd_hashed, $errorMsg, $success;
 
             // Create database connection.
             $config = parse_ini_file('../../private/db-config.ini');
@@ -93,6 +94,7 @@
                 if ($result->num_rows > 0) {
                     // Note that email field is unique, so should only have one row in the result set.
                     $row = $result->fetch_assoc();
+                    $id = $row["member_id"];
                     $fname = $row["fname"];
                     $lname = $row["lname"];
                     $pwd_hashed = $row["password"];

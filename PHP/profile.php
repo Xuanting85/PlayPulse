@@ -2,56 +2,24 @@
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/profile.css">
     <title>PlayPulse - Home</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
-    <!--jQuery-->
+<!--    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    jQuery
     <script defer src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous">
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>
 
-    <!--Bootstrap JS-->
+    Bootstrap JS
     <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js" integrity="sha384-6khuMg9gaYr5AxOqhkVIODVIvm9ynTT5J4V1cfthmT+emCG6yVmEZsRHdxlotUnm" crossorigin="anonymous">
     </script>
 
     <script src="https://kit.fontawesome.com/b24d7d049d.js" crossorigin="anonymous">
-    </script>
+    </script>-->
 </head>
 
-<nav class="navbar sticky-top navbar-expand-sm navbar-light bg-dark">
-    <a class="navbar-brand" href="index.php">
-        <img class="logo" src="images/logo.png" />
-    </a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="collapseBtn" role="button"><i class="fa fa-bars" aria-hidden="true"></i></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav mr-auto">
-            <li class="nav-item ">
-                <a class="nav-link" href="index.php">Home</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="products.php">Products</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="about.php">About Us</a>
-            </li>
-        </ul>
-        <ul class="d-flex navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" href="cart.php"><i class="fa-solid fa-cart-shopping"></i></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="login.php"><i class="fa-solid fa-user"></i></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="signup.php"><i class="fa-solid fa-right-to-bracket"></i></a>
-            </li>
-        </ul>
-    </div>
-</nav>
-<!-- not done, not sure what to display -->
-
+<?php
+    include "nav.inc.php";
+?>
 
 <div class="container-fluid">
     <div class="row align-items-start">
@@ -61,7 +29,39 @@
                 <header class="mt-8 text-center mb-8 text-white">
                     <h2>Profile</h2>
                 </header>
-                <img src="images/IMG_5838(20221122-155700).JPG" class="img-thumbnail" alt="...">
+                <?php
+                    $img_src = "";
+
+                    // Create database connection.
+                    $config = parse_ini_file('../../private/db-config.ini');
+                    $conn = new mysqli($config['servername'], $config['username'],
+                            $config['password'], $config['dbname']);
+
+                    // Check connection
+                    if ($conn->connect_error) {
+                        echo "Connection failed";
+                    } else {
+                        // Prepare the statement:
+                        $stmt = $conn->prepare("SELECT profile_pic FROM playpulse.playpulse_members WHERE member_id=?;");
+                        
+                        // Bind & execute the query statement:
+                        $stmt->bind_param("s", $_SESSION['user_id']);
+                        $stmt->execute();
+                        $result = $stmt->get_result();
+                        if ($result->num_rows > 0) {
+                            // Note that email field is unique, so should only have one row in the result set.
+                            $row = $result->fetch_assoc();
+                            $img_src = $row["profile_pic"];
+                            echo "<img src=\"".$img_src."\" class=\"img-thumbnail\" alt=\"...\">";
+
+                        } else {
+                            echo "No rows fetched";
+                        }
+                        $stmt->close();
+                    }
+                    $conn->close();
+                ?>
+                <!-- <img src="images/IMG_5838(20221122-155700).JPG" class="img-thumbnail" alt="..."> -->
                 <div class="card-body text-center">
                     <h5 class="card-title">Name:</h5>
                     <p class="card-text">Username</p>
