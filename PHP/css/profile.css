@@ -1,7 +1,23 @@
+input {
+    color: white !important;
+    text-align: center;
+}
+
+input:focus {
+    outline: none;
+}
+
+#editBtn > i {
+    color: white;
+    transition: .2s fade;
+}
+
+#editBtn:hover {
+    border: 1px solid white;
+}
+
 .card {
     width: 90%;
-    border-left: 20px;
-    border-right: 20px;
 }
 
 figure {
@@ -30,8 +46,8 @@ figure {
 }
 .img-thumbnail {
     vertical-align: middle ;
-    width: 10em;
-    aspect-ratio: 1/1;
+    width: 50%;
+    height: 50%;
     align-items: center !important;
 
     margin-top: 20px;
