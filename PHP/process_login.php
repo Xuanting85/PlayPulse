@@ -98,6 +98,7 @@
                     $fname = $row["fname"];
                     $lname = $row["lname"];
                     $pwd_hashed = $row["password"];
+                    $user_type = $row["user_type"];
 
                     // Check if the password matches:
                     if (!password_verify($_POST["password"], $pwd_hashed)) {
@@ -113,6 +114,9 @@
                 $stmt->close();
             }
             $conn->close();
+            
+            // Store user's user type (role) in session variable
+            $_SESSION['user_type'] = $user_type;
         }
         ?>
     </main>

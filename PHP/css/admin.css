@@ -1,0 +1,23 @@
+header {
+    margin: 20px;
+}
+
+.wrapper {
+    margin: 20px;
+}
+
+.wrapper button {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.form-group label {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.table thead {
+    font-weight: bold;
+}
