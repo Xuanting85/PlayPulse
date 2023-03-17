@@ -1,6 +1,18 @@
-input {
-    color: white !important;
+button:focus:not(:focus-visible) {
+    outline: 0;
+    box-shadow: none;
+  }
+
+.editInput > .form-control-plaintext {
+    color: white;
     text-align: center;
+}
+
+.editInput > .form-control {
+    color: white;
+    text-align: center;
+    background-color: transparent;
+    border: 1px solid white;
 }
 
 input:focus {
@@ -14,6 +26,15 @@ input:focus {
 
 #editBtn:hover {
     border: 1px solid white;
+}
+
+#changeBtnDiv {
+    opacity: 0;
+    transition: .2s;
+}
+
+#cancelBtn {
+    pointer-events: none;
 }
 
 .card {

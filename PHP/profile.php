@@ -1,6 +1,7 @@
 <head>
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/profile.css">
+    <script defer src="js/profile.js"></script>
     <title>Profile</title>
 </head>
 
@@ -53,25 +54,25 @@
                     <button class="btn btn-clear rounded-pill" id="editBtn"><i class="material-icons">edit</i></button>
                 </div>
                 <form action="update_profile.php" method="POST">        
-                    <div class="form-group">
+                    <div class="form-group editInput">
                         <label for="username" class= col-form-label"><b>Name</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"username\" id=\"username\" value=\"".$fname." ".$lname."\">" ?>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group editInput">
                         <label for="email" class="col-form-label"><b>Email</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"email\" id=\"email\" value=\"".$email."\">" ?>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group editInput">
                         <label for="contact" class="col-form-label"><b>Contact No.</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"contact\" id=\"contact\" value=\"".$contact."\">" ?>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group editInput">
                         <label for="address" class="col-form-label"><b>Address</b></label>
                         <input type="text" readonly class="form-control-plaintext" name="address" id="address" value="Yio Chu Kang Drive">
                     </div>
-                    <div class="d-flex justify-content-center">
+                    <div class="d-flex justify-content-center pt-3" id="changeBtnDiv">
                         <button class="btn btn-light btn-sm rounded-pill mr-1" type="submit">Apply Changes</button>
-                        <button class="btn btn-danger btn-sm rounded-pill ml-1" type="button">Cancel</button>
+                        <button class="btn btn-danger btn-sm rounded-pill ml-1" id="cancelBtn" type="button">Cancel</button>
                     </div>
                 </form>
             </div>
