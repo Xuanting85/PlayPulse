@@ -4,12 +4,12 @@ header {
 
 .wrapper {
     margin: 20px;
+    display: flex;
+    align-items: center;
 }
 
 .wrapper button {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
+    margin-right: 20px;
 }
 
 .form-group label {
