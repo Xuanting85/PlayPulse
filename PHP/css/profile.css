@@ -1,7 +1,11 @@
 button:focus:not(:focus-visible) {
     outline: 0;
     box-shadow: none;
-  }
+}
+
+.hiddenInput {
+    display: none !important;
+}
 
 .editInput > .form-control-plaintext {
     color: white;

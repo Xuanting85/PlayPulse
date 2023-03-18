@@ -54,15 +54,23 @@
                     <button class="btn btn-clear rounded-pill" id="editBtn"><i class="material-icons">edit</i></button>
                 </div>
                 <form action="update_profile.php" method="POST">        
-                    <div class="form-group editInput">
+                    <div class="form-group editInput" id="usernameInputDiv">
                         <label for="username" class= col-form-label"><b>Name</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"username\" id=\"username\" value=\"".$fname." ".$lname."\">" ?>
+                    </div>        
+                    <div class="form-group editInput hiddenInput" id="firstNameInputDiv">
+                        <label for="fname" class= col-form-label"><b>First Name</b></label>
+                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"fname\" id=\"fname\" value=\"".$fname."\">" ?>
+                    </div>        
+                    <div class="form-group editInput hiddenInput" id="lastNameInputDiv">
+                        <label for="lname" class= col-form-label"><b>Last Name</b></label>
+                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"lname\" id=\"lname\" value=\"".$lname."\">" ?>
                     </div>
-                    <div class="form-group editInput">
+                    <div class="form-group editInput" id="emailInputDiv">
                         <label for="email" class="col-form-label"><b>Email</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"email\" id=\"email\" value=\"".$email."\">" ?>
                     </div>
-                    <div class="form-group editInput">
+                    <div class="form-group editInput" id="contactInputDiv">
                         <label for="contact" class="col-form-label"><b>Contact No.</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"contact\" id=\"contact\" value=\"".$contact."\">" ?>
                     </div>
