@@ -21,3 +21,11 @@ header {
 .table thead {
     font-weight: bold;
 }
+
+#editBtn {
+    margin: 5px;
+}
+
+#deleteBtn {
+    margin: 5px;
+}

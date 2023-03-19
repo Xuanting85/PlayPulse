@@ -8,7 +8,7 @@
 <body>
     <?php include "nav.inc.php" ?>
 
-    <main class="container">
+    <main class="container-fluid">
         <div class="col-sm-12 text-center mt-5">
             <section id="product-table">
                 <header>
@@ -21,6 +21,8 @@
                         <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">Search</button>
                     </form>
                 </div>
+
+                <!-- Modal to add product -->
                 <div class="modal fade" id="modalcreateForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
@@ -31,7 +33,7 @@
                                 </button>
                             </div>
 
-                            <form action="process_product.php" method="post" enctype="multipart/form-data">
+                            <form action="create_product.php" method="post" enctype="multipart/form-data">
                                 <div class="modal-body mx-3">
                                     <div class="md-form">
                                         <div class="form-group">
@@ -78,9 +80,11 @@
                                     <div class="md-form">
                                         <div class="form-group">
                                             <label for="creation_dt">Creation Date:</label>
-                                            <input class="form-control" type="date" id="creation_dt" name="creation_dt" required>
+                                            <input class="form-control" type="datetime-local" id="creation_dt" name="creation_dt" required>
+                                            <input type="hidden" name="creation_dt_now" value="<?php echo date('Y-m-d H:i:s'); ?>">
                                         </div>
                                     </div>
+
 
                                     <div id="submitBtn" class="row d-flex justify-content-center align-content-center">
                                         <button class="btn btn-secondary rounded-lg" type="submit">Save</button>
@@ -91,7 +95,7 @@
                     </div>
                 </div>
                 <div>
-                    <table class="table">
+                    <table class="table table-hover">
                         <thead>
                             <tr>
                                 <th>Id</th>
@@ -106,19 +110,62 @@
                                 <th>Action</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>                                
-                            </tr>
-                        </tbody>
-                    </table>                        
+                        <?php
+                        // Initialize variables
+                        $errorMsg = "";
+                        $success = true;
+
+                        // Create database connection
+                        $config = parse_ini_file('../../private/db-config.ini');
+                        $conn = new mysqli($config['servername'], $config['username'], $config['password'], $config['dbname']);
+
+                        // Check connection
+                        if ($conn->connect_error) {
+                            $errorMsg = "Connection failed: " . $conn->connect_error;
+                            $success = false;
+                        } else {
+                            // Prepare the statement
+                            $stmt = $conn->prepare("SELECT * FROM playpulse.products");
+
+                            // Execute the query
+                            if (!$stmt->execute()) {
+                                $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
+                                $success = false;
+                            } else {
+                                // Bind the result variables
+                                $stmt->bind_result($pid, $pname, $pdeveloper, $price, $video_url, $pdescription, $psummary, $pimage, $creation_dt);
+                                while ($stmt->fetch()) {
+                                    echo '<tbody>';
+                                    echo '<tr>';
+                                    echo '<td>' . $pid . '</td>';
+                                    echo '<td>' . $pname . '</td>';
+                                    echo '<td>' . $pdeveloper . '</td>';
+                                    echo '<td>' . $price . '</td>';
+                                    echo '<td>' . $video_url . '</td>';
+                                    echo '<td>' . $pdescription . '</td>';
+                                    echo '<td>' . $psummary . '</td>';
+                                    echo "<td><img src='" . $pimage . "' height='50' width='50'></td>";
+                                    echo '<td>' . $creation_dt . '</td>';
+                                    echo "<td>";
+                                    echo "<a href='edit_product.php?id=" . $row['id'] . "' class='btn btn-primary btn-sm' id='editBtn'>Edit</a>";
+                                    echo "<form action='delete_product.php' method='post' style='display: inline-block;'>"
+                                    . "<input type='hidden' name='id' value='" . $row['id'] . "'>
+                                    <button type='submit' class='btn btn-danger btn-sm' id='deleteBtn'>Delete</button>
+                                    </form>";
+                                    echo "</td>";
+                                    echo '</tr>';
+                                }
+                                echo '</tbody>';
+                                echo '</table>';
+                            }
+                            $stmt->close();
+                        }
+                        if (!$success) {
+                            echo "<h1>Error retrieving products</h1>";
+                            echo "<p>" . $errorMsg . "</p>";
+                        }
+                        $conn->close();
+                        ?>
                 </div>
             </section>
         </div>

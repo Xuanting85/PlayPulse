@@ -77,7 +77,7 @@ if ($error !== 4) {
             $extension = pathinfo($filename, PATHINFO_EXTENSION);
             if (in_array(strtolower($extension), $allowed_extensions)) {
                 $new_img_name = uniqid("IMG-", true) . "." . $extension;
-                $upload_path = 'images/user_profiles/' . $new_img_name;
+                $upload_path = 'images/pd-images/' . $new_img_name;
                 move_uploaded_file($tmp_name, $upload_path);
             } else {
                 $errorMsg .= "Please upload a valid file format (jpg, jpeg, png)<br>";
@@ -97,7 +97,8 @@ if ($error !== 4) {
 // Save product data into database
 saveProductToDB();
 if ($success) {
-    echo 'Succesfully added product into db';
+    header("Location: ./admin.php");
+    exit;
 } else {
     echo "<h1>Error adding product</h1>";
     echo "<p>" . $errorMsg . "</p>";
@@ -138,4 +139,5 @@ function saveProductToDB() {
         $stmt->close();
     }
 }
+
 ?>
