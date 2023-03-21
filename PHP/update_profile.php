@@ -36,7 +36,41 @@
     } else {
         $contact = $_POST["contact"];
     }
+    
+    
+    $allowed_extensions = array("jpg", "jpeg", "png");
+    $error = $_FILES["update_pic"]["error"];
+    $filetype = $_FILES["update_pic"]["type"];
+    $filename = $_FILES["update_pic"]["name"];
+    $tmp_name = $_FILES["update_pic"]["tmp_name"];
+    $filesize = $_FILES["update_pic"]["size"];
 
+    if($filesize !== 0){
+        unlink($_POST["originalPic"]);
+        if($error !== 4){
+            if($error === 0){
+                if($filesize < 1000000){
+                    $extension = pathinfo($filename, PATHINFO_EXTENSION);
+                    if(in_array(strtolower($extension), $allowed_extensions)){
+                        $new_img_name = uniqid("IMG-", true).".".$extension;
+                        $upload_path = 'images/user_profiles/'.$new_img_name;
+                        move_uploaded_file($tmp_name, $upload_path);
+                    } else {
+                        $errorMsg .= "Please upload a valid file format (jpg, jpeg, png)<br>";
+                        $success = false;
+                    }
+                } else {
+                    $errorMsg .= "File size must be less than 1MB.<br>";
+                    $success = false;
+                }
+            } else {
+                $errorMsg .= "An error occurred while uploading the file.<br>";
+                $success = false;
+            }
+        }
+    } else {
+        $upload_path = $_POST["originalPic"];
+    }
     // Create database connection.
     $config = parse_ini_file('../../private/db-config.ini');
     $conn = new mysqli($config['servername'], $config['username'],
@@ -47,16 +81,16 @@
         echo "Connection failed";
     } else {
         // Prepare the statement:
-        $stmt = $conn->prepare("UPDATE playpulse.playpulse_members SET fname=?, lname=?, email=?, contact_no=? WHERE member_id=?;");
+        $stmt = $conn->prepare("UPDATE playpulse.playpulse_members SET fname=?, lname=?, email=?, contact_no=?, profile_pic=? WHERE member_id=?;");
         
         // Bind & execute the query statement:
-        $stmt->bind_param("sssss", $fname, $lname, $email, $contact, $_SESSION['user_id']);
+        $stmt->bind_param("ssssss", $fname, $lname, $email, $contact, $upload_path, $_SESSION['user_id']);
         $stmt->execute();
         
         $stmt->close();
     }
     $conn->close();
-    
+    $_SESSION['user'] = $fname." ".$lname;
     header("Location: ./profile.php");
     exit;
 

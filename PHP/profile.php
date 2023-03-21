@@ -14,46 +14,54 @@
                 <header>
                     <h2>Profile</h2>
                 </header>
-                <?php
-                    global $img_src, $fname, $lname, $email, $contact;
+                    <?php
+                        global $img_src, $fname, $lname, $email, $contact;
 
-                    // Create database connection.
-                    $config = parse_ini_file('../../private/db-config.ini');
-                    $conn = new mysqli($config['servername'], $config['username'],
-                            $config['password'], $config['dbname']);
+                        // Create database connection.
+                        $config = parse_ini_file('../../private/db-config.ini');
+                        $conn = new mysqli($config['servername'], $config['username'],
+                                $config['password'], $config['dbname']);
 
-                    // Check connection
-                    if ($conn->connect_error) {
-                        echo "Connection failed";
-                    } else {
-                        // Prepare the statement:
-                        $stmt = $conn->prepare("SELECT * FROM playpulse.playpulse_members WHERE member_id=?;");
-                        
-                        // Bind & execute the query statement:
-                        $stmt->bind_param("s", $_SESSION['user_id']);
-                        $stmt->execute();
-                        $result = $stmt->get_result();
-                        if ($result->num_rows > 0) {
-                            // Note that email field is unique, so should only have one row in the result set.
-                            $row = $result->fetch_assoc();
-                            $img_src = $row["profile_pic"];
-                            $fname = $row["fname"];
-                            $lname = $row["lname"];
-                            $email = $row["email"];
-                            $contact = $row["contact_no"];
-                            echo "<figure><img src=\"".$img_src."\" class=\"img-thumbnail\" alt=\"...\"></figure>";
-
+                        // Check connection
+                        if ($conn->connect_error) {
+                            echo "Connection failed";
                         } else {
-                            echo "No rows fetched";
+                            // Prepare the statement:
+                            $stmt = $conn->prepare("SELECT * FROM playpulse.playpulse_members WHERE member_id=?;");
+
+                            // Bind & execute the query statement:
+                            $stmt->bind_param("s", $_SESSION['user_id']);
+                            $stmt->execute();
+                            $result = $stmt->get_result();
+                            if ($result->num_rows > 0) {
+                                // Note that email field is unique, so should only have one row in the result set.
+                                $row = $result->fetch_assoc();
+                                $img_src = $row["profile_pic"];
+                                $fname = $row["fname"];
+                                $lname = $row["lname"];
+                                $email = $row["email"];
+                                $contact = $row["contact_no"];
+                                echo "<figure><img src=\"".$img_src."\" class=\"img-thumbnail\" id=\"profile_pic\" alt=\"...\"></figure>";
+
+                            } else {
+                                echo "No rows fetched";
+                            }
+                            $stmt->close();
                         }
-                        $stmt->close();
-                    }
-                    $conn->close();
-                ?>
-                <div class="text-right">
-                    <button class="btn btn-clear rounded-pill" id="editBtn"><i class="material-icons">edit</i></button>
-                </div>
-                <form action="update_profile.php" method="POST">        
+                        $conn->close();
+                    ?>
+                <form action="update_profile.php" enctype="multipart/form-data" method="POST">        
+                    <div class="form-group hiddenInput" id="updatePicDiv">
+                        <label id="uploadPic" for="update_pic">Change Photo</label>
+                        <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="update_pic"
+                            name="update_pic" hidden>
+                    </div>
+                    <div class="form-group hiddenInput">
+                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"originalPic\" id=\"originalPic\" value=\"".$img_src."\">" ?>
+                    </div>
+                    <div class="text-right">
+                        <button type="button" class="btn btn-clear rounded-pill" id="editBtn"><i class="material-icons">edit</i></button>
+                    </div>
                     <div class="form-group editInput" id="usernameInputDiv">
                         <label for="username" class= col-form-label"><b>Name</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"username\" id=\"username\" value=\"".$fname." ".$lname."\">" ?>
@@ -64,15 +72,15 @@
                     </div>        
                     <div class="form-group editInput hiddenInput" id="lastNameInputDiv">
                         <label for="lname" class= col-form-label"><b>Last Name</b></label>
-                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"lname\" id=\"lname\" value=\"".$lname."\">" ?>
+                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"lname\" id=\"lname\" value=\"".$lname."\" required>" ?>
                     </div>
                     <div class="form-group editInput" id="emailInputDiv">
                         <label for="email" class="col-form-label"><b>Email</b></label>
-                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"email\" id=\"email\" value=\"".$email."\">" ?>
+                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"email\" id=\"email\" value=\"".$email."\" required>" ?>
                     </div>
                     <div class="form-group editInput" id="contactInputDiv">
                         <label for="contact" class="col-form-label"><b>Contact No.</b></label>
-                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"contact\" id=\"contact\" value=\"".$contact."\">" ?>
+                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"contact\" id=\"contact\" value=\"".$contact."\" required>" ?>
                     </div>
                     <div class="form-group editInput">
                         <label for="address" class="col-form-label"><b>Address</b></label>

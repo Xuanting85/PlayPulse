@@ -1,12 +1,18 @@
 $(document).ready(function(){
-
+    
+    updatePic = document.getElementById("update_pic");
+    profilePic = document.getElementById("profile_pic");
+    updatePic.addEventListener("change", function(event){
+        profilePic.src = URL.createObjectURL(event.target.files[0]);
+    });
+    
     var profile_arr = [];
 
     $("#editBtn").click(enableEdit);
     $("#cancelBtn").click(enableEdit);
 
     function save_currval(){
-        profile_arr = [$("#username").val(), $("#fname").val(), $("#lname").val(), $("#email").val(), $("#contact").val(), $("#address").val()];
+        profile_arr = [$("#username").val(), $("#fname").val(), $("#lname").val(), $("#email").val(), $("#contact").val(), $("#address").val(), $("#profile_pic").attr("src")];
     }
 
     function enableEdit(){
@@ -19,10 +25,11 @@ $(document).ready(function(){
                 $(this).removeClass("form-control-plaintext");
                 $(this).addClass("form-control");
                 $(this).removeAttr("readonly");
-            })
+            });
 
             $("#firstNameInputDiv").removeClass("hiddenInput");
             $("#lastNameInputDiv").removeClass("hiddenInput");
+            $("#updatePicDiv").removeClass("hiddenInput");
             $("#usernameInputDiv").addClass("hiddenInput");
 
         } else {
@@ -38,6 +45,7 @@ $(document).ready(function(){
             
             $("#firstNameInputDiv").addClass("hiddenInput");
             $("#lastNameInputDiv").addClass("hiddenInput");
+            $("#updatePicDiv").addClass("hiddenInput");
             $("#usernameInputDiv").removeClass("hiddenInput");
 
             $("#username").val(profile_arr[0]);
@@ -46,8 +54,9 @@ $(document).ready(function(){
             $("#email").val(profile_arr[3]);
             $("#contact").val(profile_arr[4]);
             $("#address").val(profile_arr[5]);
+            $("#profile_pic").attr("src", profile_arr[6]);
 
         }
     }
 
-})
+});
