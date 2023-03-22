@@ -36,3 +36,7 @@ figure {
         flex-basis: 100%;
     }
 }
+
+.addBtn{
+    margin-top: 10px;
+}
