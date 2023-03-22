@@ -7,18 +7,59 @@
 
 <body>
     <?php include "nav.inc.php" ?>
+    <?php
+        global $product_id, $img_src, $name, $developer, $price, $video, $description;
+
+        $url = "http://".$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'];
+        $url_components = parse_url($url);
+        parse_str($url_components['query'], $params);
+        $product_id = $params["productId"];
+        
+        // Create database connection.
+        $config = parse_ini_file('../../private/db-config.ini');
+        $conn = new mysqli($config['servername'], $config['username'],
+        $config['password'], $config['dbname']);
+
+        // Check connection
+        if ($conn->connect_error) {
+            echo "Connection failed";
+        } else {
+            // Prepare the statement:
+            $stmt = $conn->prepare("SELECT * FROM playpulse.products WHERE product_id=".$product_id.";");
+            $stmt->execute();
+            $result = $stmt->get_result();
+            if ($result->num_rows > 0) {
+                // Note that email field is unique, so should only have one row in the result set.
+                $row = $result->fetch_assoc();
+                $img_src = $row["image"];
+                $name = $row["name"];
+                $developer = $row["developer"];
+                $price = $row["price"];
+                $video = $row["video_url"];
+                $description = $row["description"];
+                                
+            } else {
+                echo "No rows fetched";
+            }
+            $stmt->close();
+        }
+        $conn->close();
+    ?>
     <div class="modal fade" id="reviewModal">
         <div class="modal-dialog">
             <div class="modal-content">
 
                 <div class="modal-header">
-                    <h4 class="modal-title">Review: Call of Duty</h4>
+                    <h4 class="modal-title">Review: <?php echo $name; ?></h4>
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
 
                 <!-- Modal body -->
                 <div class="modal-body">
                     <form class="mt-3" action="process_review.php" method="POST">
+                        <div class="form-group">
+                            <input class="form-control" type="text" id="productId" name="productId" <?php echo "value=\"".$product_id."\"" ?> hidden>
+                        </div>
                         <div class="rating">
                             <input type="radio" id="5" name="rating" value="5">
                             <label for="5">☆</label>
@@ -48,13 +89,13 @@
     <main class="container">
         <section class="row text-center mt-5">
             <div class="col-sm-4 px-0">
-                <img src="images/fortnite.png" id="productImage">
+                <img <?php echo "src=\"".$img_src."\"" ?> id="productImage">
             </div>
             <div class="col-sm-8 text-left">
                 <header>
-                    <h5>Fortnite</h5>
-                    <small class="text-muted">Valve Corporation</small><br>
-                    <span><i>$40.00</i></span>
+                    <h5><?php echo $name; ?></h5>
+                    <small class="text-muted"><?php echo $developer; ?></small><br>
+                    <span><i>$<?php echo $price; ?></i></span>
                 </header>
 
                 <section id="details" class="mt-3">
@@ -80,10 +121,7 @@
             <div class="embed-responsive embed-responsive-16by9">
                 <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/XXYxZySYeFU" allowfullscreen></iframe>
             </div>
-            <p id="desc">In the fourth chapter of Fortnite's battle royale, go forth in a new realm and get around in new ways - ride a dirt bike, roll in a snowball, launch
-                yourself with the shockwave hammer, and hurdle over obstacles. Power yourself up with the reality augments and claim territory for your squad, leaving behind banners to declare what's yours.
-                And of course, venture with newly-forged weapons. After the events of chapter 3's finale, a new island has formed. Venture to places like the citadel of "The Ageless", the shattered slabs
-                mining facility, the brutal bastion among the mountains, and more.</p>
+            <p id="desc"><?php echo $description; ?></p>
         </section>
         <section id="reviews">
             <section class="row mt-5">
