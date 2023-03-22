@@ -93,7 +93,6 @@ if ($error !== 4) {
     }
 }
 
-
 // Save product data into database
 saveProductToDB();
 if ($success) {

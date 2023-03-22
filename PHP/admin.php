@@ -2,6 +2,7 @@
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/admin.css">
+    <script defer src="js/crud_products.js"></script>
     <title>PlayPulse - Admin</title>
 </head>
 
@@ -15,7 +16,7 @@
                     <h2>Products Table</h2>
                 </header>
                 <div class="wrapper">
-                    <button type="button" class="btn btn-outline-primary" data-toggle="modal" data-target="#modalcreateForm">+ Add Product</button>
+                    <button type="button" class="btn btn-outline-primary" data-toggle="modal" data-target="#modalCreateForm">+ Add Product</button>
                     <form class="form-inline my-2 my-lg-0">
                         <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
                         <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">Search</button>
@@ -23,7 +24,7 @@
                 </div>
 
                 <!-- Modal to add product -->
-                <div class="modal fade" id="modalcreateForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal fade" id="modalCreateForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
                             <div class="modal-header text-center">
@@ -38,37 +39,43 @@
                                     <div class="md-form">
                                         <div class="form-group">
                                             <label for="pname">Name:</label>
-                                            <input class="form-control" type="text" id="pname" name="pname" placeholder="Enter Product Name" required>
+                                            <input class="form-control" type="text" id="pname" name="pname" 
+                                                   placeholder="Enter Product Name" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
                                             <label for="pdeveloper">Developer:</label>
-                                            <input class="form-control" type="text" id="pdeveloper" name="pdeveloper" placeholder="Enter Developer Details" maxlength="45" required>
+                                            <input class="form-control" type="text" id="pdeveloper" name="pdeveloper" 
+                                                   placeholder="Enter Developer Details" maxlength="45" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
                                             <label for="price">Price:</label>
-                                            <input class="form-control" type="text" pattern="^\$?\d+(\.\d{1,2})?$" id="price" name="price" placeholder="e.g., $19.00" required>
+                                            <input class="form-control" type="text" pattern="^\$?\d+(\.\d{1,2})?$" id="price" name="price" 
+                                                   placeholder="e.g., $19.00" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
                                             <label for="video_url">Video:</label>
-                                            <input class="form-control" type="url" id="video_url" name="video_url" placeholder="Enter Video URL" required>
+                                            <input class="form-control" type="url" id="video_url" name="video_url" 
+                                                   placeholder="Enter Video URL" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
                                             <label for="pdescription">Description:</label>
-                                            <textarea class="form-control" type="text" id="pdescription" name="pdescription" placeholder="Enter Product Description" required></textarea>  
+                                            <textarea class="form-control" type="text" id="pdescription" name="pdescription" 
+                                                      placeholder="Enter Product Description" required></textarea>  
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
                                             <label for="psummary">Summary:</label>
-                                            <textarea class="form-control" type="text" id="psummary" name="psummary" placeholder="Enter Product Summary" required></textarea>  
+                                            <textarea class="form-control" type="text" id="psummary" name="psummary" 
+                                                      placeholder="Enter Product Summary" required></textarea>  
                                         </div>
                                     </div>
                                     <div class="md-form">
@@ -84,18 +91,98 @@
                                             <input type="hidden" name="creation_dt_now" value="<?php echo date('Y-m-d H:i:s'); ?>">
                                         </div>
                                     </div>
-
-
                                     <div id="submitBtn" class="row d-flex justify-content-center align-content-center">
-                                        <button class="btn btn-secondary rounded-lg" type="submit">Save</button>
+                                        <button type="submit" class="btn btn-secondary rounded-lg">Create Product</button>
                                     </div>
                                 </div>
                             </form>
                         </div>
                     </div>
                 </div>
+
+                <!--###################################################################################################################################################################################################-->
+
+                <!-- Modal to edit product -->
+                <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header text-center">
+                                <h4 class="modal-title w-100 font-weight-bold">Edit Product</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+
+                            <form action="update_product.php" method="post" enctype="multipart/form-data">
+                                <div class="modal-body mx-3">
+                                    <div class="md-form">
+                                        <div class="form-group">
+                                            <label for="updateId">ID:</label>
+                                            <input class="form-control" type="text hidden" id="updateId" name="updateId" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="md-form">
+                                        <div class="form-group">
+                                            <label for="updateName">Name:</label>
+                                            <input class="form-control" type="text" id="updateName" name="updateName" maxlength="45" required>
+                                        </div>
+                                    </div>
+                                    <div class="md-form">
+                                        <div class="form-group">
+                                            <label for="updateDev">Developer:</label>
+                                            <input class="form-control" type="text" id="updateDev" name="updateDev" maxlength="45" required>
+                                        </div>
+                                    </div>
+                                    <div class="md-form">
+                                        <div class="form-group">
+                                            <label for="updatePrice">Price:</label>
+                                            <input class="form-control" type="text" pattern="^\$?\d+(\.\d{1,2})?$" id="updatePrice" name="updatePrice" required>
+                                        </div>
+                                    </div>
+                                    <div class="md-form">
+                                        <div class="form-group">
+                                            <label for="updateVid">Video:</label>
+                                            <input class="form-control" type="url" id="updateVid" name="updateVid" required>
+                                        </div>
+                                    </div>
+                                    <div class="md-form">
+                                        <div class="form-group">
+                                            <label for="updateDesc">Description:</label>
+                                            <textarea class="form-control" type="text" id="updateDesc" name="updateDesc" required></textarea>  
+                                        </div>
+                                    </div>
+                                    <div class="md-form">
+                                        <div class="form-group">
+                                            <label for="updateSumm">Summary:</label>
+                                            <textarea class="form-control" type="text" id="updateSumm" name="updateSumm" required></textarea>  
+                                        </div>
+                                    </div>
+                                    <div class="md-form">
+                                        <div class="form-group">
+                                            <label for="updateImg">Image:</label>
+                                            <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="updateImg" name="updateImg" required>
+                                        </div>
+                                    </div>
+                                    <div class="md-form">
+                                        <div class="form-group">
+                                            <label for="updateDt">Creation Date:</label>
+                                            <input class="form-control" type="datetime-local" id="updateDt" name="updateDt" required>
+                                            <input type="hidden" name="creation_dt_now" value="<?php echo date('Y-m-d H:i:s'); ?>">
+                                        </div>
+                                    </div>
+                                    <div id="submitBtn" class="row d-flex justify-content-center align-content-center">
+                                        <button type="submit" name="updateData" class="btn btn-primary rounded-lg">Save Changes</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!--###################################################################################################################################################################################################-->
+
                 <div>
-                    <table class="table table-hover">
+                    <table class="table table-hover" id='pdTable'>
                         <thead>
                             <tr>
                                 <th>Id</th>
@@ -110,6 +197,8 @@
                                 <th>Action</th>
                             </tr>
                         </thead>
+
+                        <!-- DISPLAY ROW DATA AFTER PRODUCT CREATION -->
                         <?php
                         // Initialize variables
                         $errorMsg = "";
@@ -144,15 +233,10 @@
                                     echo '<td>' . $video_url . '</td>';
                                     echo '<td>' . $pdescription . '</td>';
                                     echo '<td>' . $psummary . '</td>';
-                                    echo "<td><img src='" . $pimage . "' height='50' width='50'></td>";
+                                    echo "<td><img src='" . $pimage . "' alt='" . $pname . "' height='100' width='100'></td>";
                                     echo '<td>' . $creation_dt . '</td>';
-                                    echo "<td>";
-                                    echo "<a href='edit_product.php?id=" . $row['id'] . "' class='btn btn-primary btn-sm' id='editBtn'>Edit</a>";
-                                    echo "<form action='delete_product.php' method='post' style='display: inline-block;'>"
-                                    . "<input type='hidden' name='id' value='" . $row['id'] . "'>
-                                    <button type='submit' class='btn btn-danger btn-sm' id='deleteBtn'>Delete</button>
-                                    </form>";
-                                    echo "</td>";
+                                    echo "<td><button class='btn btn-primary btn-sm editBtn' data-id='{$row['id']}' data-toggle='modal' data-target='#modalEditForm'>Edit</button>"
+                                    . "<button class='btn btn-danger btn-sm delBtn' data-id='{$row['id']}' data-toggle='modal' data-target='#modalDeleteForm'>Delete</button></td>";
                                     echo '</tr>';
                                 }
                                 echo '</tbody>';

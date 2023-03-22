@@ -1,10 +1,10 @@
 $(".itemImg").mouseenter(function(){
     $(this).next().css("display", "block");
-})
+});
 
 $(".itemImg").mouseout(function(){
     $(this).next().css("display", "none");
-})
+});
 
 $(".addBtn").click(function () {
     var cart_num = parseInt($("#cart_num").html());
@@ -12,8 +12,8 @@ $(".addBtn").click(function () {
     $("#cart_num").html(cart_num);
 
     var name = $(this).siblings(".itemName").html();
-    alert(name + " added to cart successfully!!")
-})
+    alert(name + " added to cart successfully!!");
+});
 
 // Search function
 // Get the search input element
