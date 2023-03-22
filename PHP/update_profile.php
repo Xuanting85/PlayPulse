@@ -37,7 +37,6 @@
         $contact = $_POST["contact"];
     }
     
-    
     $allowed_extensions = array("jpg", "jpeg", "png");
     $error = $_FILES["update_pic"]["error"];
     $filetype = $_FILES["update_pic"]["type"];
@@ -68,9 +67,12 @@
                 $success = false;
             }
         }
-    } else {
+    } else if($filesize === 0 && $_POST["isRemove"] !== "True") {
         $upload_path = $_POST["originalPic"];
+    } else {
+        $upload_path = "";
     }
+    
     // Create database connection.
     $config = parse_ini_file('../../private/db-config.ini');
     $conn = new mysqli($config['servername'], $config['username'],

@@ -6,6 +6,11 @@ $(document).ready(function(){
         profilePic.src = URL.createObjectURL(event.target.files[0]);
     });
     
+    $("#removePicBtn").click(function(){
+        profilePic.src = 'images/blank_profile.png';
+        $("#isRemove").val("True");
+    });
+    
     var profile_arr = [];
 
     $("#editBtn").click(enableEdit);

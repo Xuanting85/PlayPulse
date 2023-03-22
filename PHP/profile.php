@@ -41,8 +41,11 @@
                                 $lname = $row["lname"];
                                 $email = $row["email"];
                                 $contact = $row["contact_no"];
-                                echo "<figure><img src=\"".$img_src."\" class=\"img-thumbnail\" id=\"profile_pic\" alt=\"...\"></figure>";
-
+                                if($img_src !== ""){
+                                    echo "<figure><img src=\"".$img_src."\" class=\"img-thumbnail\" id=\"profile_pic\" alt=\"...\"></figure>";
+                                } else {
+                                    echo "<figure><img src=\"images/blank_profile.png\" class=\"img-thumbnail\" id=\"profile_pic\" alt=\"...\"></figure>";
+                                }
                             } else {
                                 echo "No rows fetched";
                             }
@@ -52,7 +55,9 @@
                     ?>
                 <form action="update_profile.php" enctype="multipart/form-data" method="POST">        
                     <div class="form-group hiddenInput" id="updatePicDiv">
-                        <label id="uploadPic" for="update_pic">Change Photo</label>
+                        <label id="uploadPic" for="update_pic">Change</label>
+                        <button type="button" class="btn btn-secondary btn-sm rounded-pill" id="removePicBtn">Remove</button>
+                        <input class="form-control" type="text" id="isRemove" name="isRemove" hidden>
                         <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="update_pic"
                             name="update_pic" hidden>
                     </div>
