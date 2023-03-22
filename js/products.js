@@ -1,5 +1,5 @@
 $(".addBtn").click(function () {
-    var name = $(this).siblings(".itemName").html();
+    var name = $(this).parent().siblings()('.itemName').html();
     alert(name + " added to cart successfully!!")
 })
 

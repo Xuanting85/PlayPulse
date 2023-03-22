@@ -1,6 +1,7 @@
 <head>
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/main.css">
+    <script defer src="js/products.js"></script>
     <title>PlayPulse - Home</title>
 </head>
 
@@ -41,7 +42,8 @@
                             <h6 class="itemName">Fortnite</h6>
                             <small class="itemRating"><i class="fa fa-star"></i> 4.5</small>
                             <p class="itemPrice"><i>USD $10.00</i></p>
-                            <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                            <button type="button" class="showDetailsBtn btn btn-info mt-auto btn-dark"><a href="product_details.php" class="text-white">View Product</a></button>
+                            <button type="button" class="addBtn btn btn-secondary fa-solid fa-cart-plus icons btn-lg"></button>
                         </div>
                     </div>
                     <div class="card col mr-4 ml-4 pt-3" data-price="59.99" data-rating="4">
@@ -53,7 +55,8 @@
                             <h6 class="itemName">Call of Duty: Infinite Warfare</h6>
                             <small class="itemRating"><i class="fa fa-star"></i> 4</small>
                             <p class="itemPrice"><i>USD $59.99</i></p>
-                            <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                            <button type="button" class="showDetailsBtn btn btn-info mt-auto btn-dark"><a href="product_details.php" class="text-white">View Product</a></button>
+                            <button type="button" class="addBtn btn btn-secondary fa-solid fa-cart-plus icons btn-lg"></button>
                         </div>
                     </div>
                     <div class="card col mr-4 ml-4 pt-3" data-price="20" data-rating="5">
@@ -65,7 +68,8 @@
                             <h6 class="itemName">Valorant</h6>
                             <small class="itemRating"><i class="fa fa-star"></i> 5</small>
                             <p class="itemPrice"><i>USD $20.00</i></p>
-                            <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                            <button type="button" class="showDetailsBtn btn btn-info mt-auto btn-dark"><a href="product_details.php" class="text-white">View Product</a></button>
+                            <button type="button" class="addBtn btn btn-secondary fa-solid fa-cart-plus icons btn-lg"></button>
                         </div>
                     </div>
                     <div class="card col mr-4 ml-4 pt-3" data-price="20" data-rating="3.9">
@@ -77,7 +81,8 @@
                             <h6 class="itemName">Counter Strike: Global Offensive</h6>
                             <small class="itemRating"><i class="fa fa-star"></i> 3.9</small>
                             <p class="itemPrice"><i>USD $20.00</i></p>
-                            <button type="button" class="addBtn btn btn-secondary mt-auto">Add To Cart</button>
+                            <button type="button" class="showDetailsBtn btn btn-info mt-auto btn-dark"><a href="product_details.php" class="text-white">View Product</a></button>
+                            <button type="button" class="addBtn btn btn-secondary fa-solid fa-cart-plus icons btn-lg"></button>
                         </div>
                     </div>
                 </div>
