@@ -7,6 +7,19 @@
 
 <body>
     <?php include "nav.inc.php" ?>
+    
+    <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    Successfully added to cart!
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm rounded-pill" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <header class="mt-4 text-center">
         <h2>Products</h2>
@@ -73,8 +86,6 @@
                     // Prepare the statement:
                     $stmt = $conn->prepare("SELECT * FROM playpulse.products;");
 
-                    // Bind & execute the query statement:
-                    $stmt->bind_param("s", $_SESSION['user_id']);
                     $stmt->execute();
                     $result = $stmt->get_result();
                     if ($result->num_rows > 0) {
@@ -90,8 +101,8 @@
                             echo "<h6 class=\"itemName\">".$row["name"]."</h6>";
                             echo "<small class=\"itemRating\"><i class=\"fa fa-star\"></i> 4.5</small>";
                             echo "<p class=\"itemPrice\"><i>USD $".$row["price"]."</i></p>";
-                            echo "<button type=\"button\" class=\"showDetailsBtn btn btn-info mt-auto\"><a href=\"product_details.php?productId=".$row["product_id"]."\">View Product</a></button>";
-                            echo "<button type=\"button\" class=\"addBtn btn btn-secondary mt-2\">Add To Cart</button>";
+                            echo "<a href=\"product_details.php?productId=".$row["product_id"]."\"><button type=\"button\" class=\"showDetailsBtn btn btn-info mt-auto w-100\">View Product</button></a>";
+                            echo "<a href=\"processOrder.php?productId=".$row["product_id"]."\"><button type=\"button\" class=\"addBtn btn btn-secondary mt-2 w-100\">Add To Cart</button></a>";
                             echo "</div></div>";
                         }
                     } else {
