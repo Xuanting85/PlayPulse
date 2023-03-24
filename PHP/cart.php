@@ -13,68 +13,70 @@
             <div class="col-sm-9">
                 <h2>My Cart</h2>
                 <hr>
-                <article class="cartItem mt-4">
-                    <div class="row">
-                        <div class="col-sm-2 p-0">
-                            <figure>
-                                <img class="cartImg" src="images/cod.png">
-                            </figure>
-                        </div>
-                        <div class="col-sm-10 px-4">
-                            <div class="d-flex itemHeader">
-                                <h5>Call of Duty: Infinite Warfare</h5>
-                                <h5>$29.99</h5>
-                            </div>
-                            <div class="qty">
-                                <label for="qty"><b>Qty:</b></label>
-                                <div class="d-flex">
-                                    <button type="button" class="reduceBtn btn btn-secondary">-</button>
-                                    <input type="number" class="form-control qtyInput" id="qty" name="qty"
-                                        value="1" min="1" required readonly>
-                                    <button type="button" class="addBtn btn btn-secondary">+</button>
-                                </div>
-                            </div>
-                            <span class="removeBtn material-icons">delete</span>
-                        </div>
-                    </div>
-                </article>
-                <article class="cartItem mt-4">
-                    <div class="row">
-                        <div class="col-sm-2 p-0">
-                            <figure>
-                                <img class="cartImg" src="images/valorant.png">
-                            </figure>
-                        </div>
-                        <div class="col-sm-10 px-4">
-                            <div class="d-flex itemHeader">
-                                <h5>Valorant</h5>
-                                <h5>Free</h5>
-                            </div>
-                            <div class="qty">
-                                <label for="qty"><b>Qty:</b></label>
-                                <div class="d-flex">
-                                    <button type="button" class="reduceBtn btn btn-secondary">-</button>
-                                    <input type="number" class="form-control qtyInput" id="qty" name="qty"
-                                        value="1" min="1" required readonly>
-                                    <button type="button" class="addBtn btn btn-secondary">+</button>
-                                </div>
-                            </div>
-                            <span class="removeBtn material-icons">delete</span>
-                        </div>
-                    </div>
-                </article>
-                <hr>
+                <?php
+                    // Create database connection.
+                    $config = parse_ini_file('../../private/db-config.ini');
+                    $conn = new mysqli($config['servername'], $config['username'],
+                            $config['password'], $config['dbname']);
+
+                    // Check connection
+                    if ($conn->connect_error) {
+                        echo "Connection failed";
+                    } else {
+                        // Prepare the statement:
+                        $stmt = $conn->prepare("SELECT products.image AS image, "
+                                             . "products.name         AS name, "
+                                             . "products.price        AS price, "
+                                             . "cart.cart_item_id     AS cart_id "
+                                             . "FROM playpulse.cart_item AS cart "
+                                             . "INNER JOIN playpulse.products AS products ON cart.product_id = products.product_id "
+                                             . "WHERE member_id = ?;");
+                        $stmt->bind_param("s", $_SESSION['user_id']);
+
+                        $stmt->execute();
+                        $result = $stmt->get_result();
+                        if ($result->num_rows > 0) {
+                            while ($row = $result->fetch_assoc()){
+                                echo "<article class=\"cartItem mt-4\">";
+                                echo "<div class=\"row\">";
+                                echo "<div class=\"col-sm-2 p-0\"><figure><img class=\"cartImg\" src=\"".$row["image"]."\"></figure></div>";
+                                echo "<div class=\"col-sm-10 px-4\">";
+                                echo "<div class=\"d-flex itemHeader\">";
+                                echo "<h5 class=\"itemName\">".$row["name"]."</h5><h5 class=\"itemPrice\">$".$row["price"]."</h5></div>";
+                                echo "<div class=\"qty\">";
+                                echo "<label for=\"qty\"><b>Qty:</b></label>";
+                                echo "<div class=\"d-flex\">";
+                                echo "<button type=\"button\" class=\"reduceBtn btn btn-secondary\">-</button>";
+                                echo "<input type=\"number\" class=\"form-control qtyInput\" name=\"qty\" value=\"1\" min=\"1\" required readonly>";
+                                echo "<button type=\"button\" class=\"addBtn btn btn-secondary\">+</button></div></div>";
+                                echo "<a href=\"removeCart.php?cartId=".$row["cart_id"]."\"><span class=\"removeBtn material-icons\">delete</span></a>";
+                                echo "</div></div></article>";
+                            }
+                            echo "<hr>";
+                        } else {
+                            echo "<div class=\"row mt-4 justify-content-center\">";
+                            echo "<h4><i>No Items in Cart</i></h4>";
+                            echo "</div>";
+                            
+                            echo "<div class=\"row mt-1 justify-content-center\">";
+                            echo "<a href=\"products.php\"><button type=\"button\" class=\"btn btn-secondary mt-3\">Browse Products</button></a>";
+                            echo "</div>";
+                        }
+                        $stmt->close();
+                    }
+                    $conn->close();
+                ?>
             </div>
             <div class="col-sm-3 py-3 px-4" id="orderSummary">
                 <h4>Order Summary</h4>
                 <section class="mt-4" id="cost">
                     <div class="d-flex subcost">
                         <span>Subtotal:</span>
-                        <span>$29.99</span>
+                        <span id="subtotal">$29.99</span>
                     </div>
                     <div class="d-flex subcost">
                         <span>GST (8%):</span>
-                        <span>$2.40</span>
+                        <span id="gst">$2.40</span>
                     </div>
                     <div class="d-flex subcost">
                         <span id="shippingType">Shipping (FedEx):</span>
@@ -84,18 +86,18 @@
                 <hr>
                 <div class="d-flex totalcost">
                     <h6>Total:</h6>
-                    <h6>$37.39</h6>
+                    <h6 id="totalPrice">$37.39</h6>
                 </div>
                 <section class="mt-4" id="shipping">
                     <h6>Shipping</h6>
                     <div class="form-check">
-                        <input class="form-check-input shippingInput" type="radio" name="FedEx" id="FedEx" value="FedEx" checked>
+                        <input class="form-check-input shippingInput" type="radio" name="FedEx" id="FedEx" value="5" checked>
                         <label class="form-check-label" for="FedEx">
                             FedEx
                         </label>
                     </div>
                     <div class="form-check">
-                        <input class="form-check-input shippingInput" type="radio" name="express" id="express" value="express">
+                        <input class="form-check-input shippingInput" type="radio" name="express" id="express" value="10">
                         <label class="form-check-label" for="express">
                             Express
                         </label>
