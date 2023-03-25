@@ -8,43 +8,92 @@
 <body>
     <?php include "nav.inc.php" ?>
     <?php
-        global $product_id, $img_src, $name, $developer, $price, $video, $description;
+    global $product_id, $img_src, $name, $developer, $price, $video, $description,
+    $avg_rating, $total_rating, $rating, $num_of_ratings;
 
-        $url = "http://".$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'];
-        $url_components = parse_url($url);
-        parse_str($url_components['query'], $params);
-        $product_id = $params["productId"];
-        
-        // Create database connection.
-        $config = parse_ini_file('../../private/db-config.ini');
-        $conn = new mysqli($config['servername'], $config['username'],
-        $config['password'], $config['dbname']);
+    $url = "http://" . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+    $url_components = parse_url($url);
+    parse_str($url_components['query'], $params);
+    $product_id = $params["productId"];
 
-        // Check connection
-        if ($conn->connect_error) {
-            echo "Connection failed";
-        } else {
-            // Prepare the statement:
-            $stmt = $conn->prepare("SELECT * FROM playpulse.products WHERE product_id=".$product_id.";");
-            $stmt->execute();
-            $result = $stmt->get_result();
-            if ($result->num_rows > 0) {
-                // Note that email field is unique, so should only have one row in the result set.
-                $row = $result->fetch_assoc();
-                $img_src = $row["image"];
-                $name = $row["name"];
-                $developer = $row["developer"];
-                $price = $row["price"];
-                $video = $row["video_url"];
-                $description = $row["description"];
-                                
-            } else {
-                echo "No rows fetched";
+// Create database connection.
+    $config = parse_ini_file('../../private/db-config.ini');
+    $conn = new mysqli($config['servername'], $config['username'], $config['password'], $config['dbname']);
+
+    //$query1 = "SELECT * FROM playpulse.products";
+    //$query2 = "SELECT count(review_id) as count_reviews, avg(rating) as avg_rating FROM playpulse.reviews WHERE product_id = $product_id";
+    // Check connection
+    if ($conn->connect_error) {
+        echo "Connection failed";
+    } else {
+        // Prepare the statement:
+        $stmt1 = $conn->prepare("SELECT * FROM playpulse.products WHERE product_id = ?;");
+        $stmt1->bind_param("i", $product_id);
+        $stmt1->execute();
+        $result1 = $stmt1->get_result();
+        if ($result1->num_rows > 0) {
+            while ($row1 = $result1->fetch_assoc()) {
+                $name = $row1["name"];
+                $developer = $row1["developer"];
+                $price = $row1["price"];
+                $description = $row1["description"];
+                $img_src = $row1["image"];
+                $video = $row1["video_url"];
             }
-            $stmt->close();
+        } else {
+            echo "<h1>No rows fetched</h1>";
         }
-        $conn->close();
+        $stmt1->close();
+        $stmt2 = $conn->prepare("SELECT count(review_id) as count_reviews, avg(rating) as avg_rating FROM playpulse.reviews WHERE product_id = $product_id;");
+        $stmt2->bind_param("i", $product_id);
+        $stmt2->execute();
+        $result2 = $stmt2->get_result();
+        if ($result2->num_rows > 0) {
+            while ($row2 = $result2->fetch_assoc()) {
+                $total_rating = $row2["total_rating"];
+                $rating = $row2["rating"];
+                $num_of_ratings = $row2["count_reviews"];
+                $avg_rating = $row2["avg_rating"];
+                $rating_rounded = round($avg_rating * 2) / 2; // Round the rating value to the nearest half
+                $solid_stars = floor($rating_rounded); // Get the integer part of the rounded rating value
+                $has_half_star = ($rating_rounded - $solid_stars) >= 0.5; // Determine if the rounded rating value has a half star
+//                $rating_percentage = ($avg_rating / 5) * 100;
+//                if ($rating_percentage >= 90) {
+//                    $solid_stars = 5;
+//                } else if ($rating_percentage >= 80) {
+//                    $solid_stars = 4;
+//                } else if ($rating_percentage >= 60) {
+//                    $solid_stars = 3;
+//                } else if ($rating_percentage >= 40) {
+//                    $solid_stars = 2;
+//                } else if ($rating_percentage >= 20) {
+//                    $solid_stars = 1;
+//                } else {
+//                    $solid_stars = 0;
+//                }
+            }
+        } else {
+            echo "<h1>No rows fetched</h1>";
+        }
+        $stmt2->close();
+        $stmt3 = $conn->prepare("SELECT count(review_id) as count_reviews FROM playpulse.reviews WHERE product_id = $product_id GROUP BY rating;");
+        $stmt3->bind_param("i", $product_id);
+        $stmt3->execute();
+        $result3 = $stmt3->get_result();
+        $data = array();
+        if ($result3->num_rows > 0) {
+            while ($row3 = $result3->fetch_assoc()) {
+                $data[] = $row3;
+            }
+        } else {
+            echo "<h1>No rows fetched</h1>";
+        }
+        $stmt3->close();
+    }
+
+    $conn->close();
     ?>
+
     <div class="modal fade" id="reviewModal">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -58,7 +107,7 @@
                 <div class="modal-body">
                     <form class="mt-3" action="process_review.php" method="POST">
                         <div class="form-group">
-                            <input class="form-control" type="text" id="productId" name="productId" <?php echo "value=\"".$product_id."\"" ?> hidden>
+                            <input class="form-control" type="text" id="productId" name="productId" <?php echo "value=\"" . $product_id . "\"" ?> hidden>
                         </div>
                         <div class="rating">
                             <input type="radio" id="5" name="rating" value="5">
@@ -89,7 +138,7 @@
     <main class="container">
         <section class="row text-center mt-5">
             <div class="col-sm-4 px-0">
-                <img <?php echo "src=\"".$img_src."\"" ?> id="productImage">
+                <img <?php echo "src=\"" . $img_src . "\"" ?> id="productImage">
             </div>
             <div class="col-sm-8 text-left">
                 <header>
@@ -100,12 +149,22 @@
 
                 <section id="details" class="mt-3">
                     <section id="itemRating">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-regular fa-star"></i>
-                        <i>4.0 average based on <a id="num_reviews" href="#reviews">291 reviews</a></i>
+                        <?php
+                        for ($i = 0; $i < $solid_stars; $i++) {
+                            echo "<i class=\"fa-solid fa-star\"></i>";
+                        }
+                        if ($has_half_star) {
+                            echo "<i class=\"fa-solid fa-star-half-alt\"></i>";
+                            for ($i = 0; $i < 5 - $solid_stars - 1; $i++) {
+                                echo "<i class=\"fa-regular fa-star\"></i>";
+                            }
+                        } else {
+                            for ($i = 0; $i < 5 - $solid_stars; $i++) {
+                                echo "<i class=\"fa-regular fa-star\"></i>";
+                            }
+                        }
+                        ?> 
+                        <i><?php echo $avg_rating; ?> average based on <a id="num_reviews" href="#reviews"><?php echo $num_of_ratings . " reviews"; ?></a></i>
                     </section>
                 </section>
 
@@ -119,14 +178,14 @@
 
         <section class="row text-center mt-5">
             <div class="embed-responsive embed-responsive-16by9">
-                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/XXYxZySYeFU" allowfullscreen></iframe>
+                <iframe class="embed-responsive-item" src=<?php echo $video_url; ?> allowfullscreen></iframe>
             </div>
             <p id="desc"><?php echo $description; ?></p>
         </section>
         <section id="reviews">
             <section class="row mt-5">
                 <div class="col-sm px-0">
-                    <h4>Reviews (29)</h4>
+                    <h4><?php echo "Reviews(" . $num_of_ratings . ")" ?></h4>
                     <hr>
                     <div class="row">
                         <div class="col-sm">
@@ -134,12 +193,19 @@
                                 <div>5 star</div>
                             </div>
                             <div class="middle">
-                                <div class="bar-container" id="bar-container-5">
+                                <div class="bar-container">
                                     <div class="bar-5"></div>
                                 </div>
                             </div>
                             <div class="side right">
-                                <div>150</div>
+                                <div><?php
+                        $num_of_five_stars = array_shift($data);
+                        if ($num_of_five_stars == 0) {
+                            echo 0;
+                        } else {
+                            echo $num_of_five_stars["count_reviews"];
+                        }
+                        ?></div>
                             </div>
                             <div class="side">
                                 <div>4 star</div>
@@ -150,7 +216,14 @@
                                 </div>
                             </div>
                             <div class="side right">
-                                <div>63</div>
+                                <div><?php
+                                    $num_of_four_stars = array_shift($data);
+                                    if ($num_of_four_stars == 0) {
+                                        echo 0;
+                                    } else {
+                                        echo $num_of_four_stars["count_reviews"];
+                                    }
+                        ?></div>
                             </div>
                             <div class="side">
                                 <div>3 star</div>
@@ -161,7 +234,14 @@
                                 </div>
                             </div>
                             <div class="side right">
-                                <div>15</div>
+                                <div><?php
+                                    $num_of_three_stars = array_shift($data);
+                                    if ($num_of_three_stars == 0) {
+                                        echo 0;
+                                    } else {
+                                        echo $num_of_three_stars["count_reviews"];
+                                    }
+                        ?></div>
                             </div>
                             <div class="side">
                                 <div>2 star</div>
@@ -172,7 +252,14 @@
                                 </div>
                             </div>
                             <div class="side right">
-                                <div>6</div>
+                                <div><?php
+                                    $num_of_two_stars = array_shift($data);
+                                    if ($num_of_two_stars == 0) {
+                                        echo 0;
+                                    } else {
+                                        echo $num_of_two_stars["count_reviews"];
+                                    }
+                        ?></div>
                             </div>
                             <div class="side">
                                 <div>1 star</div>
@@ -183,35 +270,67 @@
                                 </div>
                             </div>
                             <div class="side right">
-                                <div>20</div>
+                                <div><?php
+                                    $num_of_one_stars = array_shift($data);
+                                    if ($num_of_one_stars == 0) {
+                                        echo 0;
+                                    } else {
+                                        echo $num_of_one_stars["count_reviews"];
+                                    }
+                        ?></div>
                             </div>
                         </div>
                     </div>
                     <button type="button" class="btn btn-secondary mt-4" data-toggle="modal" data-target="#reviewModal">Add Review</button>
                 </div>
             </section>
-            <section id="review_content" class="mt-5">
-                <figure class="row text-left">
-                    <div class="col-sm-2 px-0">
-                        <img src="images/cod.png" class="profile_pic">
-                    </div>
-                    <div class="col-sm-10 my-auto">
-                        <figcaption><b>Ang Jia Yu</b></figcaption>
-                    </div>
-                </figure>
-                <section class="row">
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-regular fa-star"></i>
-                    <small class="ml-3"><i>29/07/2022</i></small>
+<?php
+global $review, $lname, $pfp, $comment_date;
+// Create database connection.
+$config = parse_ini_file('../../private/db-config.ini');
+$conn = new mysqli($config['servername'], $config['username'], $config['password'], $config['dbname']);
+if ($conn->connect_error) {
+    echo "Connection failed";
+} else {
+    // Prepare the statement:
+    $stmt3 = $conn->prepare("SELECT * from playpulse.playpulse_members INNER JOIN playpulse.reviews ON playpulse_members.member_id = reviews.member_id WHERE product_id = ?;");
+    $stmt3->bind_param("i", $product_id);
+    $stmt3->execute();
+    $result3 = $stmt3->get_result();
+    if ($result3->num_rows > 0) {
+        while ($row3 = $result3->fetch_assoc()) {
+            $review = $row3["review"];
+            $lname = $row3["lname"];
+            $pfp = $row3["profile_pic"];
+            $comment_date = $row3["date_added"];
+            $rating = $row3["rating"];
+            echo "<section id=\"review_content\" class=\"mt-5\">";
+            echo "<figure class=\"row text-left\">";
+            echo "<div class=\"col-sm-2 px-0\">";
+            echo "<img src= $pfp class=\"profile_pic\">";
+            echo "</div><div class=\"col-sm-10 my-auto\"><figcaption><b>$lname</b></figcaption></div>";
+            echo "</figure>
+                <section class=\"row\">";
+            for ($i = 0; $i < $rating; $i++) {
+                echo "<i class=\"fa-solid fa-star\"></i>";
+            }
+
+            echo "<small class=\"ml-3\"><i>$comment_date</i></small>
                 </section>
-                <article class="row pt-3">
-                    <p>Mechanics are very difficult compared to other games. I'm not perfect at them but when u get down that spray control it's quite satisfying, and the game play overall once getting down the skills is much better. Only thing is that the first bullet accuracy is sometimes quite frustrating. Other than that fantastic game would recommend. :D</p>
+                <article class=\"row pt-3\">
+                    <p> $review </p>
                 </article>
-            </section>
-            <section id="review_content" class="mt-5">
+            </section>";
+        }
+    } else {
+        echo "<h1>No reviews yet!</h1>";
+    }
+    $stmt3->close();
+}
+
+$conn->close();
+?>
+<!--            <section id="review_content" class="mt-5">
                 <figure class="row text-left">
                     <div class="col-sm-2 px-0">
                         <img src="images/valorant.png" class="profile_pic">
@@ -232,7 +351,16 @@
                     <p>A good game ruined with one update because devs wanted some more money for their cigarettes, many people have been thrown under the bus after grinding for months, if not years, to get free prime, only to be a couple levels away before the cash grab update, which I like to call, that forces you to pay to play with a privileged userbase or tryhard adults who invest a fortune in their gaming equipment.</p>
                 </article>
             </section>
-        </section>
+        </section>-->
     </main>
-    <?php include "footer.inc.php"; ?>
+<?php include "footer.inc.php"; ?>
 </body>
+
+<style>
+    .bar-5 {
+        width = <?php
+$bar5 = $num_of_five_stars / $num_of_ratings * 100;
+echo $bar5 . "%"
+?>
+    }
+</style>
