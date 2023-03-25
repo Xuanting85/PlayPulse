@@ -14,6 +14,8 @@
         if (empty($_POST["rating"])) {
             $errorMsg .= "Please rate the game!<br>";
             $success = false;
+        } else {
+            $rating = $_POST["rating"];
         }
 
         // Review
@@ -26,11 +28,13 @@
 
         if ($success) {
             // Save member data into database
-//            saveMemberToDB();
-        
-            echo "<h1>Thank you! Review successfully submitted!</h1>";
+           saveMemberToDB();
+
+           //insert into reviews (....) values (....., select product_id from products where product_name = ?)
+                   
             // Registration successful, redirect to login page
-            echo "<a class='btn btn-success' href='index.php' role='button'>Home</a>";
+            header("Location: ./product_details.php?productId=".$_POST["productId"].'#reviews');
+            exit();
         } else {
             echo "<h1>Oops!</h1>";
             echo "<h3>The following input errors were detected:</h3>";
@@ -40,8 +44,7 @@
         }
 
         // Helper function to sanitize input
-        function sanitize_input($data)
-        {
+        function sanitize_input($data) {
             $data = trim($data);
             $data = stripslashes($data);
             $data = htmlspecialchars($data);
@@ -53,34 +56,43 @@
          * Helper function to write the member data to the DB
          */
 
-        //        function saveMemberToDB() {
-//            global $fname, $lname, $email, $pwd_hashed, $errorMsg, $success;
-//
-//            // Create database connection.
-//            $config = parse_ini_file('../../private/db-config.ini');
-//            $conn = new mysqli($config['servername'], $config['username'],
-//                    $config['password'], $config['dbname']);
-//
-//            // Check connection
-//            if ($conn->connect_error) {
-//                $errorMsg = "Connection failed: " . $conn->connect_error;
-//                $success = false;
-//            } else {
-//                // Prepare the statement:
-//                $stmt = $conn->prepare("INSERT INTO world_of_pets_members (fname, lname, email, password) VALUES (?, ?, ?, ?)");
-//
-//                // Bind & execute the query statement:
-//                $stmt->bind_param("ssss", $fname, $lname, $email, $pwd_hashed);
-//                if (!$stmt->execute()) {
-//                    $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
-//                    $success = false;
-//                }
-//                $stmt->close();
-//            }
-//            $conn->close();
-//        }
+        // Database still need to edit
+       function saveMemberToDB() {
+           global $rating, $review, $date_added, $product_id, $errorMsg, $success;
+
+           // Create database connection.
+           $config = parse_ini_file('../../private/db-config.ini');
+           $conn = new mysqli($config['servername'], $config['username'], $config['password'], $config['dbname']);
+
+           // Check connection
+           if ($conn->connect_error) {
+               $errorMsg = "Connection failed: " . $conn->connect_error;
+               $success = false;
+           } else {
+               // Prepare the statement:
+               date_default_timezone_set('Singapore');
+               $date_added = date('Y-m-d H:i:s'); // initialize the $date_added variable
+               $stmt = $conn->prepare("INSERT INTO playpulse.reviews(rating, review, date_added, product_id, member_id) VALUES (?, ?, ?, ?, ?)");
+
+               // Check if the query is valid:
+               if (!$stmt) {
+                   die("Error in prepare statement: " . $conn->error);
+               }
+
+               $product_id = $_POST["productId"];
+               // Bind & execute the query statement:
+               $stmt->bind_param("issis", $rating, $review, $date_added, $product_id, $_SESSION['user_id']); // bind all four parameters
+               if (!$stmt->execute()) {
+                   $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
+                   $success = false;
+               }
+               $stmt->close();
+           }
+
+           $conn->close();
+       }
         ?>
     </main>
 
-    <?php include "footer.inc.php"; ?>
+<?php include "footer.inc.php"; ?>
 </body>
