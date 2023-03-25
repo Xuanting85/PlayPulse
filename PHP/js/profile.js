@@ -22,6 +22,8 @@ $(document).ready(function(){
 
     function enableEdit(){
         if($("#changeBtnDiv").css("opacity") === "0"){
+            $("#deleteUserBtn").css("opacity", "0");
+            $("#deleteUserBtn").css("pointer-events", "none");
             save_currval();
             $("#changeBtnDiv").css("opacity", "1");
             $("#cancelBtn").css("pointer-events", "all");
@@ -38,6 +40,8 @@ $(document).ready(function(){
             $("#usernameInputDiv").addClass("hiddenInput");
 
         } else {
+            $("#deleteUserBtn").css("opacity", "1");
+            $("#deleteUserBtn").css("pointer-events", "all");
 
             $("#changeBtnDiv").css("opacity", "0");
             $("#cancelBtn").css("pointer-events", "none");

@@ -41,6 +41,10 @@ input:focus {
     pointer-events: none;
 }
 
+#deleteUserBtn {
+    transition: .2s;
+}
+
 .card {
     width: 90%;
 }
@@ -58,9 +62,10 @@ figure {
     cursor: pointer;
     background-color: #eee;
     color: black;
-    padding: 0.5em;
-    border-radius: 1rem;
-    font-size: 0.7em;
+    padding:.25rem .5rem;
+    font-size:.875rem;
+    line-height:1.5;
+    border-radius:50rem
 }
 
 .itemImg {

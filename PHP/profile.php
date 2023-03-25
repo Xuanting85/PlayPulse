@@ -8,6 +8,25 @@
 <body>
     <?php include "nav.inc.php"; ?>
     
+    <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="confirmationModal" aria-hidden="true">
+    <div class="modal-dialog" role="alert">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmationModalLabel">Confirm Account Deletion</h5>
+            </div>
+            <div class="modal-body">
+                Deletion of your account will erase all records in relation to
+                your account. This includes personal information, purchase history etc.<br><br><b>WARNING: This action is non-reversible</b><br><br>If you 
+                would still like to proceed, press <b><i>Confirm</i></b>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light rounded-lg" data-dismiss="modal">Cancel</button>
+                <a href="removeUser.php"><button type="button" class="btn btn-danger rounded-lg">Confirm</button></a>
+            </div>
+        </div>
+    </div>
+  </div>
+    
     <main class="container-fluid">
         <div class="row align-items-start">
             <div class="col-sm-2 bg-dark text-white text-center py-5">
@@ -94,6 +113,9 @@
                     <div class="d-flex justify-content-center pt-3" id="changeBtnDiv">
                         <button class="btn btn-light btn-sm rounded-pill mr-1" type="submit">Apply Changes</button>
                         <button class="btn btn-danger btn-sm rounded-pill ml-1" id="cancelBtn" type="button">Cancel</button>
+                    </div>
+                    <div class="justify-content-center pt-3">
+                        <button class="btn btn-danger btn-sm rounded-pill ml-1 w-100" id="deleteUserBtn" type="button" data-toggle="modal" data-target="#confirmationModal">Delete Account</button>
                     </div>
                 </form>
             </div>
