@@ -3,6 +3,7 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/admin.css">
     <script defer src="js/crud_products.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <title>PlayPulse - Admin</title>
 </head>
 
@@ -181,6 +182,13 @@
 
                 <!--###################################################################################################################################################################################################-->
 
+                <?php
+                session_start();
+                if (isset($_SESSION['success_msg'])) {
+                    echo "<script>alert('" . $_SESSION['success_msg'] . "')</script>";
+                    unset($_SESSION['success_msg']);
+                }
+                ?>
                 <div>
                     <table class="table table-hover" id='pdTable'>
                         <thead>
@@ -236,7 +244,7 @@
                                     echo "<td><img src='" . $pimage . "' alt='" . $pname . "' height='100' width='100'></td>";
                                     echo '<td>' . $creation_dt . '</td>';
                                     echo "<td><button class='btn btn-primary btn-sm editBtn' data-id='{$row['id']}' data-toggle='modal' data-target='#modalEditForm'>Edit</button>"
-                                    . "<button class='btn btn-danger btn-sm delBtn' data-id='{$row['id']}' data-toggle='modal' data-target='#modalDeleteForm'>Delete</button></td>";
+                                    . "<button class='btn btn-danger btn-sm delBtn' data-id='{$row['id']}' data-toggle='modal' data-target='#modalDeleteForm' data-name='${pname}'>Delete</button></td>";
                                     echo '</tr>';
                                 }
                                 echo '</tbody>';
