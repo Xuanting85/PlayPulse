@@ -52,12 +52,10 @@
                 </li>
             </ul>
             <ul class="d-flex navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link" href="cart.php"><i class="fa-solid fa-cart-shopping icons"></i>Cart<span id="cart_num" class="badge badge-pill badge-secondary ml-1"><?php echo $num_cart; ?></span></a>
-                </li>
                 <?php
                 if (isset($_SESSION["loggedin"])) {
                     if ($_SESSION["loggedin"]) {
+                        echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"cart.php\"><i class=\"fa-solid fa-cart-shopping icons\"></i>Cart<span id=\"cart_num\" class=\"badge badge-pill badge-secondary ml-1\">".$num_cart."</span></a></li>";
                         echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"profile.php\"><i class=\"fa-regular fa-user\"></i>" . $_SESSION['user'] . "</a></li>";
                         echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"logout.php\"><i class=\"fa-solid fa-right-to-bracket\"></i>Logout</a></li>";
                     } else {
