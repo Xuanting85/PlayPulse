@@ -9,6 +9,9 @@ footer {
     padding: 0.5em;
     font-family: "San Francisco";
     background-color: #292E33;
+    position: absolute;
+    bottom: 0;
+    height: 20em;
 }
 
 #apps > img {

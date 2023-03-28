@@ -44,7 +44,7 @@
     
     $category = $_POST["category"];
     
-    if(success){
+    if($success){
         $mail =  new PHPMailer(true);
         try {
             $mail->SMTPDebug = 2;

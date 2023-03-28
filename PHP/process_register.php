@@ -52,19 +52,11 @@
             $contact = $_POST["contact"];
         }
 
-        // Profile Picture
-//        if (!empty($_POST["profile_pic"])) {
-//            $profile_pic = $_POST["profile_pic"];
-//        }
-
 
         // Validate password
         if (empty($_POST["password"])) {
             $errorMsg .= "Password is required.<br>";
             $success = false;
-        // } elseif (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,12}$/", $_POST["pwd"])) {
-        //     $errorMsg .= "Password must be 8 to 12 characters long <br> should contain at least one uppercase letter, one lowercase letter, and one number.<br>";
-        //     $success = false;
         } else {
             $pwd = $_POST["password"];
         }
@@ -111,57 +103,61 @@
                 $success = false;
             }
         }
-             
-
         // Save member data into database
-        saveMemberToDB();
+        //saveMemberToDB();
         if ($success) {
 
+            $_SESSION["temp_fname"] = $fname;
+            $_SESSION["temp_lname"] = $lname;
+            $_SESSION["temp_email"] = $email;
+            $_SESSION["temp_contact"] = $contact;
+            $_SESSION["temp_profile"] = $profile;
+            $_SESSION["temp_pwd"] = $pwd_hashed;
 
             // Output confirmation details
             echo '<div class="row justify-content-center">
-    <div>
-        <form class="mt-3" action="process_register.php" method="POST"> 
-            <div class="form-group row">
-                <label for="staticFname" class="col-sm-4 col-form-label"><b>First Name</b></label>
-                <div class="col-sm-8">
-                    <input type="text" readonly class="form-control-plaintext" id="staticFname" value="' . $fname . '">
+                <div>
+                    <form class="mt-3" action="otp.php" method="POST"> 
+                        <div class="form-group row">
+                            <label for="staticFname" class="col-sm-4 col-form-label"><b>First Name</b></label>
+                            <div class="col-sm-8">
+                                <input type="text" readonly class="form-control-plaintext" id="staticFname" value="' . $fname . '">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="staticLname" class="col-sm-4 col-form-label"><b>Last Name</b></label>
+                            <div class="col-sm-8">
+                                <input type="text" readonly class="form-control-plaintext" id="staticLname" value="' . $lname . '">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="staticEmail" class="col-sm-4 col-form-label"><b>Email</b></label>
+                            <div class="col-sm-8">
+                                <input type="text" name="email" readonly class="form-control-plaintext" id="staticEmail" value="' . $email . '">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="staticContact" class="col-sm-4 col-form-label"><b>Contact Number</b></label>
+                            <div class="col-sm-8">
+                                <input type="text" readonly class="form-control-plaintext" id="staticContact" value="' . $contact . '">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="staticPic" class="col-sm-4 col-form-label"><b>Profile Pic</b></label>
+                            <div class="col-sm-8">
+                                <input type="text" readonly class="form-control-plaintext" id="staticPic" value="' . $profile_pic . '">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="staticPwd" class="col-sm-4 col-form-label"><b>Password</b></label>
+                            <div class="col-sm-8">
+                                <input type="password" readonly class="form-control-plaintext" id="staticPwd" value="' . $pwd_hashed . '">
+                            </div>
+                        </div>
+                            <button class="btn btn-secondary rounded-lg" type="submit">Submit</button>
+                            <a class="btn btn-secondary rounded-lg" href="register.php">Back</a>
+                    </form> 
                 </div>
-            </div>
-            <div class="form-group row">
-                <label for="staticLname" class="col-sm-4 col-form-label"><b>Last Name</b></label>
-                <div class="col-sm-8">
-                    <input type="text" readonly class="form-control-plaintext" id="staticLname" value="' . $lname . '">
-                </div>
-            </div>
-            <div class="form-group row">
-                <label for="staticEmail" class="col-sm-4 col-form-label"><b>Email</b></label>
-                <div class="col-sm-8">
-                    <input type="text" readonly class="form-control-plaintext" id="staticEmail" value="' . $email . '">
-                </div>
-            </div>
-            <div class="form-group row">
-                <label for="staticContact" class="col-sm-4 col-form-label"><b>Contact Number</b></label>
-                <div class="col-sm-8">
-                    <input type="text" readonly class="form-control-plaintext" id="staticContact" value="' . $contact . '">
-                </div>
-            </div>
-            <div class="form-group row">
-                <label for="staticPic" class="col-sm-4 col-form-label"><b>Profile Pic</b></label>
-                <div class="col-sm-8">
-                    <input type="text" readonly class="form-control-plaintext" id="staticPic" value="' . $profile_pic . '">
-                </div>
-            </div>
-            <div class="form-group row">
-                <label for="staticPwd" class="col-sm-4 col-form-label"><b>Password</b></label>
-                <div class="col-sm-8">
-                    <input type="password" readonly class="form-control-plaintext" id="staticPwd" value="' . $pwd_hashed . '">
-                </div>
-            </div>
-                <a class="btn btn-secondary rounded-lg" href="confirm_register.php">Submit</a>
-                <a class="btn btn-secondary rounded-lg" href="register.php">Back</a>
-        </form> 
-    </div>
         </div>';
 
         } else {
