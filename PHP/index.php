@@ -103,8 +103,8 @@
                             </div>
                             <div class="col-md-5">
                                 <div class="card-body">
-                                    <h5 class="card-title">Card title</h5>
-                                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                                    <h5 class="card-title">New DLC for 'Cyber Revolution' introduces playable cyborg character</h5>
+                                    <p class="card-text">we can see that the popular game 'Cyber Revolution' has released a new downloadable content (DLC) that introduces a playable cyborg character to the game. This means that players can now take control of a character that has a mixture of human and machine parts, which can give them unique abilities and strengths. The addition of this new character can also bring a fresh perspective to the game's mechanics and storyline, as players can explore the world of 'Cyber Revolution' in a new way.</p>
                                     <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
                                 </div>
                             </div>
@@ -116,8 +116,8 @@
                         <div class="row g-0">
                             <div class="col-md-5">
                                 <div class="card-body">
-                                    <h5 class="card-title">Fortnite Chapter 4 Season 2</h5>
-                                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. </p>
+                                    <h5 class="card-title">Upcoming 'Mythical Kingdoms' update adds dragons and new quests</h5>
+                                    <p class="card-text"> the game 'Mythical Kingdoms' is going to release an update that adds dragons and new quests to the game. This means that players can expect to encounter mythical creatures like dragons in the game, which can provide them with new challenges and rewards. The addition of new quests can also give players more things to do and explore in the game's world. Overall, this update can provide a fresh experience for players who have been playing the game for a while, and can attract new players who are interested in the mythical world of 'Mythical Kingdoms'.</p>
                                     <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
                                 </div>
                             </div>
