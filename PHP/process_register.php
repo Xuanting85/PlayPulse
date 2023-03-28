@@ -111,7 +111,7 @@
             $_SESSION["temp_lname"] = $lname;
             $_SESSION["temp_email"] = $email;
             $_SESSION["temp_contact"] = $contact;
-            $_SESSION["temp_profile"] = $profile;
+            $_SESSION["temp_profile"] = $upload_path;
             $_SESSION["temp_pwd"] = $pwd_hashed;
 
             // Output confirmation details
@@ -145,7 +145,7 @@
                         <div class="form-group row">
                             <label for="staticPic" class="col-sm-4 col-form-label"><b>Profile Pic</b></label>
                             <div class="col-sm-8">
-                                <input type="text" readonly class="form-control-plaintext" id="staticPic" value="' . $profile_pic . '">
+                                <input type="text" readonly class="form-control-plaintext" id="staticPic" value="' . $filename . '">
                             </div>
                         </div>
                             <button class="btn btn-secondary rounded-lg" type="submit">Submit</button>
