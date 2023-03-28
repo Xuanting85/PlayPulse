@@ -148,12 +148,6 @@
                                 <input type="text" readonly class="form-control-plaintext" id="staticPic" value="' . $profile_pic . '">
                             </div>
                         </div>
-                        <div class="form-group row">
-                            <label for="staticPwd" class="col-sm-4 col-form-label"><b>Password</b></label>
-                            <div class="col-sm-8">
-                                <input type="password" readonly class="form-control-plaintext" id="staticPwd" value="' . $pwd_hashed . '">
-                            </div>
-                        </div>
                             <button class="btn btn-secondary rounded-lg" type="submit">Submit</button>
                             <a class="btn btn-secondary rounded-lg" href="register.php">Back</a>
                     </form> 
