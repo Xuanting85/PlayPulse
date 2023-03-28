@@ -33,58 +33,50 @@
             </header>
             <div class="container">
                 <div class="row text-left justify-content-center mt-8" id="productContainer">
-                    <div class="card col mr-4 ml-4 pt-3" data-price="10" data-rating="4.5">
-                        <figure>
-                            <img class="itemImg" src="images/fortnite.png" />
-                        </figure>
-                        <div class="card-body px-0 mt-0 d-flex flex-column">
-                            <small class="itemBrand">Riot Games</small>
-                            <h6 class="itemName">Fortnite</h6>
-                            <small class="itemRating"><i class="fa fa-star"></i> 4.5</small>
-                            <p class="itemPrice"><i>USD $10.00</i></p>
-                            <button type="button" class="showDetailsBtn btn btn-info mt-auto btn-dark"><a href="product_details.php" class="text-white">View Product</a></button>
-                            <button type="button" class="addBtn btn btn-secondary fa-solid fa-cart-plus icons btn-lg"></button>
-                        </div>
-                    </div>
-                    <div class="card col mr-4 ml-4 pt-3" data-price="59.99" data-rating="4">
-                        <figure>
-                            <img class="itemImg" src="images/cod.png" />
-                        </figure>
-                        <div class="card-body px-0 mt-0 d-flex flex-column">
-                            <small class="itemBrand">Activision</small>
-                            <h6 class="itemName">Call of Duty: Infinite Warfare</h6>
-                            <small class="itemRating"><i class="fa fa-star"></i> 4</small>
-                            <p class="itemPrice"><i>USD $59.99</i></p>
-                            <button type="button" class="showDetailsBtn btn btn-info mt-auto btn-dark"><a href="product_details.php" class="text-white">View Product</a></button>
-                            <button type="button" class="addBtn btn btn-secondary fa-solid fa-cart-plus icons btn-lg"></button>
-                        </div>
-                    </div>
-                    <div class="card col mr-4 ml-4 pt-3" data-price="20" data-rating="5">
-                        <figure>
-                            <img class="itemImg" src="images/valorant.png" />
-                        </figure>
-                        <div class="card-body px-0 mt-0 d-flex flex-column">
-                            <small class="itemBrand">Riot Games</small>
-                            <h6 class="itemName">Valorant</h6>
-                            <small class="itemRating"><i class="fa fa-star"></i> 5</small>
-                            <p class="itemPrice"><i>USD $20.00</i></p>
-                            <button type="button" class="showDetailsBtn btn btn-info mt-auto btn-dark"><a href="product_details.php" class="text-white">View Product</a></button>
-                            <button type="button" class="addBtn btn btn-secondary fa-solid fa-cart-plus icons btn-lg"></button>
-                        </div>
-                    </div>
-                    <div class="card col mr-4 ml-4 pt-3" data-price="20" data-rating="3.9">
-                        <figure>
-                            <img class="itemImg" src="images/csgo.png" />
-                        </figure>
-                        <div class="card-body px-0 mt-0 d-flex flex-column">
-                            <small class="itemBrand">Hidden Path Ent.</small>
-                            <h6 class="itemName">Counter Strike: Global Offensive</h6>
-                            <small class="itemRating"><i class="fa fa-star"></i> 3.9</small>
-                            <p class="itemPrice"><i>USD $20.00</i></p>
-                            <button type="button" class="showDetailsBtn btn btn-info mt-auto btn-dark"><a href="product_details.php" class="text-white">View Product</a></button>
-                            <button type="button" class="addBtn btn btn-secondary fa-solid fa-cart-plus icons btn-lg"></button>
-                        </div>
-                    </div>
+                 
+                    <?php
+                // Create database connection.
+                $config = parse_ini_file('../../private/db-config.ini');
+                $conn = new mysqli($config['servername'], $config['username'],
+                        $config['password'], $config['dbname']);
+
+                // Check connection
+                if ($conn->connect_error) {
+                    echo "Connection failed";
+                } else {
+                    // Prepare the statement:
+                    $stmt = $conn->prepare("SELECT * FROM playpulse.products order by creation_dt desc limit 4;");
+
+                    $stmt->execute();
+                    $result = $stmt->get_result();
+                    if ($result->num_rows > 0) {
+                        while ($row = $result->fetch_assoc()){
+                            echo "<div class='card col mr-4 ml-4 pt-3' data-price='".$row["price"]."' data-rating='4.5'>";
+                            echo "<figure class=\"imgContainer\">";
+                            echo "<a href=\"product_details.php?productId=".$row["product_id"]."\">";
+                            echo "<img class=\"itemImg\" src=\"".$row["image"]."\" />";
+                            echo "<div class=\"hidden-text\"><p>".$row["summary"]."</p></div>";
+                            echo "</a></figure>";
+                            echo "<div class=\"card-body px-0 mt-0 d-flex flex-column\">";
+                            echo "<small class=\"itemBrand\">".$row["developer"]."</small>";
+                            echo "<h6 class=\"itemName\">".$row["name"]."</h6>";
+                            echo "<small class=\"itemRating\"><i class=\"fa fa-star\"></i> 4.5</small>";
+                            echo "<p class=\"itemPrice\"><i>USD $".$row["price"]."</i></p>";
+                            echo "<a href=\"product_details.php?productId=".$row["product_id"]."\"><button type=\"button\" class=\"showDetailsBtn btn btn-info mt-auto w-100\">View Product</button></a>";
+                            if (isset($_SESSION["loggedin"])) {
+                                if ($_SESSION["loggedin"]) {
+                                    echo "<a href=\"processOrder.php?productId=".$row["product_id"]."\"><button type=\"button\" class=\"addBtn btn btn-secondary mt-2 w-100\">Add To Cart</button></a>";
+                                }
+                            }           
+                            echo "</div></div>";
+                        }
+                    } else {
+                        echo "<h1>No rows fetched</h1>";
+                    }
+                    $stmt->close();
+                }
+                $conn->close();
+            ?>
                 </div>
             </div>
             <div class="container">
