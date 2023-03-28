@@ -136,7 +136,16 @@ function saveProductToDB() {
             $success = false;
         }
         $stmt->close();
+
+        // Set a session variable to display the alert message on products table page
+        session_start();
+        $_SESSION['success_msg'] = "Product $pname successfully added";
+
+        // redirect back to the products table page
+        header("Location: admin.php");
+        exit();
     }
 }
 
+$conn->close();
 ?>

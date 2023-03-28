@@ -1,8 +1,68 @@
 <?php
 
 // Initialize variables
-$errorMsg = "";
+$name = $dev = $price = $vid = $desc = $summ = $img = $creation_dt = $errorMsg = "";
 $success = true;
+
+// Validate name
+if (empty($_POST["updateName"])) {
+    $errorMsg .= "Product name is required.<br>";
+    $success = false;
+} else {
+    $name = sanitize_input($_POST["updateName"]);
+}
+
+// Validate developer
+if (empty($_POST["updateDev"])) {
+    $errorMsg .= "Product developer is required.<br>";
+    $success = false;
+} else {
+    $dev = sanitize_input($_POST["updateDev"]);
+}
+
+// Validate price
+if (empty($_POST["updatePrice"])) {
+    $errorMsg .= "Product price is required.<br>";
+    $success = false;
+} else {
+    $price = sanitize_input($_POST["updatePrice"]);
+}
+
+// Validate video url
+if (empty($_POST["updateVid"])) {
+    $errorMsg .= "Video URL is required.<br>";
+    $success = false;
+} else {
+    $vid = sanitize_input($_POST["updateVid"]);
+}
+
+// Validate description
+if (empty($_POST["updateDesc"])) {
+    $errorMsg .= "Product description is required.<br>";
+    $success = false;
+} else {
+    $desc = sanitize_input($_POST["updateDesc"]);
+}
+
+// Validate summary
+if (empty($_POST["updateSumm"])) {
+    $errorMsg .= "Product summary is required.<br>";
+    $success = false;
+} else {
+    $summ = sanitize_input($_POST["updateSumm"]);
+}
+
+// Validate creation date
+if (empty($_POST["updateDt"])) {
+    $errorMsg .= "Product date is required.<br>";
+    $success = false;
+} else {
+    $creation_dt = sanitize_input($_POST["updateDt"]);
+    // Convert date string to DateTime object
+    $date = new DateTime($creation_dt);
+    // Format date to match database datetime format
+    $creation_dt = $date->format('Y-m-d H:i:s');
+}
 
 $allowed_extensions = array("jpg", "jpeg", "png");
 $error = $_FILES["updateImg"]["error"];
@@ -55,21 +115,32 @@ if ($conn->connect_error) {
         $img = $upload_path;
         $creation_dt = $_POST['updateDt'];
 
-// Prepare the statement
+        // Prepare the statement
         $stmt = $conn->prepare("UPDATE playpulse.products SET name=?, developer=?, price=?, video_url=?, description=?, summary=?, "
                 . "image=?, creation_dt=? WHERE product_id=?");
 
-// Bind & execute the query statement
+        // Bind & execute the query statement
         $stmt->bind_param("ssdsssssi", $name, $dev, $price, $vid, $desc, $summ, $img, $creation_dt, $id);
         $stmt->execute();
         $stmt->close();
 
         // Set a session variable to display the alert message on products table page
         session_start();
-        $_SESSION['success_msg'] = "Product ID: $id updated successfully.";
+        $_SESSION['success_msg'] = "Product $name successfully updated";
 
         // redirect back to the products table page
         header("Location: admin.php");
         exit();
     }
 }
+$conn->close();
+
+// Helper function to sanitize input
+function sanitize_input($data) {
+    $data = trim($data);
+    $data = stripslashes($data);
+    $data = htmlspecialchars($data);
+    return $data;
+}
+
+?>

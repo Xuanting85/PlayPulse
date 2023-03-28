@@ -21,3 +21,19 @@ $(document).ready(function () {
         $('#updateDt').val(data[8]);
     });
 });
+
+$(document).ready(function () {
+    $('.delBtn').click(function () {
+        // Show the delete form
+        $('#modalDeleteForm').modal('show');
+
+        // Get the row data
+        $tr = $(this).closest('tr');
+        var data = $tr.children("td").map(function () {
+            return $(this).text();
+        }).get();
+
+        // Populate the delete form with existing data retrieved from row
+        $('#deleteId').val(data[0]);
+    });
+});
