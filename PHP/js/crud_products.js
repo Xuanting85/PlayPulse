@@ -9,7 +9,7 @@ $(document).ready(function () {
             return $(this).text();
         }).get();
 
-        // Populate the edit form with the row data
+        // Populate the edit form with existing data retrieved from row
         $('#updateId').val(data[0]);
         $('#updateName').val(data[1]);
         $('#updateDev').val(data[2]);
@@ -22,22 +22,18 @@ $(document).ready(function () {
     });
 });
 
-//function updateProduct() {
-//    var formData = newFormData(document.getElementById("updateForm"));
-//
-//    $.ajax({
-//        url: "update_product.php",
-//        type: "post",
-//        processData = false,
-//        contentType = false,
-//        success = function (response) {
-//            // Update the table with the new data
-//            $('#pdTable').load(document.URL + ' #pdTable');
-//            // Hide the modal dialog
-//            $('#modalEditForm').modal('hide');
-//        },
-//        error: function (xhr, status, error) {
-//            console.log(xhr.responseText);
-//        }
-//    });
-//}
+$(document).ready(function () {
+    $('.delBtn').click(function () {
+        // Show the delete form
+        $('#modalDeleteForm').modal('show');
+
+        // Get the row data
+        $tr = $(this).closest('tr');
+        var data = $tr.children("td").map(function () {
+            return $(this).text();
+        }).get();
+
+        // Populate the delete form with existing data retrieved from row
+        $('#deleteId').val(data[0]);
+    });
+});

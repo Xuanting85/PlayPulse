@@ -3,6 +3,7 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/admin.css">
     <script defer src="js/crud_products.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <title>PlayPulse - Admin</title>
 </head>
 
@@ -92,7 +93,7 @@
                                         </div>
                                     </div>
                                     <div id="submitBtn" class="row d-flex justify-content-center align-content-center">
-                                        <button type="submit" class="btn btn-secondary rounded-lg">Create Product</button>
+                                        <button type="submit" class="btn btn-primary rounded-lg">Create Product</button>
                                     </div>
                                 </div>
                             </form>
@@ -113,8 +114,8 @@
                                 </button>
                             </div>
 
-                            <form action="update_product.php" method="post" enctype="multipart/form-data">
-                                <div class="modal-body mx-3">
+                            <form action="update_product.php" method="post" enctype="multipart/form-data"
+                                  >                                <div class="modal-body mx-3">
                                     <div class="md-form">
                                         <div class="form-group">
                                             <label for="updateId">ID:</label>
@@ -181,6 +182,41 @@
 
                 <!--###################################################################################################################################################################################################-->
 
+                <!-- Modal to delete product -->
+                <div class="modal fade" id="modalDeleteForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header text-center">
+                                <h4 class="modal-title w-100 font-weight-bold">Delete Product</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+
+                            <form action="delete_product.php" method="post">
+                                <input type="hidden" name="deleteId" id="deleteId">
+                                <div class="modal-body mx-3">
+                                    Are you sure you want to delete this product?
+                                </div>
+                                <div class="modal-footer">
+                                    <div id="submitBtn" class="row d-flex justify-content-center align-content-center">
+                                        <button type="submit" name="deleteData" class="btn btn-danger rounded-lg">Confirm</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div> 
+
+                <!--###################################################################################################################################################################################################-->
+
+                <?php
+                session_start();
+                if (isset($_SESSION['success_msg'])) {
+                    echo "<script>alert('" . $_SESSION['success_msg'] . "')</script>";
+                    unset($_SESSION['success_msg']);
+                }
+                ?>
                 <div>
                     <table class="table table-hover" id='pdTable'>
                         <thead>
