@@ -88,6 +88,7 @@
                     <h6>Total:</h6>
                     <h6 id="totalPrice">$37.39</h6>
                 </div>
+                <form class="mt-3" action="checkout.php" method="POST">
                 <section class="mt-4" id="shipping">
                     <h6>Shipping</h6>
                     <div class="form-check">
@@ -106,31 +107,33 @@
                 <section class="mt-4" id="payment">
                     <h6>Payment Method</h6>
                     <div class="form-check mt-2">
-                        <input class="form-check-input paymentInput" type="radio" name="paypal" id="paypal" value="paypal" checked>
+                        <input class="form-check-input paymentInput" type="radio" name="payment" id="paypal" value="paypal" checked>
                         <label class="form-check-label" for="paypal">
                             <img class="paymentImg" src="images/paypal.png">
                         </label>
                     </div>
                     <div class="form-check mt-2">
-                        <input class="form-check-input paymentInput" type="radio" name="amex" id="amex" value="amex">
+                        <input class="form-check-input paymentInput" type="radio" name="payment" id="amex" value="amex">
                         <label class="form-check-label" for="amex">
                             <img class="paymentImg" src="images/amex.png">
                         </label>
                     </div>
                     <div class="form-check mt-2">
-                        <input class="form-check-input paymentInput" type="radio" name="mcard" id="mcard" value="mcard">
+                        <input class="form-check-input paymentInput" type="radio" name="payment" id="mcard" value="mcard">
                         <label class="form-check-label" for="mcard">
                             <img class="paymentImg" src="images/mcard.png">
                         </label>
                     </div>
                     <div class="form-check mt-2">
-                        <input class="form-check-input paymentInput" type="radio" name="visa" id="visa" value="visa">
+                        <input class="form-check-input paymentInput" type="radio" name="payment" id="visa" value="visa">
                         <label class="form-check-label" for="visa">
                             <img class="paymentImg" src="images/visa.png">
                         </label>
                     </div>
                 </section>
                 <button type="submit" class="btn btn-info mt-4 w-100">Checkout</button>
+<!--                <a href="checkout.php" class="btn btn-info mt-4 w-100">Checkout</a>-->
+                </form>
             </div>
         </div>
     </main>
