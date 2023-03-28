@@ -6,6 +6,7 @@
 <head>
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/logout.css">
+    <title>Logged Out Successfully</title>
 </head>
 
 <body>

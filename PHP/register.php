@@ -2,6 +2,7 @@
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/register.css">
     <script defer src="js/register.js"></script>
+    <title>Registration</title>
 </head>
 
 <body>
