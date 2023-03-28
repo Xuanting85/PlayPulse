@@ -14,12 +14,19 @@ form {
     font-weight: bold;
 }
 
+.form-control {
+    border: none !important;
+    background-color: #F1F1F1 !important;
+    border-radius: 1rem !important;
+    padding: 1.5rem;
+}
+
 input:focus {
     outline: none;
 }
 
 #submitBtn {
-    margin-top: 1em;
+    margin-top: 3em;
     text-align: center;
 }
 

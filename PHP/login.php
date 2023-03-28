@@ -25,12 +25,6 @@
                     <input class="form-control" type="password" id="password" name="password"
                         placeholder="Enter your password" required>
                 </div>
-                <div class="form-check">
-                    <label>
-                        <input type="checkbox" name="remember">
-                        Remember Me
-                    </label>
-                </div>
                 <div id="submitBtn">
                     <button class="btn btn-light rounded-pill px-5 py-2" type="submit">Submit</button>
                 </div>

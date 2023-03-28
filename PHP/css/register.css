@@ -14,6 +14,17 @@ form {
     width: 30em;
 }
 
+.form-group > label {
+    font-weight: bold;
+}
+
+.form-control {
+    border: none !important;
+    background-color: #F1F1F1 !important;
+    border-radius: 1rem !important;
+    padding: 1.5rem;
+}
+
 input:focus {
     outline: none;
 }

@@ -70,5 +70,5 @@
         </div>
     </main>
 
-    <?php include "footer.inc.php" ?>
 </body>
+<?php include "footer.inc.php" ?>

@@ -54,12 +54,6 @@
                         name="profile_pic">
                 </div>
                 <p class="disclaimer">* Required Field</p>
-                <div class="form-check">
-                    <label>
-                        <input type="checkbox" name="agree">
-                        I agree to the terms and conditions
-                    </label>
-                </div>
                 <div id="submitBtn">
                     <button class="btn btn-secondary rounded-lg" type="submit">Next</button>
                 </div>
