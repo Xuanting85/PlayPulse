@@ -8,24 +8,127 @@
 <body>
     <?php include "nav.inc.php"; ?>
     
+    <?php
+        global $img_src, $fname, $lname, $email, $contact;
+        $address = "";
+
+        // Create database connection.
+        $config = parse_ini_file('../../private/db-config.ini');
+        $conn = new mysqli($config['servername'], $config['username'],
+                $config['password'], $config['dbname']);
+
+        // Check connection
+        if ($conn->connect_error) {
+            echo "Connection failed";
+        } else {
+            // Prepare the statement:
+            $stmt = $conn->prepare("SELECT * FROM playpulse.playpulse_members WHERE member_id=?;");
+
+            // Bind & execute the query statement:
+            $stmt->bind_param("s", $_SESSION['user_id']);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            if ($result->num_rows > 0) {
+                // Note that email field is unique, so should only have one row in the result set.
+                $row = $result->fetch_assoc();
+                $img_src = $row["profile_pic"];
+                $fname = $row["fname"];
+                $lname = $row["lname"];
+                $email = $row["email"];
+                $contact = $row["contact_no"];
+            } else {
+                echo "No rows fetched";
+            }
+
+            $stmt = $conn->prepare("SELECT * FROM playpulse.address WHERE member_id=?;");
+
+            $stmt->bind_param("s", $_SESSION['user_id']);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            if ($result->num_rows > 0) {
+                $row = $result->fetch_assoc();
+                $address .= strtoupper($row["country"]).", ";
+                $address .= strtoupper($row["state"]).", ";
+                $address .= strtoupper($row["city"]).", ";
+                $address .= strtoupper($row["street_name"]).", ";
+                $address .= strtoupper($row["building_name"]).", ";
+                $address .= strtoupper($row["unit_no"]).", ";
+                $address .= strtoupper($row["postal_code"]);
+
+            } else {
+                echo "No rows fetched";
+            }
+
+
+            $stmt->close();
+        }
+        $conn->close();
+    ?>
+    
     <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="confirmationModal" aria-hidden="true">
-    <div class="modal-dialog" role="alert">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="confirmationModalLabel">Confirm Account Deletion</h5>
-            </div>
-            <div class="modal-body">
-                Deletion of your account will erase all records in relation to
-                your account. This includes personal information, purchase history etc.<br><br><b>WARNING: This action is non-reversible</b><br><br>If you 
-                would still like to proceed, press <b><i>Confirm</i></b>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-light rounded-lg" data-dismiss="modal">Cancel</button>
-                <a href="removeUser.php"><button type="button" class="btn btn-danger rounded-lg">Confirm</button></a>
+        <div class="modal-dialog" role="alert">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmationModalLabel">Confirm Account Deletion</h5>
+                </div>
+                <div class="modal-body">
+                    Deletion of your account will erase all records in relation to
+                    your account. This includes personal information, purchase history etc.<br><br><b>WARNING: This action is non-reversible</b><br><br>If you 
+                    would still like to proceed, press <b><i>Confirm</i></b>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light rounded-lg" data-dismiss="modal">Cancel</button>
+                    <a href="removeUser.php"><button type="button" class="btn btn-danger rounded-lg">Confirm</button></a>
+                </div>
             </div>
         </div>
     </div>
-  </div>
+    
+    <div class="modal fade" id="editAddressModal" tabindex="-1" role="dialog" aria-labelledby="editAddressModal" aria-hidden="true">
+        <div class="modal-dialog" role="alert">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editAddressModalLabel">Add / Edit Address</h5>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"country\" placeholder=\"Enter your country\" value=\"".$row["country"]."\">"?>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"state\" placeholder=\"Enter your state\" value=\"".$row["state"]."\">"?>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"city\" placeholder=\"Enter your city\" value=\"".$row["city"]."\">"?>
+                        </div>
+                        <div class="form-group">
+                            <label for="street">Street Name</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"street\" placeholder=\"Enter your street name\" value=\"".$row["street_name"]."\">"?>
+                        </div>
+                        <div class="form-group">
+                            <label for="building">Building Name/Number</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"building\" placeholder=\"Enter your building name/number\" value=\"".$row["building_name"]."\">"?>
+                        </div>
+                        <div class="form-group">
+                            <label for="unit">House/Unit No.</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"unit\" placeholder=\"Enter your house/unit number\" value=\"".$row["unit_no"]."\">"?>
+                        </div>
+                        <div class="form-group">
+                            <label for="zipcode">Postal/Zip Code</label>
+                            <?php echo "<input class=\"form-control addressInput\" type=\"text\" name=\"zipcode\" placeholder=\"Enter your Postal/Zip Code\" value=\"".$row["postal_code"]."\">"?>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light rounded-lg" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-secondary rounded-lg" id="confirmAddressBtn">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
     
     <main class="container-fluid">
         <div class="row align-items-start">
@@ -33,45 +136,13 @@
                 <header>
                     <h2>Profile</h2>
                 </header>
-                    <?php
-                        global $img_src, $fname, $lname, $email, $contact;
-
-                        // Create database connection.
-                        $config = parse_ini_file('../../private/db-config.ini');
-                        $conn = new mysqli($config['servername'], $config['username'],
-                                $config['password'], $config['dbname']);
-
-                        // Check connection
-                        if ($conn->connect_error) {
-                            echo "Connection failed";
-                        } else {
-                            // Prepare the statement:
-                            $stmt = $conn->prepare("SELECT * FROM playpulse.playpulse_members WHERE member_id=?;");
-
-                            // Bind & execute the query statement:
-                            $stmt->bind_param("s", $_SESSION['user_id']);
-                            $stmt->execute();
-                            $result = $stmt->get_result();
-                            if ($result->num_rows > 0) {
-                                // Note that email field is unique, so should only have one row in the result set.
-                                $row = $result->fetch_assoc();
-                                $img_src = $row["profile_pic"];
-                                $fname = $row["fname"];
-                                $lname = $row["lname"];
-                                $email = $row["email"];
-                                $contact = $row["contact_no"];
-                                if($img_src !== ""){
-                                    echo "<figure><img src=\"".$img_src."\" class=\"img-thumbnail\" id=\"profile_pic\" alt=\"...\"></figure>";
-                                } else {
-                                    echo "<figure><img src=\"images/blank_profile.png\" class=\"img-thumbnail\" id=\"profile_pic\" alt=\"...\"></figure>";
-                                }
-                            } else {
-                                echo "No rows fetched";
-                            }
-                            $stmt->close();
-                        }
-                        $conn->close();
-                    ?>
+                <?php
+                    if($img_src !== ""){
+                        echo "<figure><img src=\"".$img_src."\" class=\"img-thumbnail\" id=\"profile_pic\" alt=\"...\"></figure>";
+                    } else {
+                        echo "<figure><img src=\"images/blank_profile.png\" class=\"img-thumbnail\" id=\"profile_pic\" alt=\"...\"></figure>";
+                    }
+                ?>
                 <form action="update_profile.php" enctype="multipart/form-data" method="POST">        
                     <div class="form-group hiddenInput" id="updatePicDiv">
                         <label id="uploadPic" for="update_pic">Change</label>
@@ -88,29 +159,42 @@
                     </div>
                     <div class="form-group editInput" id="usernameInputDiv">
                         <label for="username" class= col-form-label"><b>Name</b></label>
-                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"username\" id=\"username\" value=\"".$fname." ".$lname."\">" ?>
+                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext editableInput\" name=\"username\" id=\"username\" value=\"".$fname." ".$lname."\">" ?>
                     </div>        
                     <div class="form-group editInput hiddenInput" id="firstNameInputDiv">
                         <label for="fname" class= col-form-label"><b>First Name</b></label>
-                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"fname\" id=\"fname\" value=\"".$fname."\">" ?>
+                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext editableInput\" name=\"fname\" id=\"fname\" value=\"".$fname."\">" ?>
                     </div>        
                     <div class="form-group editInput hiddenInput" id="lastNameInputDiv">
                         <label for="lname" class= col-form-label"><b>Last Name</b></label>
-                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"lname\" id=\"lname\" value=\"".$lname."\" required>" ?>
+                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext editableInput\" name=\"lname\" id=\"lname\" value=\"".$lname."\" required>" ?>
                     </div>
                     <div class="form-group editInput" id="emailInputDiv">
                         <label for="email" class="col-form-label"><b>Email</b></label>
-                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"email\" id=\"email\" value=\"".$email."\" required>" ?>
+                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext editableInput\" name=\"email\" id=\"email\" value=\"".$email."\" required>" ?>
                     </div>
                     <div class="form-group editInput" id="contactInputDiv">
                         <label for="contact" class="col-form-label"><b>Contact No.</b></label>
-                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext\" name=\"contact\" id=\"contact\" value=\"".$contact."\" required>" ?>
+                        <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext editableInput\" name=\"contact\" id=\"contact\" value=\"".$contact."\" required>" ?>
                     </div>
                     <div class="form-group editInput">
                         <label for="address" class="col-form-label"><b>Address</b></label>
-                        <input type="text" readonly class="form-control-plaintext" name="address" id="address" value="Yio Chu Kang Drive">
+                        <?php echo "<textarea rows=4 readonly class=\"form-control-plaintext\" name=\"address\" id=\"address\">".$address."</textarea>"; ?>
+                        
                     </div>
-                    <div class="d-flex justify-content-center pt-3" id="changeBtnDiv">
+                    <div class="justify-content-center text-center">
+                        <button class="btn btn-sm btn-light rounded-pill" id="editAddressBtn" type="button" data-toggle="modal" data-target="#editAddressModal">Add/Edit Address</button>
+                    </div>
+                    <div class="form-group addressActualInput">
+                        <input class="form-control" type="text" id="country" name="country">
+                        <input class="form-control" type="text" id="state" name="state">
+                        <input class="form-control" type="text" id="city" name="city">
+                        <input class="form-control" type="text" id="street" name="street">
+                        <input class="form-control" type="text" id="building" name="building">
+                        <input class="form-control" type="text" id="unit" name="unit">
+                        <input class="form-control" type="text" id="zipcode" name="zipcode">
+                    </div>
+                    <div class="d-flex justify-content-center pt-3 mt-3" id="changeBtnDiv">
                         <button class="btn btn-light btn-sm rounded-pill mr-1" type="submit">Apply Changes</button>
                         <button class="btn btn-danger btn-sm rounded-pill ml-1" id="cancelBtn" type="button">Cancel</button>
                     </div>

@@ -7,12 +7,16 @@ button:focus:not(:focus-visible) {
     display: none !important;
 }
 
-.editInput > .form-control-plaintext {
+textarea {
+    pointer-events: none;
+}
+
+.editInput > .form-control-plaintext, textarea {
     color: white;
     text-align: center;
 }
 
-.editInput > .form-control {
+.editInput > .form-control, textarea {
     color: white;
     text-align: center;
     background-color: transparent;
@@ -35,6 +39,14 @@ input:focus {
 #changeBtnDiv {
     opacity: 0;
     transition: .2s;
+}
+
+#editAddressBtn {
+    display: none;
+}
+
+.addressActualInput {
+    display: none;
 }
 
 #cancelBtn {

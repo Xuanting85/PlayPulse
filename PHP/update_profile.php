@@ -2,6 +2,7 @@
     session_start();
 
     $fname = $lname = $email = $contact = $errorMsg = "";
+    $country = $state = $city = $unit = $postal = $building = $street = "";
     $success = true;
 
     // First name
@@ -73,6 +74,62 @@
         $upload_path = "";
     }
     
+    if (empty($_POST["country"])) {
+        $errorMsg .= "Country is required.<br>";
+        $success = false;
+    } else {
+        $country = sanitize_input($_POST["country"]);
+    }
+    
+    if (empty($_POST["state"])) {
+        $errorMsg .= "State is required.<br>";
+        $success = false;
+    } else {
+        $state = sanitize_input($_POST["state"]);
+    }
+    
+    if (empty($_POST["city"])) {
+        $errorMsg .= "City is required.<br>";
+        $success = false;
+    } else {
+        $city = sanitize_input($_POST["city"]);
+    }
+    
+    if (empty($_POST["street"])) {
+        $errorMsg .= "Street is required.<br>";
+        $success = false;
+    } else {
+        $street = sanitize_input($_POST["street"]);
+    }
+    
+    if (empty($_POST["building"])) {
+        $errorMsg .= "Building is required.<br>";
+        $success = false;
+    } else {
+        $building = sanitize_input($_POST["building"]);
+    }
+    
+    if (empty($_POST["unit"])) {
+        $errorMsg .= "Unit is required.<br>";
+        $success = false;
+    } else {
+        $unit = sanitize_input($_POST["unit"]);
+    }
+    
+    if (empty($_POST["zipcode"])) {
+        $errorMsg .= "Zipcode is required.<br>";
+        $success = false;
+    } else {
+        $postal = sanitize_input($_POST["zipcode"]);
+    }
+    
+    if (empty($_POST["country"])) {
+        $errorMsg .= "Country is required.<br>";
+        $success = false;
+    } else {
+        $country = sanitize_input($_POST["country"]);
+    }
+    
     // Create database connection.
     $config = parse_ini_file('../../private/db-config.ini');
     $conn = new mysqli($config['servername'], $config['username'],
@@ -89,9 +146,18 @@
         $stmt->bind_param("ssssss", $fname, $lname, $email, $contact, $upload_path, $_SESSION['user_id']);
         $stmt->execute();
         
+        $stmt = $conn->prepare("INSERT INTO playpulse.address(country, state, city, postal_code, unit_no, street_name, building_name, member_id) "
+                . "VALUES (?, ?, ?, ?, ?, ?, ?, ?) "
+                . "ON DUPLICATE KEY UPDATE country=?, state=?, city=?, postal_code=?, unit_no=?, street_name=?, building_name=?, member_id=? ;");
+        
+        // Bind & execute the query statement:
+        $stmt->bind_param("ssssssssssssssss", $country, $state, $city, $postal, $unit, $street, $building, $_SESSION['user_id'], $country, $state, $city, $postal, $unit, $street, $building, $_SESSION['user_id']);
+        $stmt->execute();
+
         $stmt->close();
     }
     $conn->close();
+
     $_SESSION['user'] = $fname." ".$lname;
     header("Location: ./profile.php");
     exit;

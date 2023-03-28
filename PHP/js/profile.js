@@ -11,6 +11,14 @@ $(document).ready(function(){
         $("#isRemove").val("True");
     });
     
+    $("#confirmAddressBtn").click(function(){
+        $(".addressInput").each(function(){
+            $("#" + $(this).attr("name")).val($(this).val());
+        });
+        $("#editAddressModal").modal("toggle");
+        
+    });
+    
     var profile_arr = [];
 
     $("#editBtn").click(enableEdit);
@@ -28,7 +36,7 @@ $(document).ready(function(){
             $("#changeBtnDiv").css("opacity", "1");
             $("#cancelBtn").css("pointer-events", "all");
 
-            $(".form-control-plaintext").each(function(){
+            $(".editableInput").each(function(){
                 $(this).removeClass("form-control-plaintext");
                 $(this).addClass("form-control");
                 $(this).removeAttr("readonly");
@@ -38,6 +46,8 @@ $(document).ready(function(){
             $("#lastNameInputDiv").removeClass("hiddenInput");
             $("#updatePicDiv").removeClass("hiddenInput");
             $("#usernameInputDiv").addClass("hiddenInput");
+            
+            $("#editAddressBtn").css("display", "block");
 
         } else {
             $("#deleteUserBtn").css("opacity", "1");
@@ -46,7 +56,7 @@ $(document).ready(function(){
             $("#changeBtnDiv").css("opacity", "0");
             $("#cancelBtn").css("pointer-events", "none");
 
-            $(".form-control").each(function(){
+            $(".editableInput").each(function(){
                 $(this).removeClass("form-control");
                 $(this).addClass("form-control-plaintext");
                 $(this).attr("readonly", true);
@@ -65,6 +75,7 @@ $(document).ready(function(){
             $("#address").val(profile_arr[5]);
             $("#profile_pic").attr("src", profile_arr[6]);
 
+            $("#editAddressBtn").css("display", "none");
         }
     }
 
