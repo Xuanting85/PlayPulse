@@ -85,9 +85,13 @@
             while ($row3 = $result3->fetch_assoc()) {
                 $data[] = $row3;
             }
+        } else {
+            echo "<h1>No rows fetched</h1>";
         }
         $stmt3->close();
     }
+
+    $conn->close();
     ?>
 
     <div class="modal fade" id="reviewModal">
@@ -174,17 +178,17 @@
 
         <section class="row text-center mt-5">
             <div class="embed-responsive embed-responsive-16by9">
-                <iframe class="embed-responsive-item" src=<?php echo $video; ?> allowfullscreen></iframe>
+                <iframe class="embed-responsive-item" src=<?php echo $video_url; ?> allowfullscreen></iframe>
             </div>
             <p id="desc"><?php echo $description; ?></p>
         </section>
         <section id="reviews">
             <section class="row mt-5">
                 <div class="col-sm px-0">
-                    <h4><?php echo "Reviews(" . $num_of_ratings . ")" ?></h4>
-                    <button id="filterBtn" class="btn btn-info" type="button" data-toggle="collapse" data-target="#filter" aria-expanded="false" aria-controls="filter">
-            <i class="fa-solid fa-filter"></i>
-        </button>
+                    <h4><?php echo "Reviews(" . $num_of_ratings . ")" ;
+                    $num_of_five_stars = array_shift($data);
+                    $percantage_of_five = ($num_of_five_stars/$num_of_ratings)*100;
+                    ?></h4>
                     <hr>
                     <div class="row">
                         <div class="col-sm">
@@ -193,12 +197,13 @@
                             </div>
                             <div class="middle">
                                 <div class="bar-container">
-                                    <div class="bar-5"></div>
+                                    <div class="bar-5" style="width: <?php echo $percantage_of_five; ?>%;"></div>
                                 </div>
                             </div>
                             <div class="side right">
                                 <div><?php
-                        $num_of_five_stars = array_shift($data);
+                                
+                        
                         if ($num_of_five_stars == 0) {
                             echo 0;
                         } else {
@@ -228,8 +233,8 @@
                                 <div>3 star</div>
                             </div>
                             <div class="middle">
-                                <div class="bar-container" , id="bar-container-3">
-                                    <div class="bar-3"></div>
+                                <div class="bar-container" , id="bar-container-3" ;">
+                                    <div class="bar-3 "></div>
                                 </div>
                             </div>
                             <div class="side right">
@@ -283,45 +288,83 @@
                     <button type="button" class="btn btn-secondary mt-4" data-toggle="modal" data-target="#reviewModal">Add Review</button>
                 </div>
             </section>
-            <?php
-            global $review, $lname, $pfp, $comment_date;
-            $stmt3 = $conn->prepare("SELECT * from playpulse.playpulse_members INNER JOIN playpulse.reviews ON playpulse_members.member_id = reviews.member_id WHERE product_id = ?;");
-            $stmt3->bind_param("i", $product_id);
-            $stmt3->execute();
-            $result3 = $stmt3->get_result();
-            if ($result3->num_rows > 0) {
-                while ($row3 = $result3->fetch_assoc()) {
-                    $review = $row3["review"];
-                    $lname = $row3["lname"];
-                    $pfp = $row3["profile_pic"];
-                    $comment_date = $row3["date_added"];
-                    $rating = $row3["rating"];
-                    echo "<section id=\"review_content\" class=\"mt-5\">";
-                    echo "<input type=\"hidden\" rating=$rating";
-                    echo "<figure class=\"row text-left\">";
-                    echo "<div class=\"col-sm-2 px-0\">";
-                    echo "<img src= $pfp class=\"profile_pic\">";
-                    echo "</div><div class=\"col-sm-10 my-auto\"><figcaption><b>$lname</b></figcaption></div>";
-                    echo "</figure>
+<?php
+global $review, $lname, $pfp, $comment_date;
+// Create database connection.
+$config = parse_ini_file('../../private/db-config.ini');
+$conn = new mysqli($config['servername'], $config['username'], $config['password'], $config['dbname']);
+if ($conn->connect_error) {
+    echo "Connection failed";
+} else {
+    // Prepare the statement:
+    $stmt3 = $conn->prepare("SELECT * from playpulse.playpulse_members INNER JOIN playpulse.reviews ON playpulse_members.member_id = reviews.member_id WHERE product_id = ?;");
+    $stmt3->bind_param("i", $product_id);
+    $stmt3->execute();
+    $result3 = $stmt3->get_result();
+    if ($result3->num_rows > 0) {
+        while ($row3 = $result3->fetch_assoc()) {
+            $review = $row3["review"];
+            $lname = $row3["lname"];
+            $pfp = $row3["profile_pic"];
+            $comment_date = $row3["date_added"];
+            $rating = $row3["rating"];
+            echo "<section id=\"review_content\" class=\"mt-5\">";
+            echo "<figure class=\"row text-left\">";
+            echo "<div class=\"col-sm-2 px-0\">";
+            echo "<img src= $pfp class=\"profile_pic\">";
+            echo "</div><div class=\"col-sm-10 my-auto\"><figcaption><b>$lname</b></figcaption></div>";
+            echo "</figure>
                 <section class=\"row\">";
-                    for ($i = 0; $i < $rating; $i++) {
-                        echo "<i class=\"fa-solid fa-star\"></i>";
-                    }
+            for ($i = 0; $i < $rating; $i++) {
+                echo "<i class=\"fa-solid fa-star\"></i>";
+            }
 
-                    echo "<small class=\"ml-3\"><i>$comment_date</i></small>
+            echo "<small class=\"ml-3\"><i>$comment_date</i></small>
                 </section>
                 <article class=\"row pt-3\">
                     <p> $review </p>
                 </article>
             </section>";
-                }
-            } else {
-                echo "<h1>No reviews yet!</h1>";
-            }
-            $stmt3->close();
+        }
+    } else {
+        echo "<h1>No reviews yet!</h1>";
+    }
+    $stmt3->close();
+}
 
-            $conn->close();
-            ?>
+$conn->close();
+?>
+<!--            <section id="review_content" class="mt-5">
+                <figure class="row text-left">
+                    <div class="col-sm-2 px-0">
+                        <img src="images/valorant.png" class="profile_pic">
+                    </div>
+                    <div class="col-sm-10 my-auto">
+                        <figcaption><b>Teo Xuanting</b></figcaption>
+                    </div>
+                </figure>
+                <section class="row">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                    <small class="ml-3"><i>29/07/2022</i></small>
+                </section>
+                <article class="row pt-3">
+                    <p>A good game ruined with one update because devs wanted some more money for their cigarettes, many people have been thrown under the bus after grinding for months, if not years, to get free prime, only to be a couple levels away before the cash grab update, which I like to call, that forces you to pay to play with a privileged userbase or tryhard adults who invest a fortune in their gaming equipment.</p>
+                </article>
+            </section>
+        </section>-->
     </main>
-    <?php include "footer.inc.php"; ?>
+<?php include "footer.inc.php"; ?>
 </body>
+
+<style>
+    .bar-5 {
+        width = <?php
+$bar5 = $num_of_five_stars / $num_of_ratings * 100;
+echo $bar5 . "%"
+?>
+    }
+</style>
