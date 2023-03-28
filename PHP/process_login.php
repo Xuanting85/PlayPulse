@@ -7,8 +7,6 @@
 
     <main class="container">
         <?php
-        // Start the session
-        session_start();
 
         // Initialize variables
         $id = $email = $pwd = $errorMsg = "";
@@ -42,7 +40,12 @@
                 $_SESSION['user'] = $fname." ".$lname;
                 $_SESSION['user_id'] = $id;
                 $_SESSION['email'] = $email;
-                header("Location: ./index.php");
+                $_SESSION['user_type'] = $user_type;
+                if($user_type == "member"){
+                    header("Location: ./index.php");
+                } else {
+                    header("Location: ./admin.php");
+                }
                 exit;
             } else {
                 // Login failed, display error message
@@ -73,7 +76,7 @@
          */
 
         function authenticateUser() {
-            global $id, $fname, $lname, $email, $pwd_hashed, $errorMsg, $success;
+            global $id, $fname, $lname, $email, $pwd_hashed, $user_type, $errorMsg, $success;
 
             // Create database connection.
             $config = parse_ini_file('../../private/db-config.ini');
@@ -99,6 +102,7 @@
                     $fname = $row["fname"];
                     $lname = $row["lname"];
                     $pwd_hashed = $row["password"];
+                    $user_type = $row["user_type"];
 
                     // Check if the password matches:
                     if (!password_verify($_POST["password"], $pwd_hashed)) {
