@@ -12,11 +12,14 @@ $(document).ready(function(){
     });
     
     $("#confirmAddressBtn").click(function(){
+        var address = "";
         $(".addressInput").each(function(){
             $("#" + $(this).attr("name")).val($(this).val());
+            address += $(this).val() + ", ";
         });
+        address = address.substring(0, address.length-2).toUpperCase();
         $("#editAddressModal").modal("toggle");
-        
+        $("#address").val(address);
     });
     
     var profile_arr = [];
