@@ -41,11 +41,8 @@
                 $_SESSION['user_id'] = $id;
                 $_SESSION['email'] = $email;
                 $_SESSION['user_type'] = $user_type;
-                if($user_type == "member"){
-                    header("Location: ./index.php");
-                } else {
-                    header("Location: ./admin.php");
-                }
+                header("Location: ./index.php");
+                
                 exit;
             } else {
                 // Login failed, display error message

@@ -45,7 +45,22 @@
                     <a class="nav-link" href="index.php">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="products.php">Products</a>
+                    <?php
+                        if (isset($_SESSION["loggedin"])) {
+                            if ($_SESSION["loggedin"]) {
+                                if($_SESSION["user_type"] == "admin"){
+                                    echo "<a class=\"nav-link\" href=\"admin.php\">Products</a>";
+                                } else {
+                                    echo "<a class=\"nav-link\" href=\"products.php\">Products</a>";
+                                }
+                                
+                            } else {
+                                echo "<a class=\"nav-link\" href=\"products.php\">Products</a>";
+                            }
+                        } else {
+                            echo "<a class=\"nav-link\" href=\"products.php\">Products</a>";
+                        }
+                    ?>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="about.php">About Us</a>
@@ -55,7 +70,9 @@
                 <?php
                 if (isset($_SESSION["loggedin"])) {
                     if ($_SESSION["loggedin"]) {
-                        echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"cart.php\"><i class=\"fa-solid fa-cart-shopping icons\"></i>Cart<span id=\"cart_num\" class=\"badge badge-pill badge-secondary ml-1\">".$num_cart."</span></a></li>";
+                        if($_SESSION["user_type"] == "member"){
+                            echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"cart.php\"><i class=\"fa-solid fa-cart-shopping icons\"></i>Cart<span id=\"cart_num\" class=\"badge badge-pill badge-secondary ml-1\">".$num_cart."</span></a></li>";
+                        }
                         echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"profile.php\"><i class=\"fa-regular fa-user\"></i>" . $_SESSION['user'] . "</a></li>";
                         echo "<li class=\"nav-item\"><a class=\"nav-link\" href=\"logout.php\"><i class=\"fa-solid fa-right-to-bracket\"></i>Logout</a></li>";
                     } else {
