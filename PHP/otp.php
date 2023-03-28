@@ -16,8 +16,8 @@
         use PHPMailer\PHPMailer\Exception;
         
         require 'vendor/autoload.php';
-
-        if($_SERVER["REQUEST_METHOD"] != "POST") {
+        
+        if($_SERVER["REQUEST_METHOD"] != "POST" && ($_SESSION["otp_redirected"] == false || !isset($_SESSION["otp_redirected"]))) {
             include "forbiddenAccess.php";
         } else {
             global $current_otp;
@@ -42,7 +42,7 @@
                 $stmt = $conn->prepare("INSERT INTO playpulse.email_otp (email, otp_number, is_verified, date_created) VALUES (?, ?, 0, NOW());");
 
                 // Bind & execute the query statement:
-                $stmt->bind_param("ss", $_POST["email"], $current_otp);
+                $stmt->bind_param("ss", $_SESSION["temp_email"], $current_otp);
                 if (!$stmt->execute()) {
                     $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
                     $success = false;
@@ -63,7 +63,7 @@
                 $mail->Port       = 587;
 
                 $mail->setFrom("playpulse.service@gmail.com", "PlayPulse");           // Set sender of the mail
-                $mail->addAddress($_POST["email"]);           // Add a recipient
+                $mail->addAddress($_SESSION["temp_email"]);           // Add a recipient
 
                 $mail->isHTML(true);                                  
                 $mail->Subject = "Account Verification";
@@ -77,7 +77,7 @@
         }
         
     ?>
-    <?php if($_SERVER["REQUEST_METHOD"] == "POST") : ?>
+    <?php if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION["otp_redirected"] == true) : ?>
     <header class="text-center mt-5">
         <h2>Verify your account</h2>
         <div class="otpText mt-3 w-30">
@@ -107,7 +107,9 @@
             </div>
         </div>
     </main>
-    <?php endif; ?>
+    <?php endif; 
+        $_SESSION["otp_redirected"] = false;
+    ?>
     <?php include "footer.inc.php"; ?>
 </body>
 </html>
