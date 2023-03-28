@@ -121,7 +121,7 @@
             // Output confirmation details
             echo '<div class="row justify-content-center">
     <div>
-        <form class="mt-3" action="process_register.php" method="POST"> 
+        <form class="mt-3" action="otp.php" method="POST"> 
             <div class="form-group row">
                 <label for="staticFname" class="col-sm-4 col-form-label"><b>First Name</b></label>
                 <div class="col-sm-8">
@@ -137,7 +137,7 @@
             <div class="form-group row">
                 <label for="staticEmail" class="col-sm-4 col-form-label"><b>Email</b></label>
                 <div class="col-sm-8">
-                    <input type="text" readonly class="form-control-plaintext" id="staticEmail" value="' . $email . '">
+                    <input type="text" name="email" readonly class="form-control-plaintext" id="staticEmail" value="' . $email . '">
                 </div>
             </div>
             <div class="form-group row">
@@ -158,7 +158,7 @@
                     <input type="password" readonly class="form-control-plaintext" id="staticPwd" value="' . $pwd_hashed . '">
                 </div>
             </div>
-                <a class="btn btn-secondary rounded-lg" href="confirm_register.php">Submit</a>
+                <button class="btn btn-secondary rounded-lg" type="submit">Submit</button>
                 <a class="btn btn-secondary rounded-lg" href="register.php">Back</a>
         </form> 
     </div>
