@@ -73,7 +73,6 @@ if ($conn->connect_error) {
         while ($row3 = $result3->fetch_assoc()) {
             $data[] = $row3;
         }
-        print_r($data);
     }
     $stmt3->close();
     $conn->close();
