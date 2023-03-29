@@ -64,7 +64,7 @@ if ($conn->connect_error) {
         echo "<h1>No rows fetched</h1>";
     }
     $stmt2->close();
-    $stmt3 = $conn->prepare("SELECT count(review_id) as count_reviews, rating FROM playpulse.reviews WHERE product_id = $product_id GROUP BY rating;");
+    $stmt3 = $conn->prepare("SELECT count(review_id) as count_reviews, rating FROM playpulse.reviews WHERE product_id = $product_id GROUP BY rating ORDER BY rating DESC;");
     $stmt3->bind_param("i", $product_id);
     $stmt3->execute();
     $result3 = $stmt3->get_result();
@@ -73,6 +73,7 @@ if ($conn->connect_error) {
         while ($row3 = $result3->fetch_assoc()) {
             $data[] = $row3;
         }
+        print_r($data);
     }
     $stmt3->close();
     $conn->close();
