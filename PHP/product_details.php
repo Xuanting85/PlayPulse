@@ -164,9 +164,9 @@ if ($conn->connect_error) {
 
 
                 <div class="headerButtons mt-5">
-                    <?php echo"<a href=\"processOrder.php?productId=" . $product_id . "\"><button type=\"button\" id=\"cartButton\" class=\"addBtn btn btn-secondary mt-auto\">Add To Cart</button></a>"; ?>
+                    <?php if ($_SESSION["loggedin"]) {echo"<a href=\"processOrder.php?productId=" . $product_id . "\"><button type=\"button\" id=\"cartButton\" class=\"addBtn btn btn-secondary mt-auto\">Add To Cart</button></a>"; } ?>
 
-                    <button type="button" id="reviewBtn" class="addBtn btn btn-secondary mt-auto"><a href="#review_content">View Reviews</a></button>
+                    <button type="button" id="reviewBtn" class="addBtn btn btn-secondary mt-auto"><a href="#    review_content">View Reviews</a></button>
                 </div>
             </div>
         </section>
