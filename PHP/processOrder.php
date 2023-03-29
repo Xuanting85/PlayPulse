@@ -5,7 +5,6 @@
     $url_components = parse_url($url);
     parse_str($url_components['query'], $params);
     $product_id = $params["productId"];
-    
     $success = true;
     
     // Create database connection.
@@ -17,6 +16,7 @@
     if ($conn->connect_error) {
         echo "Connection failed";
     } else {
+
         // Prepare the statement:
         $stmt = $conn->prepare("INSERT INTO playpulse.cart_item (product_id, member_id) VALUES (?, ?);");
 
