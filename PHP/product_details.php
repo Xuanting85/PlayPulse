@@ -64,7 +64,7 @@ if ($conn->connect_error) {
         echo "<h1>No rows fetched</h1>";
     }
     $stmt2->close();
-    $stmt3 = $conn->prepare("SELECT count(review_id) as count_reviews FROM playpulse.reviews WHERE product_id = $product_id GROUP BY rating;");
+    $stmt3 = $conn->prepare("SELECT count(review_id) as count_reviews, rating FROM playpulse.reviews WHERE product_id = $product_id GROUP BY rating;");
     $stmt3->bind_param("i", $product_id);
     $stmt3->execute();
     $result3 = $stmt3->get_result();
@@ -164,9 +164,11 @@ if ($conn->connect_error) {
 
 
                 <div class="headerButtons mt-5">
-                    <?php if ($_SESSION["loggedin"]) {echo"<a href=\"processOrder.php?productId=" . $product_id . "\"><button type=\"button\" id=\"cartButton\" class=\"addBtn btn btn-secondary mt-auto\">Add To Cart</button></a>"; } ?>
+                    <?php if ($_SESSION["loggedin"]) {
+                        echo"<a href=\"processOrder.php?productId=" . $product_id . "\"><button type=\"button\" id=\"cartButton\" class=\"addBtn btn btn-secondary mt-auto\">Add To Cart</button></a>";
+                    } ?>
 
-                    <button type="button" id="reviewBtn" class="addBtn btn btn-secondary mt-auto"><a href="#    review_content">View Reviews</a></button>
+                    <button type="button" id="reviewBtn" class="addBtn btn btn-secondary mt-auto"><a href="#review_content">View Reviews</a></button>
                 </div>
             </div>
         </section>
@@ -182,18 +184,37 @@ if ($conn->connect_error) {
                 <div class="col-sm px-0">
                     <h4><?php
                         echo "Reviews(" . $num_of_ratings . ")";
-                        $num_of_five_stars = array_shift($data);
-                        $percentage_of_five = ($num_of_five_stars["count_reviews"] / $num_of_ratings) * 100;
-                        $num_of_four_stars = array_shift($data);
-                        $percentage_of_four = ($num_of_four_stars["count_reviews"] / $num_of_ratings) * 100;
-                        $num_of_three_stars = array_shift($data);
-                        $percentage_of_three = ($num_of_three_stars["count_reviews"] / $num_of_ratings) * 100;
-                        $num_of_two_stars = array_shift($data);
-                        $percentage_of_two = ($num_of_two_stars["count_reviews"] / $num_of_ratings) * 100;
-                        $num_of_one_stars = array_shift($data);
-                        $percentage_of_one = ($num_of_one_stars["count_reviews"] / $num_of_ratings) * 100;
+                        while (!empty($data)) {
+                            $individual_row = array_shift($data);
+                            if ($individual_row["rating"] == 5) {
+                                $num_of_five_stars = $individual_row["count_reviews"];
+                                $individual_row = array_shift($data);
+                            }
+                            if ($individual_row["rating"] == 4) {
+                                $num_of_four_stars = $individual_row["count_reviews"];
+                                $individual_row = array_shift($data);
+                            }
+                            if ($individual_row["rating"] == 3) {
+                                $num_of_three_stars = $individual_row["count_reviews"];
+                                $individual_row = array_shift($data);
+                            }
+                            if ($individual_row["rating"] == 2) {
+                                $num_of_two_stars = $individual_row["count_reviews"];
+                                $individual_row = array_shift($data);
+                            }
+                            if ($individual_row["rating"] == 1) {
+                                $num_of_one_stars = $individual_row["count_reviews"];
+                                $individual_row = array_shift($data);
+                            }
+                        }
+                        $percentage_of_five = ($num_of_five_stars / $num_of_ratings) * 100;
+                        $percentage_of_four = ($num_of_four_stars / $num_of_ratings) * 100;
+                        $percentage_of_three = ($num_of_three_stars / $num_of_ratings) * 100;
+                        $percentage_of_two = ($num_of_two_stars / $num_of_ratings) * 100;
+                        $percentage_of_one = ($num_of_one_stars / $num_of_ratings) * 100;
                         ?></h4>
                     <hr>
+
                     <div class="row">
                         <div class="col-sm">
                             <div class="side">
@@ -209,7 +230,7 @@ if ($conn->connect_error) {
                                     if ($num_of_five_stars == 0) {
                                         echo 0;
                                     } else {
-                                        echo $num_of_five_stars["count_reviews"];
+                                        echo $num_of_five_stars;
                                     }
                                     ?></div>
                             </div>
@@ -226,7 +247,7 @@ if ($conn->connect_error) {
                                     if ($num_of_four_stars == 0) {
                                         echo 0;
                                     } else {
-                                        echo $num_of_four_stars["count_reviews"];
+                                        echo $num_of_four_stars;
                                     }
                                     ?></div>
                             </div>
@@ -243,7 +264,7 @@ if ($conn->connect_error) {
                                     if ($num_of_three_stars == 0) {
                                         echo 0;
                                     } else {
-                                        echo $num_of_three_stars["count_reviews"];
+                                        echo $num_of_three_stars;
                                     }
                                     ?></div>
                             </div>
@@ -260,7 +281,7 @@ if ($conn->connect_error) {
                                     if ($num_of_two_stars == 0) {
                                         echo 0;
                                     } else {
-                                        echo $num_of_two_stars["count_reviews"];
+                                        echo $num_of_two_stars;
                                     }
                                     ?></div>
                             </div>
@@ -277,13 +298,15 @@ if ($conn->connect_error) {
                                     if ($num_of_one_stars == 0) {
                                         echo 0;
                                     } else {
-                                        echo $num_of_one_stars["count_reviews"];
+                                        echo $num_of_one_stars;
                                     }
                                     ?></div>
                             </div>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-secondary mt-4" data-toggle="modal" data-target="#reviewModal">Add Review</button>
+            <?php if ($_SESSION["loggedin"]) {
+                echo "<button type=\"button\" class=\"btn btn-secondary mt-4\" data-toggle=\"modal\" data-target=\"#reviewModal\">Add Review</button>";
+            } ?>
                 </div>
             </section>
             <?php
@@ -331,12 +354,15 @@ if ($conn->connect_error) {
             </section>";
                     }
                 } else {
+                    echo "<section id=\"review_content\" class=\"mt-5\">";
+                    echo "<figure class=\"row text-left\">";
                     echo "<h1>No reviews yet!</h1>";
+                    echo "<section class=\"row\">";
                 }
                 $stmt3->close();
             }
             $conn->close();
             ?>
     </main>
-    <?php include "footer.inc.php"; ?>
+<?php include "footer.inc.php"; ?>
 </body>
