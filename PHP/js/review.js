@@ -10,12 +10,12 @@ $(document).ready(function () {
         console.log(num_char);
         $(".charLeft").html(num_char.toString() + " characters remaining");
     });
-
+    
     $('#editReviewModal').on('shown.bs.modal', function (e) {
         var reviewText = $(e.relatedTarget).data('review');
         $('#editReview').val(reviewText);
         var reviewRating = $(e.relatedTarget).data('rating');
-        $('input[name="rating"][ratings="' + reviewRating + '"]').prop('checked', true);
+        $('input[name="editrating"][ratings="' + reviewRating + '"]').prop('checked', true);
         var reviewId = $(e.relatedTarget).data('reviewid');
         $('#reviewID').val(reviewId);
 
@@ -25,5 +25,6 @@ $(document).ready(function () {
         var deleteReviewId = $(e.relatedTarget).data('deletereviewid');
         $('#deleteReviewID').val(deleteReviewId);
 
-    });
+    });    
+
 });
