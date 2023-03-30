@@ -53,12 +53,13 @@
 
             $mail =  new PHPMailer(true);
             try {
+                $config = parse_ini_file('../../private/mail-config.ini');
                 $mail->SMTPDebug = 0;
                 $mail->isSMTP();
-                $mail->Host = 'smtp.gmail.com;';
+                $mail->Host = $config["host"];
                 $mail->SMTPAuth   = true;
-                $mail->Username   = 'playpulse.service@gmail.com';
-                $mail->Password   = 'zmmdfrhwpdxyylzu'; 
+                $mail->Username   = $config["username"];
+                $mail->Password   = $config["password"]; 
                 $mail->SMTPSecure = 'tls';
                 $mail->Port       = 587;
 
