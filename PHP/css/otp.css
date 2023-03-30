@@ -1,3 +1,7 @@
+.error {
+    color: #BB3500;
+}
+
 .otpCell {
     padding: 1em;
     text-align: center;

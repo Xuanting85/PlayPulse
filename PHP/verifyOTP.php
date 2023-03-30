@@ -44,7 +44,7 @@
         header("Location: ./confirm_register.php");
     } else {
         $_SESSION["otp_redirected"] = true;
-        header("Location: ./otp.php");
+        header("Location: ./otp.php?error=1");
     }
     
     function sanitize_input($data) {

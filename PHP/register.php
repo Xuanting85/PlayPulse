@@ -18,20 +18,18 @@
     <main class="container">
         <div class="row mx-3 justify-content-center">
             <form class="mt-3 form-horizontal" id="registerForm" action="process_register.php" enctype="multipart/form-data" method="post">
-                <section class="error justify-content-center mb-5 pt-1">
-                    <ul>
-                        <?php
-                            $url = "http://" . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
-                            $url_components = parse_url($url);
-                            parse_str($url_components['query'], $params);
-                            $error = $params["error"];
+                <?php
+                    $url = "http://" . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+                    $url_components = parse_url($url);
+                    parse_str($url_components['query'], $params);
+                    $error = $params["error"];
 
-                            if($error == "1"){
-                                echo $_SESSION["errorMsg"];
-                            }
-                        ?>
-                    </ul>
-                </section>
+                    if($error == "1"){
+                        echo "<section class=\"error justify-content-center mb-5 pt-1\"><ul>";
+                        echo $_SESSION["errorMsg"];
+                        echo "</ul></section>";
+                    }
+                ?>
                 <div class="form-group">
                     <label for="fname">First Name:</label>
                     <input class="form-control" type="text" id="fname" name="fname"

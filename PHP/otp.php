@@ -78,8 +78,18 @@
         
     ?>
     <?php if($_SERVER["REQUEST_METHOD"] == "POST" || $_SESSION["otp_redirected"] == true) : ?>
-    <header class="text-center mt-5">
+    <header class="text-center justify-content-center mt-5">
         <h2>Verify your account</h2>
+        <?php
+            $url = "http://" . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+            $url_components = parse_url($url);
+            parse_str($url_components['query'], $params);
+            $error = $params["error"];
+
+            if($error == "1"){
+                echo "<div class=\"error mt-3 mw-30\"><h6>Invalid OTP</h6></div>";
+            }
+        ?>
         <div class="otpText mt-3 w-30">
             <h6>A 6-digit One-Time Password (OTP) has been sent to<br><br><b><?php echo $_POST["email"]; ?></b></h6>
         </div>
