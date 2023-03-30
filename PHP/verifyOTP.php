@@ -12,7 +12,11 @@
         echo "Connection failed";
     } else {
         // Prepare the statement:
-        $stmt = $conn->prepare("SELECT otp_number FROM playpulse.email_otp WHERE email = ? ORDER BY date_created DESC LIMIT 1;");
+        $stmt = $conn->prepare("SELECT otp_number "
+                             . "FROM playpulse.email_otp "
+                             . "WHERE email = ? "
+                             . "ORDER BY date_created DESC "
+                             . "LIMIT 1;");
 
         // Bind & execute the query statement:
         $stmt->bind_param("s", $_SESSION["temp_email"]);

@@ -1,7 +1,16 @@
 .otpCell {
-    border: 1px solid black;
     padding: 1em;
     text-align: center;
+    background-color: #F1F1F1 !important;
+    border-radius: 1em;
+    border: none !important;
+}
+
+.otpCell:active, .otpCell:focus{
+    background-color: #E3E2E2 !important;
+    border: none !important;
+    text-decoration: none;
+    outline: none;
 }
 
 #refreshOTP {

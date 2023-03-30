@@ -71,7 +71,7 @@
     } else if($filesize === 0 && $_POST["isRemove"] !== "True") {
         $upload_path = $_POST["originalPic"];
     } else {
-        $upload_path = "";
+        $upload_path = "images/blank_profile.png";
     }
     
     if (empty($_POST["country"])) {
@@ -129,13 +129,13 @@
     } else {
         $country = sanitize_input($_POST["country"]);
     }
-    
+
     if(success){
         // Create database connection.
         $config = parse_ini_file('../../private/db-config.ini');
         $conn = new mysqli($config['servername'], $config['username'],
                 $config['password'], $config['dbname']);
-
+        
         // Check connection
         if ($conn->connect_error) {
             echo "Connection failed";
@@ -146,14 +146,17 @@
             // Bind & execute the query statement:
             $stmt->bind_param("ssssss", $fname, $lname, $email, $contact, $upload_path, $_SESSION['user_id']);
             $stmt->execute();
-
-            $stmt = $conn->prepare("INSERT INTO playpulse.address(country, state, city, postal_code, unit_no, street_name, building_name, member_id) "
+            if($country != ""){
+                $stmt = $conn->prepare("INSERT INTO playpulse.address(country, state, city, postal_code, unit_no, street_name, building_name, member_id) "
                     . "VALUES (?, ?, ?, ?, ?, ?, ?, ?) "
                     . "ON DUPLICATE KEY UPDATE country=?, state=?, city=?, postal_code=?, unit_no=?, street_name=?, building_name=?, member_id=? ;");
 
-            // Bind & execute the query statement:
-            $stmt->bind_param("ssssssssssssssss", $country, $state, $city, $postal, $unit, $street, $building, $_SESSION['user_id'], $country, $state, $city, $postal, $unit, $street, $building, $_SESSION['user_id']);
-            $stmt->execute();
+                // Bind & execute the query statement:
+                $stmt->bind_param("ssssssssssssssss", $country, $state, $city, $postal, $unit, $street, $building, $_SESSION['user_id'], $country, $state, $city, $postal, $unit, $street, $building, $_SESSION['user_id']);
+                $stmt->execute();
+            }
+
+            
 
             $stmt->close();
         }

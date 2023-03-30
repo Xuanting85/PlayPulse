@@ -36,8 +36,6 @@
                 $lname = $row["lname"];
                 $email = $row["email"];
                 $contact = $row["contact_no"];
-            } else {
-                echo "No rows fetched";
             }
 
             $stmt = $conn->prepare("SELECT * FROM playpulse.address WHERE member_id=?;");
@@ -56,7 +54,7 @@
                 $address .= strtoupper($row["postal_code"]);
 
             } else {
-                echo "No rows fetched";
+                $address = "--";
             }
 
 
