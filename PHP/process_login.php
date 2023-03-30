@@ -14,19 +14,19 @@
 
         // Validate email
         if (empty($_POST["email"])) {
-            $errorMsg .= "Email is required.<br>";
+            $errorMsg .= "<li>Email is required.<\li>";
             $success = false;
         } else {
             $email = sanitize_input($_POST["email"]);
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                $errorMsg .= "Invalid email format.<br>";
+                $errorMsg .= "<li>Invalid email format.<\li>";
                 $success = false;
             }
         }
 
         // Validate password
         if (empty($_POST["password"])) {
-            $errorMsg .= "Password is required.<br>";
+            $errorMsg .= "<li>Password is required.<\li>";
             $success = false;
         } else {
             $pwd = $_POST["password"];
@@ -45,18 +45,14 @@
                 
                 exit;
             } else {
-                // Login failed, display error message
-                echo "<h1>Oops!</h1>";
-                echo "<h3>The following input errors were detected:</h3>";
-                echo "<p>" . $errorMsg . "</p>";
-                echo "<a class='btn btn-warning' href='login.php' role='button'>Return to Login</a>";
+                $_SESSION["errorMsg"] = $errorMsg;
+                header("Location: ./login.php?error=1");
+                exit;
             }
         } else {
-            // Validation failed, display error message
-            echo "<h1>Oops!</h1>";
-            echo "<h3>The following input errors were detected:</h3>";
-            echo "<p>" . $errorMsg . "</p>";
-            echo "<a class='btn btn-warning' href='login.php' role='button'>Return to Login</a>";
+            $_SESSION["errorMsg"] = $errorMsg;
+            header("Location: ./login.php?error=1");
+            exit;
         }
 
         // Helper function to sanitize input
@@ -82,7 +78,7 @@
 
             // Check connection
             if ($conn->connect_error) {
-                $errorMsg = "Connection failed: " . $conn->connect_error;
+                $errorMsg = "<li>Connection failed: " . $conn->connect_error . "</li>";
                 $success = false;
             } else {
                 // Prepare the statement:
@@ -105,11 +101,11 @@
                     if (!password_verify($_POST["password"], $pwd_hashed)) {
                         // Don't be too specific with the error message - hackers don't
                         // need to know which one they got right or wrong. :)
-                        $errorMsg = "Email not found or password doesn't match...";
+                        $errorMsg = "<li>Email or password is incorrect</li>";
                         $success = false;
                     }
                 } else {
-                    $errorMsg = "Email not found or password doesn't match...";
+                    $errorMsg = "<li>Email or password is incorrect</li>";
                     $success = false;
                 }
                 $stmt->close();

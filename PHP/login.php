@@ -15,6 +15,18 @@
     <main class="container">
         <div class="row mx-3 justify-content-center">
             <form class="mt-3" id="loginForm" action="process_login.php" method="POST">
+                <?php
+                    $url = "http://" . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+                    $url_components = parse_url($url);
+                    parse_str($url_components['query'], $params);
+                    $error = $params["error"];
+
+                    if($error == "1"){
+                        echo "<section class=\"error justify-content-center mb-5 pt-1\"><ul>";
+                        echo $_SESSION["errorMsg"];
+                        echo "</ul></section>";
+                    }
+                ?>
                 <div class="form-group">
                     <label for="email">Email:</label>
                     <input class="form-control" type="email" id="email" name="email" placeholder="Enter your email"
