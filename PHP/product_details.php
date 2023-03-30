@@ -94,7 +94,7 @@ if ($conn->connect_error) {
 
                 <div class="modal-header">
                     <h4 class="modal-title">Review: <?php echo $name; ?></h4>
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
                 </div>
 
                 <!-- Modal body -->
@@ -119,7 +119,7 @@ if ($conn->connect_error) {
                             <label for="review">Write a review:</label>
                             <textarea class="form-control" id="review" name="review" rows="10" placeholder="Write your review (Max 1000 chars)" maxlength="1000" required></textarea>
                         </div>
-                        <span id="charLeft">1000 characters remaining</span>
+                        <span class="charLeft" id="charLeft">1000 characters remaining</span>
                         <div id="submitBtn" class="text-center mt-5">
                             <button class="btn btn-secondary rounded-lg" type="submit">Submit</button>
                         </div>
@@ -129,6 +129,7 @@ if ($conn->connect_error) {
             </div>
         </div>
     </div>
+
     <main class="container">
         <section class="row text-center mt-5">
             <div class="col-sm-4 px-0">
@@ -164,9 +165,11 @@ if ($conn->connect_error) {
 
 
                 <div class="headerButtons mt-5">
-                    <?php if ($_SESSION["loggedin"]) {
+                    <?php
+                    if ($_SESSION["loggedin"]) {
                         echo"<a href=\"processOrder.php?productId=" . $product_id . "\"><button type=\"button\" id=\"cartButton\" class=\"addBtn btn btn-secondary mt-auto\">Add To Cart</button></a>";
-                    } ?>
+                    }
+                    ?>
 
                     <button type="button" id="reviewBtn" class="addBtn btn btn-secondary mt-auto"><a href="#review_content">View Reviews</a></button>
                 </div>
@@ -304,9 +307,11 @@ if ($conn->connect_error) {
                             </div>
                         </div>
                     </div>
-            <?php if ($_SESSION["loggedin"]) {
-                echo "<button type=\"button\" class=\"btn btn-secondary mt-4\" data-toggle=\"modal\" data-target=\"#reviewModal\">Add Review</button>";
-            } ?>
+                    <?php
+                    if ($_SESSION["loggedin"]) {
+                        echo "<button type=\"button\" class=\"btn btn-secondary mt-4\" data-toggle=\"modal\" data-target=\"#reviewModal\">Add Review</button>";
+                    }
+                    ?>
                 </div>
             </section>
             <?php
@@ -330,6 +335,8 @@ if ($conn->connect_error) {
                 $result3 = $stmt3->get_result();
                 if ($result3->num_rows > 0) {
                     while ($row3 = $result3->fetch_assoc()) {
+                        $member_id = $row3["member_id"];
+                        $review_id = $row3["review_id"];
                         $review = $row3["review"];
                         $lname = $row3["lname"];
                         $pfp = $row3["profile_pic"];
@@ -345,13 +352,24 @@ if ($conn->connect_error) {
                         for ($i = 0; $i < $rating; $i++) {
                             echo "<i class=\"fa-solid fa-star\"></i>";
                         }
-
                         echo "<small class=\"ml-3\"><i>$comment_date</i></small>
                 </section>
                 <article class=\"row pt-3\">
                     <p> $review </p>
-                </article>
-            </section>";
+                </article>";
+                if ($_SESSION["user_id"] == $member_id) {
+                                echo" <div class =\"row mt-4\" >
+                                    <div class=\col-6\">
+                                    <button type=\"button\" class=\"btn btn-secondary mt-4\" data-toggle=\"modal\" data-target=\"#editReviewModal\"
+                data-review=\"$review\" data-rating=\"$rating\" data-reviewid=\"$review_id\">Edit Review
+                    </button>
+                    </div>
+                <div class =\"col-6\" >
+                <button type=\"button\" class=\"btn btn-secondary mt-4\" data-toggle=\"modal\" data-target=\"#deleteReviewModal\"
+                data-deletereviewid=\"$review_id\">Delete Review</button>
+                    </div>
+                    </div>
+                </section>"; }
                     }
                 } else {
                     echo "<section id=\"review_content\" class=\"mt-5\">";
@@ -364,5 +382,78 @@ if ($conn->connect_error) {
             $conn->close();
             ?>
     </main>
+
+    <div class="modal fade" id="editReviewModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h4 class="modal-title">Review: <?php echo $name; ?></h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
+                </div>
+
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <form class="mt-3" action="edit_review.php" method="POST">
+                        <div class="form-group">
+                            <input class="form-control" type="text" id="productId" name="productId" <?php echo "value=\"" . $product_id . "\"" ?> hidden>
+                            <input class="form-control" type="text" id="reviewID" name="reviewID" hidden>
+                        </div>
+                        <div class="rating">
+                            <input type="radio" id="5" name="rating" value="5" ratings="5">
+                            <label for="5">☆</label>
+                            <input type="radio" id="4" name="rating" value="4" ratings="4">
+                            <label for="4">☆</label>
+                            <input type="radio" id="3" name="rating" value="3" ratings="3">
+                            <label for="3">☆</label>
+                            <input type="radio" id="2" name="rating" value="2" ratings="2">
+                            <label for="2">☆</label>
+                            <input type="radio" id="1" name="rating" value="1" ratings="1">
+                            <label for="1">☆</label>
+                        </div>
+                        <div class="form-group">
+                            <label for="review">Write a review:</label>
+                            <textarea class="form-control" id="editReview" name="review" rows="10" 
+                                      maxlength="1000" required></textarea>
+                        </div>
+                        <span class="charLeft" id="charLeft">1000 characters remaining</span>
+                        <div id="submitBtn" class="text-center mt-5">
+                            <button class="btn btn-secondary rounded-lg" type="submit">Submit</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deleteReviewModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h4 class="modal-title">Review: <?php echo $name; ?></h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
+                </div>
+
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this comment?</p>
+                </div>
+                <div class="modal-footer">
+                    <form class="mt-3" action="delete_review.php" method="POST">
+                        <div class="form-group">
+                            <input class="form-control" type="text" id="productId" name="productId" <?php echo "value=\"" . $product_id . "\"" ?> hidden>
+                            <input class="form-control" type="text" id="deleteReviewID" name="deleteReviewID" hidden>
+                        </div>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
+                    <button type="submit" class="btn btn-primary">Yes</button>
+                    </form>
+                </div>    
+            </div>
+
+        </div>
+    </div>
+
 <?php include "footer.inc.php"; ?>
 </body>
