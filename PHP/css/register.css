@@ -10,6 +10,15 @@ header > h2 {
     margin-top: 0.5em;
 }
 
+.error {
+    background-color: #F7B398;
+    border: 2px solid red;
+}
+
+.error > ul > li {
+    color: #BB3500;
+}
+
 form {
     width: 30em;
 }

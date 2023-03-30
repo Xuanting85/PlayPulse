@@ -26,7 +26,7 @@
 
         // Validate last name
         if (empty($_POST["lname"])) {
-            $errorMsg .= "Last name is required.<br>";
+            $errorMsg .= "<li>Last name is required.</li>";
             $success = false;
         } else {
             $lname = sanitize_input($_POST["lname"]);
@@ -34,19 +34,44 @@
 
         // Validate email
         if (empty($_POST["email"])) {
-            $errorMsg .= "Email is required.<br>";
+            $errorMsg .= "<li>Email is required.</li>";
             $success = false;
         } else {
             $email = sanitize_input($_POST["email"]);
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                $errorMsg .= "Invalid email format.<br>";
+                $errorMsg .= "<li>Invalid email format.</li>";
                 $success = false;
             }
+            
+            // Create database connection.
+            $config = parse_ini_file('../../private/db-config.ini');
+            $conn = new mysqli($config['servername'], $config['username'],
+                    $config['password'], $config['dbname']);
+
+            // Check connection
+            if ($conn->connect_error) {
+                $errorMsg = "Connection failed: " . $conn->connect_error;
+                $success = false;
+            } else {
+                // Prepare the statement:
+                $stmt = $conn->prepare("SELECT * FROM playpulse_members WHERE email=?");
+
+                // Bind & execute the query statement:
+                $stmt->bind_param("s", $email);
+                $stmt->execute();
+                $result = $stmt->get_result();
+                if ($result->num_rows > 0) {
+                    $errorMsg .= "<li>Email must be unique</li>";
+                    $success = false;
+                }
+                $stmt->close();
+            }
+            $conn->close();
         }
 
         // Validate contact
         if (empty($_POST["contact"])) {
-            $errorMsg .= "Contact is required.<br>";
+            $errorMsg .= "<li>Contact is required.</li>";
             $success = false;
         } else {
             $contact = $_POST["contact"];
@@ -55,7 +80,7 @@
 
         // Validate password
         if (empty($_POST["password"])) {
-            $errorMsg .= "Password is required.<br>";
+            $errorMsg .= "<li>Password is required.</li>";
             $success = false;
         } else {
             $pwd = $_POST["password"];
@@ -63,12 +88,12 @@
 
         // Validate confirm password
         if (empty($_POST["password_cnfm"])) {
-            $errorMsg .= "Confirm password is required.<br>";
+            $errorMsg .= "<li>Password Confirmation is required.</li>";
             $success = false;
         } else {
             $pwd_confirm = $_POST["password_cnfm"];
             if ($pwd != $pwd_confirm) {
-                $errorMsg .= "Passwords do not match.<br>";
+                $errorMsg .= "<li>Passwords do not match.</li>";
                 $success = false;
             } else {
                 // assign hashed password to $pwd_hashed
@@ -91,15 +116,15 @@
                         $upload_path = 'images/user_profiles/'.$new_img_name;
                         move_uploaded_file($tmp_name, $upload_path);
                     } else {
-                        $errorMsg .= "Please upload a valid file format (jpg, jpeg, png)<br>";
+                        $errorMsg .= "<li>Please upload a valid file format (jpg, jpeg, png)</li>";
                         $success = false;
                     }
                 } else {
-                    $errorMsg .= "File size must be less than 1MB.<br>";
+                    $errorMsg .= "<li>File size must be less than 1MB.</li>";
                     $success = false;
                 }
             } else {
-                $errorMsg .= "An error occurred while uploading the file.<br>";
+                $errorMsg .= "<li>An error occurred while uploading the file.<//li>";
                 $success = false;
             }
         }
@@ -155,11 +180,9 @@
         </div>';
 
         } else {
-            echo "<h1>Oops!</h1>";
-            echo "<h3>The following input errors were detected:</h3>";
-            echo "<p>" . $errorMsg . "</p>";
-            // Registration unsuccessful, redirect to register page
-            echo "<a class='btn btn-danger' href='register.php' role='button'>Return to Sign Up</a>";
+            $_SESSION["errorMsg"] = $errorMsg;
+            header("Location: ./register.php?error=1");
+            exit;
         }
 
         // Helper function to sanitize input
