@@ -31,7 +31,7 @@
     $conn->close();
     
     if($success){
-        header("Location: ./cart.php");
+        header("Location: ./cart.php?success=1");
         exit;
     } else {
         echo $errorMsg;

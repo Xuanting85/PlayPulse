@@ -5,6 +5,14 @@ $(document).ready(function(){
     var gst = 0;
     var total = 0;
     
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const successMsg = urlParams.get("success");
+    
+    if(successMsg === 1 || successMsg === "1"){
+        $("#successModal").modal();
+    }
+    
     function setPrice(isAdd, element){
         curr_qty = parseInt(element.prev().val());
         price = element.closest(".qty").siblings(".itemHeader").children(".itemPrice").html();
@@ -64,10 +72,6 @@ $(document).ready(function(){
         getSubtotal();
         getGST();
         getTotal();
-    });
-
-    $(".removeBtn").click(function(){
-        $(this).parent().parent().remove();
     });
 
     $(".shippingInput").click(function(){
