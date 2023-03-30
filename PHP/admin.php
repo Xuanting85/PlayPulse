@@ -18,9 +18,9 @@
                 </header>
                 <div class="wrapper">
                     <button type="button" class="btn btn-outline-primary" data-toggle="modal" data-target="#modalCreateForm">+ Add Product</button>
-                    <form class="form-inline my-2 my-lg-0">
-                        <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
-                        <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">Search</button>
+                    <form class="form-inline my-5 my-lg-0">
+                        <input class="form-control my-3" type="text" name="" id="find" placeholder="Search products here" 
+                               onkeyup="search()" style="width: 250px;">
                     </form>
                 </div>
 
@@ -216,80 +216,128 @@
                     echo "<script>alert('" . $_SESSION['success_msg'] . "')</script>";
                     unset($_SESSION['success_msg']);
                 }
-                ?>
-                <div>
-                    <table class="table table-hover" id='pdTable'>
-                        <thead>
-                            <tr>
-                                <th>Id</th>
-                                <th>Name</th>
-                                <th>Developer</th>
-                                <th>Price (SGD)</th>
-                                <th>Video (URL)</th>
-                                <th>Description</th>
-                                <th>Summary</th>
-                                <th>Image</th>
-                                <th>Creation Date</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
 
-                        <!-- DISPLAY ROW DATA AFTER PRODUCT CREATION -->
-                        <?php
-                        // Initialize variables
-                        $errorMsg = "";
-                        $success = true;
+                //DISPLAY ROW DATA AFTER PRODUCT CREATION
+                // Initialize variables
+                $errorMsg = "";
+                $success = true;
+                $page = isset($_GET['page']) ? $_GET['page'] : 1;
+                $rowsPerPage = 2;
 
-                        // Create database connection
-                        $config = parse_ini_file('../../private/db-config.ini');
-                        $conn = new mysqli($config['servername'], $config['username'], $config['password'], $config['dbname']);
+                // Create database connection
+                $config = parse_ini_file('../../private/db-config.ini');
+                $conn = new mysqli($config['servername'], $config['username'],
+                        $config['password'], $config['dbname']);
 
-                        // Check connection
-                        if ($conn->connect_error) {
-                            $errorMsg = "Connection failed: " . $conn->connect_error;
-                            $success = false;
+                // Check connection
+                if ($conn->connect_error) {
+                    $errorMsg = "Connection failed: " . $conn->connect_error;
+                    $success = false;
+                } else {
+                    // Calculate limit and offset
+                    $limit = $rowsPerPage;
+                    $offset = ($page - 1) * $rowsPerPage;
+
+                    // Prepare the statement
+                    $stmt = $conn->prepare("SELECT COUNT(*) FROM playpulse.products");
+                    $stmt->execute();
+                    $stmt->bind_result($totalRows);
+                    $stmt->fetch();
+                    $stmt->close();
+
+                    $totalPages = ceil($totalRows / $rowsPerPage);
+
+                    $stmt = $conn->prepare("SELECT * FROM playpulse.products LIMIT ?, ?");
+                    $stmt->bind_param('ii', $offset, $limit);
+
+                    // Execute the query
+                    if (!$stmt->execute()) {
+                        $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
+                        $success = false;
+                    } else {
+                        // Bind the result variables
+                        $stmt->bind_result($pid, $pname, $pdeveloper, $price, $video_url, $pdescription, $psummary, $pimage, $creation_dt);
+
+                        // Display the rows
+                        echo '<div>';
+                        echo '<table class="table table-hover" id="pdTable">';
+                        echo '<thead>';
+                        echo '<tr>';
+                        echo '<th>Id</th>';
+                        echo '<th>Name</th>';
+                        echo '<th>Developer</th>';
+                        echo '<th>Price (SGD)</th>';
+                        echo '<th>Video (URL)</th>';
+                        echo '<th>Description</th>';
+                        echo '<th>Summary</th>';
+                        echo '<th>Image</th>';
+                        echo '<th>Creation Date</th>';
+                        echo '<th>Action</th>';
+                        echo '</tr>';
+                        echo '</thead>';
+                        echo '<tbody>';
+
+                        while ($stmt->fetch()) {
+                            echo '<tr>';
+                            echo '<td>' . $pid . '</td>';
+                            echo '<td>' . $pname . '</td>';
+                            echo '<td>' . $pdeveloper . '</td>';
+                            echo '<td>' . $price . '</td>';
+                            echo '<td>' . $video_url . '</td>';
+                            echo '<td>' . $pdescription . '</td>';
+                            echo '<td>' . $psummary . '</td>';
+                            echo "<td><img src='" . $pimage . "' alt='" . $pname . "' height='100' width='100'></td>";
+                            echo '<td>' . $creation_dt . '</td>';
+                            echo "<td><button class='btn btn-primary btn-sm editBtn' data-id='{$row['id']}' data-toggle='modal' data-target='#modalEditForm'>Edit</button>"
+                            . "<button class='btn btn-danger btn-sm delBtn' data-id='{$row['id']}' data-toggle='modal' data-target='#modalDeleteForm'>Delete</button></td>";
+                            echo '</tr>';
+                        }
+                        echo '</tbody>';
+                        echo '</table>';
+                    }
+                    $stmt->close();
+                }
+                if (!$success) {
+                    echo "<h1>Error retrieving products</h1>";
+                    echo "<p>" . $errorMsg . "</p>";
+                }
+                $conn->close();
+
+                if ($totalPages > 1) {
+                    echo '<nav aria-label="Page navigation">';
+                    echo '<ul class="pagination">';
+
+                    if ($page > 1) {
+                        echo '<li class="page-item"><a class="page-link" href="?page=1">&laquo;</a></li>';
+                        $prevPage = $page - 1;
+                        echo '<li class="page-item"><a class="page-link" href="?page=' . $prevPage . '">&lt;</a></li>';
+                    }
+
+                    $startPage = max(1, $page - 5);
+                    $endPage = min($totalPages, $page + 5);
+
+                    for ($i = $startPage; $i <= $endPage; $i++) {
+                        if ($i == $page) {
+                            echo '<li class="page-item active"><a class="page-link" href="#">' . $i . '</a></li>';
                         } else {
-                            // Prepare the statement
-                            $stmt = $conn->prepare("SELECT * FROM playpulse.products");
+                            echo '<li class="page-item"><a class="page-link" href="?page=' . $i . '">' . $i . '</a></li>';
+                        }
+                    }
 
-                            // Execute the query
-                            if (!$stmt->execute()) {
-                                $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
-                                $success = false;
-                            } else {
-                                // Bind the result variables
-                                $stmt->bind_result($pid, $pname, $pdeveloper, $price, $video_url, $pdescription, $psummary, $pimage, $creation_dt);
-                                while ($stmt->fetch()) {
-                                    echo '<tbody>';
-                                    echo '<tr>';
-                                    echo '<td>' . $pid . '</td>';
-                                    echo '<td>' . $pname . '</td>';
-                                    echo '<td>' . $pdeveloper . '</td>';
-                                    echo '<td>' . $price . '</td>';
-                                    echo '<td>' . $video_url . '</td>';
-                                    echo '<td>' . $pdescription . '</td>';
-                                    echo '<td>' . $psummary . '</td>';
-                                    echo "<td><img src='" . $pimage . "' alt='" . $pname . "' height='100' width='100'></td>";
-                                    echo '<td>' . $creation_dt . '</td>';
-                                    echo "<td><button class='btn btn-primary btn-sm editBtn' data-id='{$row['id']}' data-toggle='modal' data-target='#modalEditForm'>Edit</button>"
-                                    . "<button class='btn btn-danger btn-sm delBtn' data-id='{$row['id']}' data-toggle='modal' data-target='#modalDeleteForm'>Delete</button></td>";
-                                    echo '</tr>';
-                                }
-                                echo '</tbody>';
-                                echo '</table>';
-                            }
-                            $stmt->close();
-                        }
-                        if (!$success) {
-                            echo "<h1>Error retrieving products</h1>";
-                            echo "<p>" . $errorMsg . "</p>";
-                        }
-                        $conn->close();
-                        ?>
-                </div>
-            </section>
+                    if ($page < $totalPages) {
+                        $nextPage = $page + 1;
+                        echo '<li class="page-item"><a class="page-link" href="?page=' . $nextPage . '">&gt;</a></li>';
+                        echo '<li class="page-item"><a class="page-link" href="?page=' . $totalPages . '">&raquo;</a></li>';
+                    }
+
+                    echo '</ul>';
+                    echo '</nav>';
+                }
+                ?>
         </div>
-    </main>
+    </section>
+</div>
+</main>
 
-    <?php include "footer.inc.php"; ?>
+<?php include "footer.inc.php"; ?>
 </body>
