@@ -39,55 +39,55 @@
                                 <div class="modal-body mx-3">
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="pname">Name:</label>
+                                            <label for="pname">Product Name:</label>
                                             <input class="form-control" type="text" id="pname" name="pname" 
                                                    placeholder="Enter Product Name" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="pdeveloper">Developer:</label>
+                                            <label for="pdeveloper">Product Developer:</label>
                                             <input class="form-control" type="text" id="pdeveloper" name="pdeveloper" 
                                                    placeholder="Enter Developer Details" maxlength="45" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="price">Price:</label>
+                                            <label for="price">Product Price (SGD):</label>
                                             <input class="form-control" type="text" pattern="^\$?\d+(\.\d{1,2})?$" id="price" name="price" 
-                                                   placeholder="e.g., $19.00" required>
+                                                   placeholder="e.g., 19.00" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="video_url">Video:</label>
+                                            <label for="video_url">Product Video (URL):</label>
                                             <input class="form-control" type="url" id="video_url" name="video_url" 
                                                    placeholder="Enter Video URL" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="pdescription">Description:</label>
+                                            <label for="pdescription">Product Description:</label>
                                             <textarea class="form-control" type="text" id="pdescription" name="pdescription" 
                                                       placeholder="Enter Product Description" required></textarea>  
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="psummary">Summary:</label>
+                                            <label for="psummary">Product Summary:</label>
                                             <textarea class="form-control" type="text" id="psummary" name="psummary" 
                                                       placeholder="Enter Product Summary" required></textarea>  
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="pimage">Image:</label>
+                                            <label for="pimage">Product Image:</label>
                                             <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="pimage" name="pimage" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="creation_dt">Creation Date:</label>
+                                            <label for="creation_dt">Product Creation Date:</label>
                                             <input class="form-control" type="datetime-local" id="creation_dt" name="creation_dt" required>
                                             <input type="hidden" name="creation_dt_now" value="<?php echo date('Y-m-d H:i:s'); ?>">
                                         </div>
@@ -114,59 +114,59 @@
                                 </button>
                             </div>
 
-                            <form action="update_product.php" method="post" enctype="multipart/form-data"
-                                  >                                <div class="modal-body mx-3">
+                            <form action="update_product.php" method="post" enctype="multipart/form-data">
+                                <div class="modal-body mx-3">
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="updateId">ID:</label>
+                                            <label for="updateId">Product ID:</label>
                                             <input class="form-control" type="text hidden" id="updateId" name="updateId" readonly>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="updateName">Name:</label>
+                                            <label for="updateName">Product Name:</label>
                                             <input class="form-control" type="text" id="updateName" name="updateName" maxlength="45" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="updateDev">Developer:</label>
+                                            <label for="updateDev">Product Developer:</label>
                                             <input class="form-control" type="text" id="updateDev" name="updateDev" maxlength="45" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="updatePrice">Price:</label>
+                                            <label for="updatePrice">Product Price (SGD):</label>
                                             <input class="form-control" type="text" pattern="^\$?\d+(\.\d{1,2})?$" id="updatePrice" name="updatePrice" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="updateVid">Video:</label>
+                                            <label for="updateVid">Product Video (URL):</label>
                                             <input class="form-control" type="url" id="updateVid" name="updateVid" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="updateDesc">Description:</label>
+                                            <label for="updateDesc">Product Description:</label>
                                             <textarea class="form-control" type="text" id="updateDesc" name="updateDesc" required></textarea>  
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="updateSumm">Summary:</label>
+                                            <label for="updateSumm">Product Summary:</label>
                                             <textarea class="form-control" type="text" id="updateSumm" name="updateSumm" required></textarea>  
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="updateImg">Image:</label>
+                                            <label for="updateImg">Product Image:</label>
                                             <input class="form-control-file" type="file" accept="image/png, image/jpeg" id="updateImg" name="updateImg" required>
                                         </div>
                                     </div>
                                     <div class="md-form">
                                         <div class="form-group">
-                                            <label for="updateDt">Creation Date:</label>
+                                            <label for="updateDt">Product Creation Date:</label>
                                             <input class="form-control" type="datetime-local" id="updateDt" name="updateDt" required>
                                             <input type="hidden" name="creation_dt_now" value="<?php echo date('Y-m-d H:i:s'); ?>">
                                         </div>
@@ -195,7 +195,7 @@
 
                             <form action="delete_product.php" method="post">
                                 <input type="hidden" name="deleteId" id="deleteId">
-                                <div class="modal-body mx-3">
+                                <div class="modal-body mx-3">                                   
                                     Are you sure you want to delete this product?
                                 </div>
                                 <div class="modal-footer">
@@ -224,7 +224,7 @@
                                 <th>Id</th>
                                 <th>Name</th>
                                 <th>Developer</th>
-                                <th>Price</th>
+                                <th>Price (SGD)</th>
                                 <th>Video (URL)</th>
                                 <th>Description</th>
                                 <th>Summary</th>

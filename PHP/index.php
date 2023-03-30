@@ -61,7 +61,7 @@
                             echo "<small class=\"itemBrand\">".$row["developer"]."</small>";
                             echo "<h6 class=\"itemName\">".$row["name"]."</h6>";
                             echo "<small class=\"itemRating\"><i class=\"fa fa-star\"></i> 4.5</small>";
-                            echo "<p class=\"itemPrice\"><i>USD $".$row["price"]."</i></p>";
+                            echo "<p class=\"itemPrice\"><i>SGD ".$row["price"]."</i></p>";
                             echo "<a href=\"product_details.php?productId=".$row["product_id"]."\"><button type=\"button\" class=\"showDetailsBtn btn btn-info mt-auto w-100\">View Product</button></a>";
                             if (isset($_SESSION["loggedin"])) {
                                 if ($_SESSION["loggedin"]) {

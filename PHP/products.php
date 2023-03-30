@@ -39,13 +39,14 @@
                     <label for="brand">Brand/Developer</label>
                     <select class="form-control" id="brand">
                         <option value="">All</option>
-                        <option value="343 industries">343 Industries</option>
-                        <option value="activision">Activision</option>
-                        <option value="blizzard ent.">Blizzard Ent</option>
-                        <option value="hidden path ent.">Hidden Path Ent</option>
-                        <option value="mojang studios">Mojang Studios</option>
-                        <option value="riot games">Riot Games</option>
-                        <option value="ubisoft">Ubisoft</option>
+                        <option value="cosmic creations">Cosmic Creations</option>
+                        <option value="darkmoon studios">Darkmoon Studios</option>
+                        <option value="hypernova games">Hypernova Games</option>
+                        <option value="mystic realms interactive">Mystic Realms Interactive</option>
+                        <option value="nova odyssey studios">Nova Odyssey Studios</option>
+                        <option value="quantum flux ent">Quantum Flux Entertainment</option>
+                        <option value="quantum realms">Quantum Realms</option>
+                        <option value="radiant realms">Radiant Realms</option>
                     </select>
                 </div>
                 <div class="form-group col-sm-2">
@@ -100,7 +101,7 @@
                             echo "<small class=\"itemBrand\">".$row["developer"]."</small>";
                             echo "<h6 class=\"itemName\">".$row["name"]."</h6>";
                             echo "<small class=\"itemRating\"><i class=\"fa fa-star\"></i> 4.5</small>";
-                            echo "<p class=\"itemPrice\"><i>USD $".$row["price"]."</i></p>";
+                            echo "<p class=\"itemPrice\"><i>SGD ".$row["price"]."</i></p>";
                             echo "<a href=\"product_details.php?productId=".$row["product_id"]."\"><button type=\"button\" class=\"showDetailsBtn btn btn-info mt-auto w-100\">View Product</button></a>";
                             if (isset($_SESSION["loggedin"])) {
                                 if ($_SESSION["loggedin"]) {
@@ -122,18 +123,7 @@
     <!-- pagination -->
     <nav aria-label="Page navigation">
         <ul class="pagination justify-content-center">
-            <li class="page-item">
-                <a class="page-link" href="#" tabindex="-1" aria-label="Previous">
-                    <span aria-hidden="true">&laquo;</span>
-                    <span class="sr-only">Previous</span>
-                </a>
-            </li>
-            <li class="page-item">
-                <a class="page-link" href="#" aria-label="Next">
-                    <span aria-hidden="true">&raquo;</span>
-                    <span class="sr-only">Next</span>
-                </a>
-            </li>
+            <li class="page-item"></li>
         </ul>
     </nav>
 
