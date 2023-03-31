@@ -31,13 +31,13 @@
             saveMemberToDB();
 
             // Registration successful, redirect to product_details page
-            header("Location: ./product_details.php?productId=" . $_POST["productId"] . '#reviews');
+            header("Location: ./product_details.php?productId=" . $_POST["productid"] . '#reviews');
             exit();
         } else {
             echo "<h1>Oops!</h1>";
             echo "<h3>The following input errors were detected:</h3>";
             echo "<p>" . $errorMsg . "</p>";
-            echo "<a class='btn btn-danger' href='./product_details.php?productId=" . $_POST["productId"] . "#reviews' role='button'>Return to Review page</a>";
+            echo "<a class='btn btn-danger' href='./product_details.php?productId=" . $_POST["productid"] . "#reviews' role='button'>Return to Review page</a>";
       
         }
 
