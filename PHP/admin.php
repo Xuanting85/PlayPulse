@@ -230,7 +230,7 @@
                 $errorMsg = "";
                 $success = true;
                 $page = isset($_GET['page']) ? $_GET['page'] : 1;
-                $rowsPerPage = 2;
+                $rowsPerPage = 4;
 
                 // Create database connection
                 $config = parse_ini_file('../../private/db-config.ini');

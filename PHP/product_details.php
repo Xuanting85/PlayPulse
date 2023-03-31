@@ -43,7 +43,7 @@
                 $total_rating = $row2["total_rating"];
                 $rating = $row2["rating"];
                 $num_of_ratings = $row2["count_reviews"];
-                $avg_rating = $row2["avg_rating"];
+                $avg_rating = number_format($row2["avg_rating"], 2); // Round the average rating value to 2 decimal places
                 $rating_rounded = round($avg_rating * 2) / 2; // Round the rating value to the nearest half
                 $solid_stars = floor($rating_rounded); // Get the integer part of the rounded rating value
                 $has_half_star = ($rating_rounded - $solid_stars) >= 0.5; // Determine if the rounded rating value has a half star
