@@ -4,6 +4,7 @@
         <?php include "head.inc.php"; ?>
         <link rel="stylesheet" href="css/main.css">
         <script defer src="js/products.js"></script>
+        <script defer src="js/totop.js"></script>
         <title>PlayPulse - Home</title>
     </head>
 
@@ -134,6 +135,13 @@
                     </div>
                 </div>
             </div>
+            <button
+                type="button"
+                class="btn btn-danger btn-floating btn-lg"
+                id="btn-back-to-top"
+                >
+                <i class="fas fa-arrow-up"></i>
+            </button>
         </main>
 
         <?php include "footer.inc.php"; ?>
