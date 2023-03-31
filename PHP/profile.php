@@ -77,7 +77,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-light rounded-lg" data-dismiss="modal">Cancel</button>
-                    <a href="removeUser.php"><button type="button" class="btn btn-danger rounded-lg">Confirm</button></a>
+                    <a href="removeUser.php" class="button">Confirm</a>
                 </div>
             </div>
         </div>
@@ -157,15 +157,15 @@
                         <button type="button" class="btn btn-clear rounded-pill" id="editBtn"><i class="material-icons">edit</i></button>
                     </div>
                     <div class="form-group editInput" id="usernameInputDiv">
-                        <label for="username" class= col-form-label"><b>Name</b></label>
+                        <label for="username" class= "col-form-label"><b>Name</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext editableInput\" name=\"username\" id=\"username\" value=\"" . $fname . " " . $lname . "\">" ?>
                     </div>        
                     <div class="form-group editInput hiddenInput" id="firstNameInputDiv">
-                        <label for="fname" class= col-form-label"><b>First Name</b></label>
+                        <label for="fname" class= "col-form-label"><b>First Name</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext editableInput\" name=\"fname\" id=\"fname\" value=\"" . $fname . "\">" ?>
                     </div>        
                     <div class="form-group editInput hiddenInput" id="lastNameInputDiv">
-                        <label for="lname" class= col-form-label"><b>Last Name</b></label>
+                        <label for="lname" class= "col-form-label"><b>Last Name</b></label>
                         <?php echo "<input type=\"text\" readonly class=\"form-control-plaintext editableInput\" name=\"lname\" id=\"lname\" value=\"" . $lname . "\" required>" ?>
                     </div>
                     <div class="form-group editInput" id="emailInputDiv">

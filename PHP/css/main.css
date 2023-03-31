@@ -77,6 +77,24 @@ a, a:hover {
 }
 
 .hidden-text > p {
-    
+
     transition: 0.5s;
+}
+
+a.button {  
+    text-align: center;
+    text-decoration: none;
+    background-color: #6c757d;  
+    color: white;
+    border-radius:.3rem!important; 
+    border: none;
+    display:inline-block;
+    font-weight:400;
+    padding:.375rem .75rem;
+    font-size:1rem;
+    line-height:1.5;
+}
+
+a.button:hover {  
+    cursor: pointer;
 }
