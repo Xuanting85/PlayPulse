@@ -126,16 +126,20 @@ function saveProductToDB() {
         $success = false;
     } else {
         // Prepare the statement:
-        $stmt = $conn->prepare("INSERT INTO playpulse.products(name, developer, price, video_url, description, summary, image, creation_dt) "
-                . "VALUES(?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt = $conn->prepare("INSERT INTO playpulse.products(name, developer, price, video_url, description, summary, image, creation_dt) VALUES(?, ?, ?, ?, ?, ?, ?, ?)");
 
         // Bind & execute the query statement
-        $stmt->bind_param("ssssssss", $pname, $pdeveloper, $price, $video_url, $pdescription, $psummary, $upload_path, $creation_dt);
+        $stmt->bind_param("ssdsssss", $pname, $pdeveloper, $price, $video_url, $pdescription, $psummary, $upload_path, $creation_dt);
         if (!$stmt->execute()) {
             $errorMsg = "Execute failed: (" . $stmt->errno . ") " . $stmt->error;
             $success = false;
         }
         $stmt->close();
+
+        session_start();
+        $_SESSION['success_msg'] = "Product $pname successfully added";
+        header("Location: admin.php");
+        exit();
     }
 }
 
