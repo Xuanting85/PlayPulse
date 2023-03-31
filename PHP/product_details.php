@@ -174,7 +174,7 @@
                         }
                         ?>
 
-                        <a href="#review_content">View Reviews</a><button type="button" id="reviewBtn" class="addBtn btn btn-secondary mt-auto"></button>
+                        <button type="button" id="reviewBtn" class="addBtn btn btn-secondary mt-auto"><a href="#review_content">View Reviews</a></button>
                     </div>
                 </div>
             </div>
