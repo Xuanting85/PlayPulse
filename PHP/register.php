@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="en">
 <head>
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/register.css">
@@ -9,7 +11,7 @@
     <?php include "nav.inc.php" ?>
 
     <header class="mt-4">
-        <img src="images/logo.png">
+        <img src="images/logo.png" alt="Playpulse Logo">
         <h2><b>Sign-up</b></h2>
         <p>Signup for your free account below!</p>
         <p>Already have an account? <a href="login.php">Go to Login page</a></p>
@@ -77,3 +79,4 @@
 
     <?php include "footer.inc.php"; ?>
 </body>
+</html>

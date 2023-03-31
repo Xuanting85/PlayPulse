@@ -33,11 +33,11 @@
 <nav class="navbar sticky-top navbar-expand-sm navbar-light">
     <div class="container-fluid">
         <a class="navbar-brand" href="index.php">
-            <img class="logo" src="images/logo.png" />
+            <img class="logo" src="images/logo.png" alt="Playpulse Logo">
         </a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
             aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="collapseBtn" role="button"><i class="fa fa-bars" aria-hidden="true"></i></span>
+            <span class="collapseBtn"><i class="fa fa-bars" aria-hidden="true"></i></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav mr-auto">

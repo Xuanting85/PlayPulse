@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account Verfication</title>
@@ -100,12 +99,12 @@
             <div class="row justify-content-center">
                 <div class="col-sm">
                     <form action="verifyOTP.php" method="POST">
-                        <input type="number" name="digit1" maxlength="1" min="0" max="9" class="otpCell rounded mx-1 w-5 h-10">
-                        <input type="number" name="digit2" maxlength="1" min="0" max="9" class="otpCell rounded mx-1 w-5 h-10">
-                        <input type="number" name="digit3" maxlength="1" min="0" max="9" class="otpCell rounded mx-1 w-5 h-10">
-                        <input type="number" name="digit4" maxlength="1" min="0" max="9" class="otpCell rounded mx-1 w-5 h-10">
-                        <input type="number" name="digit5" maxlength="1" min="0" max="9" class="otpCell rounded mx-1 w-5 h-10">
-                        <input type="number" name="digit6" maxlength="1" min="0" max="9" class="otpCell rounded mx-1 w-5 h-10">
+                        <input type="number" name="digit1" min="0" max="9" class="otpCell rounded mx-1 w-5 h-10">
+                        <input type="number" name="digit2" min="0" max="9" class="otpCell rounded mx-1 w-5 h-10">
+                        <input type="number" name="digit3" min="0" max="9" class="otpCell rounded mx-1 w-5 h-10">
+                        <input type="number" name="digit4" min="0" max="9" class="otpCell rounded mx-1 w-5 h-10">
+                        <input type="number" name="digit5" min="0" max="9" class="otpCell rounded mx-1 w-5 h-10">
+                        <input type="number" name="digit6" min="0" max="9" class="otpCell rounded mx-1 w-5 h-10">
                         
                         <div id="submitBtn">
                             <button class="btn btn-secondary rounded-lg mt-5" type="submit" name="submit">Verify</button>

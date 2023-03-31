@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="en">
 <head>
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/cart.css">
@@ -52,7 +54,7 @@
                             while ($row = $result->fetch_assoc()){
                                 echo "<article class=\"cartItem mt-4\">";
                                 echo "<div class=\"row\">";
-                                echo "<div class=\"col-sm-2 p-0\"><figure><img class=\"cartImg\" src=\"".$row["image"]."\"></figure></div>";
+                                echo "<div class=\"col-sm-2 p-0\"><figure><img class=\"cartImg\" src=\"".$row["image"]."\" alt=\"CartImg\"></figure></div>";
                                 echo "<div class=\"col-sm-10 px-4\">";
                                 echo "<div class=\"d-flex itemHeader\">";
                                 echo "<h5 class=\"itemName\">".$row["name"]."</h5><h5 class=\"itemPrice\">$".$row["price"]."</h5></div>";
@@ -121,25 +123,25 @@
                     <div class="form-check mt-2">
                         <input class="form-check-input paymentInput" type="radio" name="paypal" id="paypal" value="paypal" checked>
                         <label class="form-check-label" for="paypal">
-                            <img class="paymentImg" src="images/paypal.png">
+                            <img class="paymentImg" src="images/paypal.png" alt="Paypal">
                         </label>
                     </div>
                     <div class="form-check mt-2">
                         <input class="form-check-input paymentInput" type="radio" name="amex" id="amex" value="amex">
                         <label class="form-check-label" for="amex">
-                            <img class="paymentImg" src="images/amex.png">
+                            <img class="paymentImg" src="images/amex.png" alt="American Express">
                         </label>
                     </div>
                     <div class="form-check mt-2">
                         <input class="form-check-input paymentInput" type="radio" name="mcard" id="mcard" value="mcard">
                         <label class="form-check-label" for="mcard">
-                            <img class="paymentImg" src="images/mcard.png">
+                            <img class="paymentImg" src="images/mcard.png" alt="Mastercard">
                         </label>
                     </div>
                     <div class="form-check mt-2">
                         <input class="form-check-input paymentInput" type="radio" name="visa" id="visa" value="visa">
                         <label class="form-check-label" for="visa">
-                            <img class="paymentImg" src="images/visa.png">
+                            <img class="paymentImg" src="images/visa.png" alt="Visa">
                         </label>
                     </div>
                 </section>
@@ -150,3 +152,4 @@
 
     <?php include "footer.inc.php"; ?>
 </body>
+</html>

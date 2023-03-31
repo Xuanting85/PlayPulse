@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="en">
 <head>
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/confirm_register.css">
@@ -8,7 +10,7 @@
     <?php include "nav.inc.php" ?>
 
     <header class="mt-4">
-        <img src="images/logo.png">
+        <img src="images/logo.png" alt="Playpulse Logo">
         <h2><b>Registration successful!</b></h2>
         <p>Thank you for signing up!</p>
         <a class='btn btn-success' href='login.php' role='button'>Redirect to Login</a>
@@ -16,3 +18,4 @@
 
     <?php include "footer.inc.php"; ?>
 </body>
+</html>

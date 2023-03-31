@@ -1,13 +1,16 @@
+<!doctype html>
+<html lang="en">
 <head>
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/register.css">
+    <title>Confirm your Details</title>
 </head>
 
 <body>
     <?php include "nav.inc.php" ?>
 
     <header class="mt-4">
-        <img src="images/logo.png">
+        <img src="images/logo.png" alt="Playpulse Logo">
         <h2><b>Confirmation</b></h2>
         <p>Confirm your particulars below</p>
     </header>
@@ -230,3 +233,4 @@
 
     <?php include "footer.inc.php"; ?>
 </body>
+</html>
