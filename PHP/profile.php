@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="en">
 <head>
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/profile.css">
@@ -316,3 +318,4 @@
 
     <?php include "footer.inc.php"; ?>
 </body>
+</html>

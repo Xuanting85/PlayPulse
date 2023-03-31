@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="en">
 <head>
     <?php include "head.inc.php"; ?>
     <link rel="stylesheet" href="css/main.css">
@@ -54,7 +56,7 @@
                             echo "<div class='card col mr-4 ml-4 pt-3' data-price='".$row["price"]."' data-rating='4.5'>";
                             echo "<figure class=\"imgContainer\">";
                             echo "<a href=\"product_details.php?productId=".$row["product_id"]."\">";
-                            echo "<img class=\"itemImg\" src=\"".$row["image"]."\" />";
+                            echo "<img class=\"itemImg\" alt = \"product img\" src=\"".$row["image"]."\" />";
                             echo "<div class=\"hidden-text\"><p>".$row["summary"]."</p></div>";
                             echo "</a></figure>";
                             echo "<div class=\"card-body px-0 mt-0 d-flex flex-column\">";
@@ -81,7 +83,7 @@
             </div>
             <div class="container">
                 <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                    <a href="products.php" class="btn btn-lg" tabindex="-1" role="button">View More >></a>
+                    <a href="products.php" class="btn btn-lg" tabindex="-1" role="button">View More >></a>                
                 </div>
             </div>
         </div>
@@ -96,7 +98,7 @@
                     <div class="card mb-3 bg-dark text-white" style="min-height: 400px;">
                         <div class="row g-0">
                             <div class="col-md-5">
-                                <img src="images/valorantNews.png" class="img-fluid rounded-start">
+                                <img src="images/valorantNews.png" class="img-fluid rounded-start" alt="News1">
                             </div>
                             <div class="col-md-2">
 
@@ -125,7 +127,7 @@
 
                             </div>
                             <div class="col-md-5">
-                                <img src="images/fortniteNews.png" class="img-fluid rounded-start">
+                                <img src="images/fortniteNews.png" class="img-fluid rounded-start" alt="news2">
                             </div>
                         </div>
                     </div>
@@ -136,3 +138,4 @@
    
     <?php include "footer.inc.php"; ?>
 </body>
+</html>
