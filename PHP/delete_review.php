@@ -30,7 +30,7 @@
     $conn->close();
     
     if($success){
-        header("Location: ./product_details.php?productId=" . $_POST["productId"] . '#reviews');
+        header("Location: ./product_details.php?productId=" . $_POST["productID"] . '#reviews');
         exit;
     } else {
         echo $errorMsg;

@@ -8,14 +8,14 @@ $(document).ready(function () {
     $("#editReview").keyup(function () {
         var num_char = 1000 - $("#editReview").val().length;
         console.log(num_char);
-        $(".charLeft").html(num_char.toString() + " characters remaining");
+        $(".characterLeft").html(num_char.toString() + " characters remaining");
     });
     
     $('#editReviewModal').on('shown.bs.modal', function (e) {
         var reviewText = $(e.relatedTarget).data('review');
         $('#editReview').val(reviewText);
         var reviewRating = $(e.relatedTarget).data('rating');
-        $('input[name="editrating"][ratings="' + reviewRating + '"]').prop('checked', true);
+        $('input[name="editrating"][value="' + reviewRating + '"]').prop('checked', true);
         var reviewId = $(e.relatedTarget).data('reviewid');
         $('#reviewID').val(reviewId);
 
