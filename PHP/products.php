@@ -7,7 +7,7 @@
 
 <body>
     <?php include "nav.inc.php" ?>
-    
+
     <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -25,7 +25,7 @@
         <h2>Products</h2>
         <form class="form-inline my-5 my-lg-0 mx-3 justify-content-center">
             <input class="form-control my-3" type="text" name="" id="find" placeholder="Search products here"
-                onkeyup="search()" style="width: 950px;">
+                   onkeyup="search()" style="width: 950px;">
         </form>
     </header>
 
@@ -75,47 +75,50 @@
         </div>
         <div class="row text-left justify-content-center mt-3" id="productContainer">
             <?php
-                // Create database connection.
-                $config = parse_ini_file('../../private/db-config.ini');
-                $conn = new mysqli($config['servername'], $config['username'],
-                        $config['password'], $config['dbname']);
+            // Create database connection.
+            $config = parse_ini_file('../../private/db-config.ini');
+            $conn = new mysqli($config['servername'], $config['username'],
+                    $config['password'], $config['dbname']);
 
-                // Check connection
-                if ($conn->connect_error) {
-                    echo "Connection failed";
-                } else {
-                    // Prepare the statement:
-                    $stmt = $conn->prepare("SELECT * FROM playpulse.products;");
+            // Check connection
+            if ($conn->connect_error) {
+                echo "Connection failed";
+            } else {
+                // Prepare the statement:
+                $stmt = $conn->prepare("SELECT p.*, r.avg_rating FROM playpulse.products p "
+                        . "LEFT JOIN (SELECT product_id, AVG(rating) as avg_rating "
+                        . "FROM playpulse.reviews "
+                        . "GROUP BY product_id) r ON p.product_id = r.product_id;");
 
-                    $stmt->execute();
-                    $result = $stmt->get_result();
-                    if ($result->num_rows > 0) {
-                        while ($row = $result->fetch_assoc()){
-                            echo "<div class='card col mr-4 ml-4 pt-3' data-price='".$row["price"]."' data-rating='4.5'>";
-                            echo "<figure class=\"imgContainer\">";
-                            echo "<a href=\"product_details.php?productId=".$row["product_id"]."\">";
-                            echo "<img class=\"itemImg\" src=\"".$row["image"]."\" />";
-                            echo "<div class=\"hidden-text\"><p>".$row["summary"]."</p></div>";
-                            echo "</a></figure>";
-                            echo "<div class=\"card-body px-0 mt-0 d-flex flex-column\">";
-                            echo "<small class=\"itemBrand\">".$row["developer"]."</small>";
-                            echo "<h6 class=\"itemName\">".$row["name"]."</h6>";
-                            echo "<small class=\"itemRating\"><i class=\"fa fa-star\"></i> 4.5</small>";
-                            echo "<p class=\"itemPrice\"><i>SGD ".$row["price"]."</i></p>";
-                            echo "<a href=\"product_details.php?productId=".$row["product_id"]."\"><button type=\"button\" class=\"showDetailsBtn btn btn-info mt-auto w-100\">View Product</button></a>";
-                            if (isset($_SESSION["loggedin"])) {
-                                if ($_SESSION["loggedin"]) {
-                                    echo "<a href=\"processOrder.php?productId=".$row["product_id"]."\"><button type=\"button\" class=\"addBtn btn btn-secondary mt-2 w-100\">Add To Cart</button></a>";
-                                }
-                            }           
-                            echo "</div></div>";
+                $stmt->execute();
+                $result = $stmt->get_result();
+                if ($result->num_rows > 0) {
+                    while ($row = $result->fetch_assoc()) {
+                        echo "<div class='card col mr-4 ml-4 pt-3' data-price='" . $row["price"] . "' data-rating='" . number_format($row["avg_rating"], 2) . "'>";
+                        echo "<figure class=\"imgContainer\">";
+                        echo "<a href=\"product_details.php?productId=" . $row["product_id"] . "\">";
+                        echo "<img class=\"itemImg\" src=\"" . $row["image"] . "\" />";
+                        echo "<div class=\"hidden-text\"><p>" . $row["summary"] . "</p></div>";
+                        echo "</a></figure>";
+                        echo "<div class=\"card-body px-0 mt-0 d-flex flex-column\">";
+                        echo "<small class=\"itemBrand\">" . $row["developer"] . "</small>";
+                        echo "<h6 class=\"itemName\">" . $row["name"] . "</h6>";
+                        echo "<p class=\"itemRating\"><i class=\"fa fa-star\"></i> " . number_format($row["avg_rating"], 2) . "</p>";
+                        echo "<p class=\"itemPrice\"><i>SGD " . $row["price"] . "</i></p>";
+                        echo "<a href=\"product_details.php?productId=" . $row["product_id"] . "\"><button type=\"button\" class=\"showDetailsBtn btn btn-info mt-auto w-100\">View Product</button></a>";
+                        if (isset($_SESSION["loggedin"])) {
+                            if ($_SESSION["loggedin"]) {
+                                echo "<a href=\"processOrder.php?productId=" . $row["product_id"] . "\"><button type=\"button\" class=\"addBtn btn btn-secondary mt-2 w-100\">Add To Cart</button></a>";
+                            }
                         }
-                    } else {
-                        echo "<h1>No rows fetched</h1>";
+                        echo "</div></div>";
                     }
-                    $stmt->close();
+                } else {
+                    echo "<h1>No rows fetched</h1>";
                 }
-                $conn->close();
+                $stmt->close();
+            }
+            $conn->close();
             ?>
         </div>
     </main>
